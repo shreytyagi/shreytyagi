@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Dolby Vision Profile 20 (3D MV-HEVC) to Profile 5 (2D) Lossless Command Generator</title>
+	<title>Dolby Vision Profile 20 (3D MV-HEVC) → Profile 5 (2D) Lossless Generator</title>
 
 	<!-- Bootstrap CSS -->
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">	
-	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
 	<!-- Social Media Meta Tag for Link Sharing -->
-	<meta property="og:title" content="Dolby Vision Profile 20 (3D MV-HEVC) to Profile 5 (2D) Lossless Command Generator">
+	<meta property="og:title" content="Dolby Vision Profile 20 (3D MV-HEVC) → Profile 5 (2D) Lossless Generator">
 
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
 	<!-- JQuery -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-	
+
 	<!-- Bootstrap JS -->
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-	
+
 	<!-- Local CSS -->
 	<link href="/css/style.css" rel="stylesheet">
 
@@ -27,7 +27,7 @@
     <style>
         /* =====================================================================
            SCOPED CSS ISOLATION & GLOBAL ALIGNMENT OVERRIDES (#dv20-tool-wrapper)
-           Directly mirrors #encoding-tool-wrapper from x265encodingexplained.html
+           Matches #encoding-tool-wrapper from x265encodingexplained.html
            ===================================================================== */
         html, body {
             overflow-x: hidden;
@@ -64,7 +64,7 @@
             text-align: right !important;
         }
 
-        /* Uniform Field Header Row */
+        /* Uniform Field Header Row (Locks label & toggle/checkbox height so inputs never misalign) */
         #dv20-tool-wrapper .field-header {
             display: flex !important;
             flex-wrap: wrap !important;
@@ -246,7 +246,7 @@
             max-width: 280px !important;
         }
 
-        /* Prominent Green Safety Notice */
+        /* Source File Safety Notice */
         #dv20-tool-wrapper .safety-banner {
             background-color: #eafaf1 !important;
             border: 1px solid #b7e4c7 !important;
@@ -259,6 +259,19 @@
             margin-bottom: 1.5rem !important;
         }
 
+        /* Info Banner (Zero-Transcode Codec Behavior) */
+        #dv20-tool-wrapper .info-hint-bar {
+            background-color: #f0f7ff !important;
+            border: 1px solid #b8daff !important;
+            border-left: 4px solid #17a2b8 !important;
+            color: #0c5460 !important;
+            border-radius: 5px !important;
+            padding: 0.75rem 1rem !important;
+            font-size: 0.80rem !important;
+            line-height: 1.48 !important;
+            margin-bottom: 1rem !important;
+        }
+
         /* Telemetry Readout Bar */
         #dv20-tool-wrapper .telemetry-bar {
             background-color: #212529 !important;
@@ -266,13 +279,13 @@
             border-radius: 5px !important;
             padding: 0.75rem 1rem !important;
             font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
-            font-size: 0.78rem !important;
+            font-size: 0.77rem !important;
             margin-bottom: 1.15rem !important;
             display: flex !important;
             flex-wrap: wrap !important;
             justify-content: space-between !important;
             align-items: center !important;
-            gap: 0.65rem !important;
+            gap: 0.65rem 1rem !important;
             width: 100% !important;
         }
         #dv20-tool-wrapper .telemetry-item {
@@ -284,8 +297,8 @@
         #dv20-tool-wrapper .telemetry-label {
             color: #adb5bd !important;
             text-transform: uppercase !important;
-            font-size: 0.68rem !important;
-            margin-right: 0.4rem !important;
+            font-size: 0.67rem !important;
+            margin-right: 0.35rem !important;
         }
         #dv20-tool-wrapper .telemetry-val {
             color: #20c997 !important;
@@ -334,7 +347,7 @@
             border: 1px solid #e2e6ea !important;
             border-radius: 5px !important;
             padding: 0.75rem 1rem !important;
-            min-height: 64px !important;
+            min-height: 70px !important;
             height: 100% !important;
             display: flex !important;
             flex-direction: column !important;
@@ -416,8 +429,9 @@
             font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
             font-size: 12px !important;
             line-height: 1.45 !important;
-            margin-top: 0.75rem !important;
+            margin-top: 0.65rem !important;
             margin-bottom: 0 !important;
+            max-height: 380px !important;
         }
         #dv20-tool-wrapper .btn {
             text-align: center !important;
@@ -478,10 +492,10 @@
 	<div class="container mt-1 text-justify flex-grow-1">
 
 		<div class="content-container">
-			<h3>Dolby Vision Profile 20 (3D MV-HEVC) to Profile 5 (2D) Lossless Command Generator</h3>
-			<p class="articleauth">Shrey Tyagi • 02 Dec, 2026</p>
+			<h3>Dolby Vision Profile 20 (3D MV-HEVC) → Profile 5 (2D) Lossless Generator</h3>
+			<p class="articleauth">Shrey Tyagi • 2026</p>
 
-            <p>Convert 3D MV-HEVC <b>Dolby Vision Profile 20.0</b> movies into 2D <b>Dolby Vision Profile 5</b> without re-encoding a single video frame. This generator strips the dependent second eye (<code>nuh_layer_id &gt; 0</code>) and rewrites the HEVC VPS to remove multiview extensions, passes through all original source audio and subtitles by default, supports manually added external audio tracks with millisecond sync, and enforces <b>zero-temp streaming + eager cleanup</b> so huge intermediate files never exhaust your SSD.</p>
+            <p>Convert 3D MV-HEVC <b>Dolby Vision Profile 20.0</b> movies (<code>.mp4</code> or <code>.mkv</code>) into clean 2D <b>Dolby Vision Profile 5</b> (<code>dvh1</code>, zero multiview traces) with <b>100% zero-transcode audio &amp; video</b>. This generator strips the secondary 3D eye (<code>nuh_layer_id &gt; 0</code>) and rewrites every HEVC VPS to remove multiview extensions, rebuilds fresh <b>E-AC-3 Atmos / 7.1</b> (<code>dec3</code>) and <b>AC-4</b> (<code>dac4</code>) headers straight from raw audio frames, losslessly muxes <b>TrueHD Atmos, DTS/DTS-HD/DTS:X (with optional DTS Core extraction), FLAC, and ALAC</b>, handles MP4/MKV subtitles safely, and enforces <b>zero-temp streaming + eager cleanup</b> so huge scratch files never fill your SSD.</p>
 
             <hr class="my-4 border-secondary">
 
@@ -489,8 +503,8 @@
                  ISOLATED INTERACTIVE DV PROFILE 20 -> PROFILE 5 GENERATOR
                  ================================================================= -->
             <div id="dv20-tool-wrapper" class="mt-3 mb-5">
-                <h4 class="mb-2 text-primary font-weight-bold">The Lossless Profile 20 → Profile 5 Command Generator</h4>
-                <p class="text-muted mb-4">Every command below is engineered as a <b>strictly single, unbroken line</b> with zero raw newlines so copy-pasting into macOS Terminal, Linux Bash, or Windows CMD/PowerShell 7+ never breaks.</p>
+                <h4 class="mb-2 text-primary font-weight-bold">The Zero-Transcode Profile 20 → Profile 5 Command Generator</h4>
+                <p class="text-muted mb-4">Every output below is engineered as a <b>strictly single, unbroken line</b> with zero internal newlines so copy-pasting directly into macOS Terminal, Windows PowerShell / CMD, or Linux Bash never fails.</p>
 
                 <!-- System Compatibility Guide -->
                 <div class="guide-card shadow-sm">
@@ -498,103 +512,112 @@
                         <h5 class="font-weight-bold mb-3 mb-md-0 text-dark" style="margin: 0;">⚙️ System Compatibility Guide</h5>
                         <select class="form-control font-weight-bold text-primary" id="osSelector">
                             <option value="mac" selected>macOS (Apple Silicon / Intel)</option>
-                            <option value="win">Windows (CMD / PowerShell 7+)</option>
+                            <option value="win">Windows (PowerShell)</option>
                             <option value="linux">Linux (Debian / Ubuntu)</option>
                         </select>
                     </div>
-                    
+
                     <!-- macOS Instructions -->
                     <div id="guideMac">
-                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, and MKVToolNix (optional, for MKV output) via Homebrew:</p>
+                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, MKVToolNix (for MKV output), and optional <code>mediainfo</code> via Homebrew:</p>
                         <ol class="small text-dark mb-0 pl-3">
                             <li class="mb-1">Ensure <b>Homebrew</b> is installed (<a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a>).</li>
-                            <li class="mb-1">Run this single-line install command:
-                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">brew install ffmpeg gpac python3 mkvtoolnix</pre>
+                            <li class="mb-1">Install the complete lossless remuxing toolkit with one single-line command:
+                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">brew install ffmpeg gpac python3 mkvtoolnix mediainfo</pre>
                             </li>
-                            <li>Navigate to your movie folder (e.g., <code>cd ~/Desktop/dvconvert</code>) and paste any generated command below.</li>
+                            <li><i>Optional:</i> <code>mediainfo</code> enables exact Atmos <code>ComplexityIndex</code> detection (e.g. <code>:dlba=16</code>); if absent, the script falls back cleanly to <code>:dlba=auto</code>.</li>
                         </ol>
                     </div>
 
                     <!-- Windows Instructions -->
                     <div id="guideWin" style="display: none;">
-                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, and MKVToolNix (optional, for MKV output) via <b>winget</b> or <b>scoop</b>:</p>
+                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, MKVToolNix, and optional MediaInfo CLI via <b>winget</b> or <b>Scoop</b>:</p>
                         <ol class="small text-dark mb-0 pl-3">
                             <li class="mb-1">Install via <b>winget</b> (PowerShell):
-                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">winget install -e --id Gyan.FFmpeg GPAC.GPAC Python.Python.3.12 MoritzBunkus.MKVToolNix</pre>
+                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">winget install -e --id Gyan.FFmpeg GPAC.GPAC Python.Python.3.12 MoritzBunkus.MKVToolNix MediaArea.MediaInfo</pre>
                             </li>
-                            <li class="mb-1">Or via <b>Scoop</b> (<a href="https://scoop.sh" target="_blank" rel="noopener">scoop.sh</a>):
-                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">scoop install ffmpeg gpac python mkvtoolnix</pre>
+                            <li class="mb-1">Or install via <b>Scoop</b> (<a href="https://scoop.sh" target="_blank" rel="noopener">scoop.sh</a>):
+                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">scoop install ffmpeg gpac python mkvtoolnix mediainfo</pre>
                             </li>
-                            <li>Reopen <b>CMD</b> or <b>PowerShell 7+</b> in your movie folder. Windows defaults to file-based extraction with immediate <code>del /f /q "temp_dv20_raw_mv.hevc"</code> right after stripping to avoid PowerShell binary pipe corruption.</li>
+                            <li><i>Note:</i> PowerShell corrupts raw binary stdout pipes, so Windows automatically uses file-based stripping with <b>immediate eager deletion</b> of <code>temp_dv20_raw_mv.hevc</code> right after <code>temp_dv20_base_eye.hevc</code> finishes. Optional <code>mediainfo</code> improves exact Atmos <code>ComplexityIndex</code> detection (falls back to <code>:dlba=auto</code> if absent).</li>
                         </ol>
                     </div>
 
                     <!-- Linux Instructions -->
                     <div id="guideLinux" style="display: none;">
-                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, and MKVToolNix (optional, for MKV output) via APT:</p>
+                        <p class="small text-muted mb-2">Install FFmpeg, GPAC (<code>MP4Box</code>), Python 3, MKVToolNix, and optional <code>mediainfo</code> via APT:</p>
                         <ol class="small text-dark mb-0 pl-3">
                             <li class="mb-1">Run this single-line install command:
-                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">sudo apt update &amp;&amp; sudo apt install -y ffmpeg gpac python3 mkvtoolnix</pre>
+                                <pre class="bg-dark text-success p-2 rounded mt-2 mb-2 border border-secondary" style="font-family: monospace; white-space: pre-wrap; word-break: break-all;">sudo apt update &amp;&amp; sudo apt install -y ffmpeg gpac python3 mkvtoolnix mediainfo</pre>
                             </li>
-                            <li>Open your terminal in the movie directory and paste the generated single-line commands below.</li>
+                            <li><i>Optional:</i> <code>mediainfo</code> enables exact Atmos <code>ComplexityIndex</code> detection; if absent, the script falls back cleanly to <code>:dlba=auto</code>.</li>
                         </ol>
                     </div>
                 </div>
 
-                <!-- Prominent Green Source File Safety Notice -->
+                <!-- Source File Protection Guarantee -->
                 <div class="safety-banner shadow-sm">
-                    <b>🛡️ Source Files Protected:</b> Only <code>temp_dv20_*</code> scratch files are deleted. Your original movie and external audio files are never touched.
+                    <b>🛡️ Source Files Protected &amp; 100% Zero-Transcode:</b> Only <code>temp_dv20_*</code> scratch files are ever deleted. Your original movie file and external audio tracks are never modified, transcoded, or deleted.
+                </div>
+
+                <!-- Live Telemetry Bar -->
+                <div class="telemetry-bar">
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">Source:</span>
+                        <span class="telemetry-val" id="telSourceFmt">MP4</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">Output:</span>
+                        <span class="telemetry-val" id="telOutput">MP4 (final_dv_p5.mp4)</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">FPS:</span>
+                        <span class="telemetry-val" id="telFps">24000/1001</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">Audio Rows:</span>
+                        <span class="telemetry-val" id="telAudioRows">1 (Source Pass-Through)</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">Alt Group:</span>
+                        <span class="telemetry-val" id="telAltGroup">group=2</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">DTS Action:</span>
+                        <span class="telemetry-val" id="telDtsAction">Keep Original</span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="telemetry-label">Disk Mode:</span>
+                        <span class="telemetry-val" id="telDiskMode">Zero-Temp Stream</span>
+                    </div>
+                </div>
+
+                <!-- Filename Collision Protection Banner -->
+                <div class="danger-warn-banner" id="collisionWarnBanner">
+                    <b>Filename Collision Prevented:</b> Your Output File Name collides with an input file (<code><span id="collisionNameText"></span></code>). To prevent overwriting your source media, generated commands automatically write to <code><span id="collisionSafeText"></span></code>.
                 </div>
 
                 <form id="dv20GeneratorForm" onsubmit="return false;">
 
                     <!-- =========================================================
-                         SECTION 1: SOURCE VIDEO, FRAMERATE & OUTPUT CONTAINER
+                         SECTION 1: SOURCE FILE, CONTAINER & VIDEO SETTINGS
                          ========================================================= -->
-                    <h5 class="font-weight-bold text-success ui-section-title border-bottom border-success">1. Source Video, Frame Rate &amp; Output Container</h5>
+                    <h5 class="font-weight-bold text-success ui-section-title border-bottom border-success">1. Source File, Container &amp; Video Settings</h5>
 
-                    <!-- Live Telemetry Readout Bar -->
-                    <div class="telemetry-bar">
-                        <div class="telemetry-item">
-                            <span class="telemetry-label">Output Profile:</span>
-                            <span class="telemetry-val" id="telProfile">DV 5 (2D Base Eye)</span>
-                        </div>
-                        <div class="telemetry-item">
-                            <span class="telemetry-label">Framerate:</span>
-                            <span class="telemetry-val" id="telFps">48 fps</span>
-                        </div>
-                        <div class="telemetry-item">
-                            <span class="telemetry-label">Container:</span>
-                            <span class="telemetry-val" id="telContainer">MP4 (dvh1 + dvcC)</span>
-                        </div>
-                        <div class="telemetry-item">
-                            <span class="telemetry-label">Audio:</span>
-                            <span class="telemetry-val" id="telAudio">Source Pass-Through (All Tracks)</span>
-                        </div>
-                        <div class="telemetry-item">
-                            <span class="telemetry-label">Peak Scratch Space:</span>
-                            <span class="telemetry-val" id="telDiskSaver">~1x 2D size (Zero-Temp Pipe + Eager Cleanup)</span>
-                        </div>
-                    </div>
-
-                    <!-- Source == Output Collision Warning -->
-                    <div class="danger-warn-banner" id="collisionWarnBanner">
-                        <b>Filename Collision Prevented:</b> Your Output File Name matches your Source File Name (<code><span id="collisionNameText"></span></code>). To protect your original movie from being overwritten, generated commands automatically write to <code><span id="collisionSafeText"></span></code>.
-                    </div>
-
-                    <!-- Panel 1A: Filenames, FPS, Container -->
+                    <!-- Panel 1A: Filenames, Container, FPS & Audio Alternate Group -->
                     <div class="console-panel">
                         <div class="panel-header-bar">
-                            <span class="panel-subtitle"><span class="text-success">»</span> Source &amp; Target Specification</span>
-                            <span class="badge badge-light border text-muted">Requires Profile 20.0 (Compatibility ID 0)</span>
+                            <span class="panel-subtitle"><span class="text-success">»</span> Source Media (.mp4 / .mkv), Output Container &amp; Frame Rate</span>
+                            <span class="badge badge-primary" id="srcFormatBadge">Detected Source: MP4</span>
                         </div>
 
+                        <!-- Row 1: Source & Output Filenames -->
                         <div class="row mb-3">
                             <div class="col-12 col-md-6 mb-3 mb-md-0">
                                 <div class="field-header">
-                                    <label class="pro-label" for="srcFile">Source File Name (Mandatory)</label>
+                                    <label class="pro-label" for="srcFile">Source File Name (.mp4 or .mkv)</label>
                                 </div>
-                                <input type="text" class="form-control font-weight-bold" id="srcFile" value="3dsource.mp4" placeholder="3dsource.mp4">
+                                <input type="text" class="form-control font-weight-bold" id="srcFile" value="3dsource.mp4" placeholder="3dsource.mp4 or movie.mkv">
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="field-header">
@@ -604,147 +627,149 @@
                             </div>
                         </div>
 
+                        <!-- Row 2: Output Container, FPS (+ Fractional /1001), Custom FPS, Audio Alt Group -->
                         <div class="row">
-                            <div class="col-12 col-md-4 mb-3 mb-md-0">
-                                <div class="field-header">
-                                    <label class="pro-label" for="fpsSelect">Source Frame Rate</label>
-                                </div>
-                                <select class="form-control font-weight-bold" id="fpsSelect">
-                                    <option value="48" selected>48 fps (HFR 3D)</option>
-                                    <option value="24000/1001">24000/1001 fps (23.976)</option>
-                                    <option value="24">24 fps (True 24)</option>
-                                    <option value="25">25 fps (PAL)</option>
-                                    <option value="30000/1001">30000/1001 fps (29.970)</option>
-                                    <option value="30">30 fps</option>
-                                    <option value="50">50 fps</option>
-                                    <option value="60000/1001">60000/1001 fps (59.940)</option>
-                                    <option value="60">60 fps</option>
-                                    <option value="custom">Custom Frame Rate...</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-md-3 mb-3 mb-md-0" id="customFpsCol" style="display: none;">
-                                <div class="field-header">
-                                    <label class="pro-label" for="customFpsInput">Custom FPS</label>
-                                </div>
-                                <input type="text" class="form-control font-weight-bold" id="customFpsInput" value="48000/1001" placeholder="e.g. 48000/1001">
-                            </div>
-                            <div class="col-12 col-md-8" id="containerCol">
+                            <div class="col-12 col-md-5 mb-3 mb-md-0" id="containerCol">
                                 <div class="field-header">
                                     <label class="pro-label" for="containerSelect">Output Container</label>
                                 </div>
                                 <select class="form-control font-weight-bold" id="containerSelect">
-                                    <option value="mp4" selected>MP4 (Smart TV Native — MP4Box)</option>
-                                    <option value="mkv">MKV (Lossless DTS / TrueHD / MLP — MP4Box + mkvmerge)</option>
+                                    <option value="mp4" selected>MP4 — Sony Bravia / Apple TV / Native DV + Atmos Badges (MP4Box)</option>
+                                    <option value="mkv">MKV — Plex / Kodi / Infuse / Full Blu-ray Subs (mkvmerge)</option>
                                 </select>
+                            </div>
+
+                            <div class="col-12 col-md-4 mb-3 mb-md-0" id="fpsCol">
+                                <div class="field-header">
+                                    <label class="pro-label" for="fpsSelect">Source Frame Rate (FPS)</label>
+                                    <div class="custom-control custom-checkbox" id="fpsFracWrapper">
+                                        <input type="checkbox" class="custom-control-input" id="chkFpsFrac" checked>
+                                        <label class="custom-control-label small font-weight-bold text-primary" for="chkFpsFrac">Fractional (/1001)</label>
+                                    </div>
+                                </div>
+                                <select class="form-control font-weight-bold" id="fpsSelect">
+                                    <option value="24" selected>24000/1001 fps (23.976)</option>
+                                    <option value="25">25000/1001 fps</option>
+                                    <option value="30">30000/1001 fps (29.970)</option>
+                                    <option value="48">48000/1001 fps</option>
+                                    <option value="50">50000/1001 fps</option>
+                                    <option value="60">60000/1001 fps (59.940)</option>
+                                    <option value="custom">Custom Frame Rate...</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-3 mb-3 mb-md-0" id="customFpsCol" style="display: none;">
+                                <div class="field-header">
+                                    <label class="pro-label" for="customFpsInput">Custom FPS</label>
+                                </div>
+                                <input type="text" class="form-control font-weight-bold" id="customFpsInput" value="48" placeholder="e.g. 48 or 48000/1001">
+                            </div>
+
+                            <div class="col-12 col-md-3" id="altGroupCol">
+                                <div class="field-header">
+                                    <label class="pro-label" for="audioAltGroup">Audio Alternate Group (MP4)</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" class="form-control font-weight-bold text-center text-primary" id="audioAltGroup" value="2" min="0" max="99" step="1">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">MP4</span>
+                                    </div>
+                                </div>
+                                <span class="helper-hint" id="altGroupHint">Video=0 · Audio=2 · Subs=3 (never uses :disable)</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Panel 1B: Disk-Safety, Multiview VPS Stripping & Subtitles -->
+                    <!-- Panel 1B: Disk Saver & Subtitle Switches -->
                     <div class="console-panel console-panel-muted">
                         <div class="panel-header-bar">
-                            <span class="panel-subtitle"><span class="text-success">»</span> Bitstream Stripping, Disk Saver &amp; Subtitle Options</span>
-                            <span class="badge badge-success" id="diskModeBadge">Zero-Temp Pipe + Eager Cleanup</span>
+                            <span class="panel-subtitle"><span class="text-success">»</span> Disk Saver &amp; Subtitle Pass-Through Options</span>
+                            <span class="badge badge-success" id="diskModeBadge">Zero-Temp Stream + Eager Cleanup</span>
                         </div>
+
                         <div class="row">
                             <!-- Zero-Temp Streaming Pipe -->
-                            <div class="col-12 col-md-4 mb-3 mb-md-0">
+                            <div class="col-12 col-md-6 mb-3 mb-md-0">
                                 <div class="switch-card" id="streamModeCard" style="border-color: #c3e6cb !important; background-color: #f1fbf3 !important;">
                                     <div class="custom-control custom-switch">
                                         <input type="checkbox" class="custom-control-input" id="chkZeroTempStream" checked>
-                                        <label class="custom-control-label font-weight-bold text-success" id="streamModeLabel" for="chkZeroTempStream" style="font-size: 0.84rem;">
+                                        <label class="custom-control-label font-weight-bold text-success" id="streamModeLabel" for="chkZeroTempStream" style="font-size: 0.85rem;">
                                             Zero-Temp Streaming Pipe
-                                            <span class="switch-subtext" id="streamModeSubtext">Pipes ffmpeg directly into python3 so 60+ GB temp_dv20_raw_mv.hevc never hits disk</span>
+                                            <span class="switch-subtext" id="streamModeSubtext">Pipes ffmpeg directly into python3 so 60+ GB temp_dv20_raw_mv.hevc is never written to disk</span>
                                         </label>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Strip Multiview VPS Extension -->
-                            <div class="col-12 col-md-4 mb-3 mb-md-0">
-                                <div class="switch-card" style="border-color: #b8daff !important; background-color: #f0f7ff !important;">
-                                    <div class="custom-control custom-switch">
-                                        <input type="checkbox" class="custom-control-input" id="chkStripVpsExt" checked>
-                                        <label class="custom-control-label font-weight-bold text-primary" for="chkStripVpsExt" style="font-size: 0.84rem;">
-                                            Strip Multiview VPS Extension
-                                            <span class="switch-subtext">Removes <code>view_ids_available</code> &amp; Multiview property from HEVC VPS NAL units</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Copy All Subtitles -->
-                            <div class="col-12 col-md-4">
+                            <!-- Pass Through All Source Subtitles -->
+                            <div class="col-12 col-md-6">
                                 <div class="switch-card">
                                     <div class="custom-control custom-switch">
                                         <input type="checkbox" class="custom-control-input" id="chkCopySubs" checked>
-                                        <label class="custom-control-label font-weight-bold text-dark" for="chkCopySubs" style="font-size: 0.84rem;">
-                                            Copy All Subtitles from Source
-                                            <span class="switch-subtext" id="subsSubtext">Preserves all subtitle tracks (auto-converts to mov_text if source is .mkv)</span>
+                                        <label class="custom-control-label font-weight-bold text-dark" for="chkCopySubs" style="font-size: 0.85rem;">
+                                            Pass Through All Source Subtitles
+                                            <span class="switch-subtext" id="subsSubtext">MP4: copies mov_text, auto-converts SRT/ASS/SSA/WebVTT to mov_text, safely skips PGS/VobSub bitmap subs (-map_chapters -1)</span>
                                         </label>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Collapsible Inspect Raw Python Bitstream Filter -->
-                        <div class="mt-3 pt-2 border-top">
-                            <details>
-                                <summary>Inspect Raw Python Bitstream Filter (dynamically Base64-encoded into Step 2)</summary>
-                                <pre class="py-inspect-box"><code id="rawPythonPreview"></code></pre>
-                            </details>
                         </div>
                     </div>
 
                     <!-- =========================================================
-                         SECTION 2: AUDIO TRACK MANAGER
+                         SECTION 2: ZERO-TRANSCODE AUDIO MANAGER
                          ========================================================= -->
-                    <h5 class="font-weight-bold text-primary ui-section-title border-bottom border-primary">2. Audio Track Manager (Source Pass-Through by Default)</h5>
+                    <h5 class="font-weight-bold text-primary ui-section-title border-bottom border-primary">2. Zero-Transcode Audio Manager (Source + Unlimited External Tracks)</h5>
 
                     <div class="console-panel">
                         <div class="panel-header-bar">
-                            <span class="panel-subtitle"><span class="text-primary">»</span> Track Order, Language, Label &amp; Delay (ms)</span>
-                            <button type="button" class="btn btn-primary btn-compact shadow-sm" id="btnAddAudioTrack">+ Add External Audio Track</button>
-                        </div>
-
-                        <!-- Lossless / DTS Codec Compatibility Advisor (MP4 Mode) -->
-                        <div class="hw-warn-banner" id="codecCompatBanner">
-                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-2" style="gap: 0.5rem;">
-                                <div>
-                                    <b>Smart TV MP4 Codec Notice:</b> Detected <span id="incompatCodecNames" class="font-weight-bold"></span> track(s) while Output Container is <b>MP4</b>. Most native Smart TV MP4 players reject DTS, TrueHD/MLP, and FLAC inside <code>.mp4</code>.
-                                </div>
-                                <button type="button" class="btn btn-success btn-compact flex-shrink-0" id="btnSwitchToMkv">Switch to MKV (100% Lossless)</button>
-                            </div>
-                            <div class="pt-2 border-top d-flex flex-wrap align-items-center justify-content-between" style="border-color: #f0d78c !important; gap: 0.5rem;">
-                                <div class="custom-control custom-switch">
-                                    <input type="checkbox" class="custom-control-input" id="chkAutoTranscodeMp4" checked>
-                                    <label class="custom-control-label font-weight-bold text-dark" for="chkAutoTranscodeMp4" style="font-size: 0.82rem;">
-                                        Auto-Transcode Incompatible Tracks to 768 kbps E-AC-3 (<code>temp_dv20_ext_*.eac3</code>, auto-deleted after mux)
-                                    </label>
-                                </div>
-                                <span class="badge badge-success" id="transcodeModeBadge">Active: 768k E-AC-3</span>
+                            <span class="panel-subtitle"><span class="text-primary">»</span> DTS Core Extraction, Negative Delay Sync &amp; Track Order</span>
+                            <div class="d-flex flex-wrap align-items-center" style="gap: 0.45rem;">
+                                <button type="button" class="btn btn-outline-secondary btn-compact" id="btnRestoreSourceAudio" style="display: none;">+ Restore Source Audio Row</button>
+                                <button type="button" class="btn btn-primary btn-compact shadow-sm" id="btnAddAudioTrack">+ Add External Audio Track</button>
                             </div>
                         </div>
 
-                        <!-- Negative Delay Strategy Advisor (MP4 Mode) -->
-                        <div class="hw-warn-banner" id="negDelayBanner">
-                            <div class="mb-2">
-                                <b>Negative Audio Delay Detected in MP4:</b> At least one active track has a negative delay (<code>&lt; 0 ms</code>). Choose how to apply it in MP4:
+                        <!-- Audio Global Options Row: Action for DTS + Negative Delay Method -->
+                        <div class="row mb-3 pb-3 border-bottom">
+                            <div class="col-12 col-md-6 mb-3 mb-md-0">
+                                <div class="field-header">
+                                    <label class="pro-label" for="dtsActionSelect">Action for DTS (Source &amp; External Tracks)</label>
+                                </div>
+                                <select class="form-control font-weight-bold" id="dtsActionSelect">
+                                    <option value="keep" selected>Keep Original (Lossless DTS / DTS-HD MA / HRA / DTS:X)</option>
+                                    <option value="both">Original + Core (Muxes Full DTS-HD + Extracted dtsc Core)</option>
+                                    <option value="core">Only Core (Extracts &amp; Muxes Legacy dtsc Core Only)</option>
+                                </select>
+                                <span class="helper-hint">Uses lossless <code>-bsf:a dca_core</code>. Auto-skips duplicate core on plain DTS and falls back safely on coreless DTS Express / DTS:X P2.</span>
                             </div>
-                            <div class="pt-2 border-top row align-items-center" style="border-color: #f0d78c !important;">
-                                <div class="col-12 col-md-4 mb-2 mb-md-0">
-                                    <span class="pro-label text-dark">Negative Delay Strategy</span>
+
+                            <div class="col-12 col-md-6" id="negDelayMethodCol">
+                                <div class="field-header">
+                                    <label class="pro-label" for="negDelayModeSelect">Negative Delay Method (MP4)</label>
+                                    <span class="badge badge-light border text-muted" id="negDelayBadge">Active when any delay &lt; 0 ms</span>
                                 </div>
-                                <div class="col-12 col-md-8">
-                                    <select class="form-control font-weight-bold" id="negDelayModeSelect">
-                                        <option value="elst" selected>MP4Box Edit List (:delay=-X, Lossless)</option>
-                                        <option value="trim">Physical ffmpeg -ss Trim (Best for older Smart TVs)</option>
-                                    </select>
-                                </div>
+                                <select class="form-control font-weight-bold" id="negDelayModeSelect">
+                                    <option value="elst" selected>MP4Box Edit List (:delay=-N) — Instant, Standard</option>
+                                    <option value="trim">Lossless Physical Trim (ffmpeg -ss -c:a copy) — Best for Older Smart TVs</option>
+                                </select>
+                                <span class="helper-hint" id="negDelayHint">Applies to negative millisecond offsets in MP4 mode; MKV uses native <code>mkvmerge --sync</code>.</span>
                             </div>
                         </div>
 
-                        <!-- Dynamic Audio Track Rows -->
+                        <!-- Zero-Transcode Codec Behavior Banner -->
+                        <div class="info-hint-bar">
+                            <b>Zero-Transcode Per-Track Bitstream Inspection:</b>
+                            <b>E-AC-3</b> is always demuxed raw to rebuild fresh <code>dec3</code> headers (<code>:dlba=&lt;N&gt;</code> / <code>:dlba=auto</code> <i>only</i> for genuine Atmos JOC; <code>:dlba=no</code> for non-Atmos 1.0/2.0/5.1/7.1, while <code>MP4Box</code> rebuilds 7.1 <code>num_dep_sub</code> + <code>chan_loc</code> automatically) ·
+                            <b>TrueHD / MLP</b> strips interleaved AC-3 cores via <code>-f truehd</code> → <code>mlpa</code>+<code>dmlp</code> ·
+                            <b>AC-4</b> demuxes raw → <code>ac-4</code>+<code>dac4</code> (Atmos/IMS TOC intact) ·
+                            <b>FLAC</b> raw → <code>fLaC</code>+<code>dfLa</code> ·
+                            <b>ALAC</b> stays container-wrapped in <code>.m4a</code> to preserve its magic cookie ·
+                            <b>DTS / HD / X</b> → <code>dtsc</code>/<code>dtsh</code>/<code>dtsx</code> + optional <code>dca_core</code>.
+                            <b>Zero audio tracks are ever transcoded or hidden with <code>:disable</code>.</b>
+                        </div>
+
+                        <!-- Dynamic Reorderable Audio Track List -->
                         <div id="audioTrackList"></div>
                     </div>
 
@@ -755,94 +780,85 @@
                      ========================================================= -->
                 <h5 class="font-weight-bold text-danger ui-section-title border-bottom border-danger">3. Generated Single-Line Commands (Zero Newlines)</h5>
 
-                <!-- ALL-IN-ONE DISK-SAFE PIPELINE -->
-                <div class="console-panel console-panel-hero shadow-sm">
+                <!-- PRIMARY: ONE COMMAND FOR FULL PROCESS (ALL-IN-ONE PIPELINE) -->
+                <div class="console-panel console-panel-hero shadow-sm mb-4">
                     <div class="panel-header-bar" style="border-bottom-color: #b8daff !important;">
-                        <span class="panel-subtitle text-primary">★ All-in-One Single-Line Pipeline (Disk-Safe)</span>
-                        <span class="badge badge-primary" id="allInOneBadge">Zero-Temp Pipe · Eager Cleanup</span>
+                        <span class="panel-subtitle text-primary">★ One Command for Full Process (All-in-One Pipeline — Recommended)</span>
+                        <div class="d-flex flex-wrap align-items-center" style="gap: 0.4rem;">
+                            <span class="badge badge-primary">ALL-IN-ONE — SINGLE COPY-PASTE</span>
+                            <span class="badge badge-info" id="allInOneBadge">Zero-Temp Stream · Eager Cleanup</span>
+                        </div>
                     </div>
-                    <p class="small text-dark mb-2" id="allInOneDesc">Chains every stage with <code>&amp;&amp;</code> and eagerly deletes <code>temp_dv20_*</code> scratch files immediately after each stage finishes.</p>
+                    <p class="small text-dark mb-2" id="allInOneDesc">Runs the entire end-to-end process in one unbroken line: strips the 3D second eye &amp; multiview HEVC VPS extensions, auto-detects and prepares all zero-transcode audio &amp; subtitle tracks, muxes the final Dolby Vision Profile 5 file, and eagerly deletes every <code>temp_dv20_*</code> scratch file.</p>
                     <pre class="cmd-box"><code id="cmdAllInOne"></code></pre>
                     <button type="button" class="btn btn-primary px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdAllInOne', this, 'Copy All-in-One Pipeline', 'btn-primary')">Copy All-in-One Pipeline</button>
                 </div>
 
-                <!-- INDIVIDUAL BABY-STEP COMMANDS -->
-                <h6 class="font-weight-bold text-secondary text-uppercase mt-4 mb-3" style="font-size: 0.80rem; letter-spacing: 0.7px;">Or Run Individual Step-by-Step Commands</h6>
+                <!-- DIVIDER: STEP-BY-STEP INDIVIDUAL COMMANDS -->
+                <div class="d-flex align-items-center my-4">
+                    <hr class="flex-grow-1 border-secondary m-0">
+                    <span class="px-3 small font-weight-bold text-uppercase text-secondary" style="letter-spacing: 0.6px;">Or Run Step-by-Step (Individual Single-Line Commands)</span>
+                    <hr class="flex-grow-1 border-secondary m-0">
+                </div>
 
-                <!-- Step 1: Probe Profile 20.0 & Exact Frame Rate -->
+                <!-- Step 1: Inspect Source Profile 20.0, Frame Rate & Tracks -->
                 <div class="console-panel">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark">Step 1: Probe Profile 20.0 Compatibility &amp; Frame Rate</span>
+                        <span class="panel-subtitle text-dark">Step 1: Inspect Source Profile 20.0, Frame Rate &amp; Tracks</span>
                         <span class="badge badge-light border text-muted">ffprobe</span>
                     </div>
-                    <div class="verify-note"><b>Verify:</b> Confirm <code>dv_profile=20</code>, <code>dv_bl_signal_compatibility_id=0</code>, and match <code>r_frame_rate</code> in Section 1 above.</div>
+                    <div class="verify-note"><b>Verify:</b> Confirm <code>dv_profile=20</code>, <code>dv_bl_signal_compatibility_id=0</code> (required for lossless Profile 5), match <code>r_frame_rate</code> above, and review embedded audio/subtitle streams.</div>
                     <pre class="cmd-box"><code id="cmdStep1"></code></pre>
                     <button type="button" class="btn btn-secondary px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStep1', this, 'Copy Step 1 Command', 'btn-secondary')">Copy Step 1 Command</button>
                 </div>
 
-                <!-- Step 2: Demux + Strip 2nd Eye & Multiview VPS -->
+                <!-- Step 2: Strip 3D Second Eye & Multiview HEVC VPS Extensions -->
                 <div class="console-panel">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark" id="lblStep2">Step 2: Demux &amp; Strip 2nd Eye + Multiview VPS (Zero-Temp Streamed)</span>
-                        <span class="badge badge-info" id="badgeStep2">ffmpeg | python3</span>
+                        <span class="panel-subtitle text-dark" id="lblStep2">Step 2: Strip 3D Second Eye (nuh_layer_id &gt; 0) &amp; Multiview HEVC VPS Extensions (Zero-Temp Stream)</span>
+                        <span class="badge badge-info" id="badgeStep2">ffmpeg | python3 (0 GB raw_mv)</span>
                     </div>
-                    <div class="verify-note" id="noteStep2"><b>Verify:</b> Prints <code>Kept:</code>, <code>Dropped:</code>, and <code>VPS rewritten:</code> counts and writes only <code>temp_dv20_base_eye.hevc</code>.</div>
+                    <div class="verify-note" id="noteStep2"><b>Verify:</b> Prints <code>Kept:</code>, <code>Dropped:</code>, and <code>VPS_cleaned:</code> counts and writes only <code>temp_dv20_base_eye.hevc</code>.</div>
                     <pre class="cmd-box"><code id="cmdStep2"></code></pre>
                     <button type="button" class="btn btn-info px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStep2', this, 'Copy Step 2 Command', 'btn-info')">Copy Step 2 Command</button>
                 </div>
 
-                <!-- Optional Step: Subtitles & Audio Prep -->
-                <div class="console-panel" id="stepPrepCard" style="display: none;">
-                    <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark" id="lblStepPrep">Step 3: Extract Source Audio / Subtitles / Prep Tracks</span>
-                        <span class="badge badge-warning text-dark">ffmpeg prep</span>
-                    </div>
-                    <div class="verify-note" id="noteStepPrep"><b>Verify:</b> Creates small <code>temp_dv20_*</code> helper files that are automatically deleted right after muxing.</div>
-                    <pre class="cmd-box"><code id="cmdStepPrep"></code></pre>
-                    <button type="button" class="btn btn-warning text-dark px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStepPrep', this, 'Copy Prep Command', 'btn-warning')">Copy Prep Command</button>
-                </div>
-
-                <!-- Final Mux + Eager Cleanup -->
+                <!-- Step 3: Intelligent Zero-Transcode Audio/Subtitle Prep + Final Mux + Eager Cleanup -->
                 <div class="console-panel" style="border-left: 4px solid #28a745 !important;">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-success" id="lblStepMux">Step 4: Mux Final Dolby Vision Profile 5 + Eager Temp Cleanup</span>
-                        <span class="badge badge-success" id="badgeStepMux">MP4Box + Eager Delete</span>
+                        <span class="panel-subtitle text-success" id="lblStep3">Step 3: Zero-Transcode Audio/Subtitle Auto-Prep + Final Profile 5 MP4 Mux + Eager Temp Cleanup</span>
+                        <span class="badge badge-success" id="badgeStep3">Python Orchestrator + MP4Box + Eager Cleanup</span>
                     </div>
-                    <div class="verify-note" id="noteStepMux"><b>Verify:</b> Builds your final file with per-track <code>:novpsext</code> and Profile 5 signaling, then immediately deletes all <code>temp_dv20_*</code> scratch files.</div>
-                    <pre class="cmd-box"><code id="cmdStepMux"></code></pre>
-                    <button type="button" class="btn btn-success px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStepMux', this, 'Copy Final Mux Command', 'btn-success')">Copy Final Mux Command</button>
+                    <div class="verify-note" id="noteStep3"><b>Verify:</b> Auto-probes every source &amp; external audio track, rebuilds fresh Atmos/7.1 <code>dec3</code> &amp; AC-4 <code>dac4</code> headers, handles DTS Core &amp; subtitles safely, writes Profile 5 MP4 (<code>group=2</code>, zero <code>:disable</code>), and immediately deletes all <code>temp_dv20_*</code> scratch files.</div>
+                    <pre class="cmd-box"><code id="cmdStep3"></code></pre>
+                    <button type="button" class="btn btn-success px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStep3', this, 'Copy Step 3 Command', 'btn-success')">Copy Step 3 Command</button>
                 </div>
 
-                <!-- =========================================================
-                     SECTION 4: STEP-BY-STEP VERIFICATION COMMANDS
-                     ========================================================= -->
-                <h5 class="font-weight-bold text-info ui-section-title border-bottom border-info">4. Step-by-Step Verification Commands (ffprobe)</h5>
-
+                <!-- Step 4: Verify Final File -->
                 <div class="console-panel console-panel-muted">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark">Verify 1: Video Profile 5 &amp; Zero Multiview Metadata</span>
-                        <span class="badge badge-info">dv_profile=5 · No view_ids_available</span>
+                        <span class="panel-subtitle text-dark">Step 4: Verify Final Output (DV Profile 5, Zero Multiview, Audio Tracks, Atmos/7.1 Headers &amp; Subtitles)</span>
+                        <span class="badge badge-info" id="badgeStep4">ffprobe + MP4Box -diso</span>
                     </div>
-                    <pre class="cmd-box"><code id="cmdVerifyVideo"></code></pre>
-                    <button type="button" class="btn btn-info px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdVerifyVideo', this, 'Copy Video Verify Command', 'btn-info')">Copy Video Verify Command</button>
+                    <div class="verify-note" id="noteStep4"><b>Verify:</b> Confirms <code>dv_profile=5</code>, zero <code>view_ids_available</code>, lists all audio tracks in order, counts subtitles, and inspects <code>EC3SpecificBox</code> / <code>AC4SpecificBox</code> / <code>MLPSpecificBox</code> headers.</div>
+                    <pre class="cmd-box"><code id="cmdStep4"></code></pre>
+                    <button type="button" class="btn btn-info px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStep4', this, 'Copy Step 4 Command', 'btn-info')">Copy Step 4 Command</button>
                 </div>
 
-                <div class="console-panel console-panel-muted">
+                <!-- COLLAPSIBLE RAW PYTHON SCRIPT INSPECTOR -->
+                <div class="console-panel console-panel-muted mt-4">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark">Verify 2: Audio Track Order, Languages &amp; Codecs</span>
-                        <span class="badge badge-secondary">Track Order Check</span>
+                        <span class="panel-subtitle text-dark">🔍 Inspect Generated Python Scripts (Base64-Decoded Source)</span>
+                        <span class="badge badge-light border text-muted">100% Transparent · No Hidden Logic</span>
                     </div>
-                    <pre class="cmd-box"><code id="cmdVerifyAudio"></code></pre>
-                    <button type="button" class="btn btn-secondary px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdVerifyAudio', this, 'Copy Audio Verify Command', 'btn-secondary')">Copy Audio Verify Command</button>
-                </div>
-
-                <div class="console-panel console-panel-muted">
-                    <div class="panel-header-bar">
-                        <span class="panel-subtitle text-dark">Verify 3: Subtitle Track Count</span>
-                        <span class="badge badge-secondary">Subtitle Count Check</span>
-                    </div>
-                    <pre class="cmd-box"><code id="cmdVerifySubs"></code></pre>
-                    <button type="button" class="btn btn-secondary px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdVerifySubs', this, 'Copy Subtitle Verify Command', 'btn-secondary')">Copy Subtitle Verify Command</button>
+                    <details class="mb-3">
+                        <summary>1. Inspect HEVC Layer-0 + Multiview VPS Stripper (Step 2 Python Script)</summary>
+                        <pre class="py-inspect-box"><code id="rawPythonStripperPreview"></code></pre>
+                    </details>
+                    <details>
+                        <summary>2. Inspect Zero-Transcode Audio/Subtitle Mux Orchestrator (Step 3 Python Script)</summary>
+                        <pre class="py-inspect-box"><code id="rawPythonMuxPreview"></code></pre>
+                    </details>
                 </div>
 
             </div>
@@ -851,7 +867,7 @@
 		</div>
 
 	</div>
-	
+
 	<div id="footer-container">
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark nav-bottom">
             <div class="container">
@@ -871,34 +887,52 @@
     <script>
         (function() {
             // =========================================================================
-            // LANGUAGE DEFINITIONS & DEFAULT AUDIO TRACK RACK (SOURCE ONLY BY DEFAULT)
+            // LANGUAGE DEFINITIONS (INDIAN + GLOBAL)
             // =========================================================================
             const LANGUAGES = [
-                { code: 'hin', label: 'Hindi (hin)' },
-                { code: 'eng', label: 'English (eng)' },
-                { code: 'tam', label: 'Tamil (tam)' },
-                { code: 'tel', label: 'Telugu (tel)' },
-                { code: 'mal', label: 'Malayalam (mal)' },
-                { code: 'kan', label: 'Kannada (kan)' },
-                { code: 'mar', label: 'Marathi (mar)' },
-                { code: 'ben', label: 'Bengali (ben)' },
-                { code: 'spa', label: 'Spanish (spa)' },
-                { code: 'fra', label: 'French (fra)' },
-                { code: 'deu', label: 'German (deu)' },
-                { code: 'jpn', label: 'Japanese (jpn)' },
-                { code: 'kor', label: 'Korean (kor)' },
-                { code: 'zho', label: 'Chinese (zho)' },
-                { code: 'ara', label: 'Arabic (ara)' },
-                { code: 'ita', label: 'Italian (ita)' },
-                { code: 'por', label: 'Portuguese (por)' },
-                { code: 'rus', label: 'Russian (rus)' },
-                { code: 'und', label: 'Undetermined (und)' }
+                { code: 'hin', defaultName: 'Hindi',        label: 'Hindi (hin)' },
+                { code: 'eng', defaultName: 'English',      label: 'English (eng)' },
+                { code: 'tam', defaultName: 'Tamil',        label: 'Tamil (tam)' },
+                { code: 'tel', defaultName: 'Telugu',       label: 'Telugu (tel)' },
+                { code: 'mal', defaultName: 'Malayalam',    label: 'Malayalam (mal)' },
+                { code: 'kan', defaultName: 'Kannada',      label: 'Kannada (kan)' },
+                { code: 'ben', defaultName: 'Bengali',      label: 'Bengali (ben)' },
+                { code: 'mar', defaultName: 'Marathi',      label: 'Marathi (mar)' },
+                { code: 'pan', defaultName: 'Punjabi',      label: 'Punjabi (pan)' },
+                { code: 'guj', defaultName: 'Gujarati',     label: 'Gujarati (guj)' },
+                { code: 'jpn', defaultName: 'Japanese',     label: 'Japanese (jpn)' },
+                { code: 'kor', defaultName: 'Korean',       label: 'Korean (kor)' },
+                { code: 'spa', defaultName: 'Spanish',      label: 'Spanish (spa)' },
+                { code: 'fra', defaultName: 'French',       label: 'French (fra)' },
+                { code: 'deu', defaultName: 'German',       label: 'German (deu)' },
+                { code: 'ita', defaultName: 'Italian',      label: 'Italian (ita)' },
+                { code: 'zho', defaultName: 'Chinese',      label: 'Chinese (zho)' },
+                { code: 'ara', defaultName: 'Arabic',       label: 'Arabic (ara)' },
+                { code: 'rus', defaultName: 'Russian',      label: 'Russian (rus)' },
+                { code: 'por', defaultName: 'Portuguese',   label: 'Portuguese (por)' },
+                { code: 'und', defaultName: 'Undetermined', label: 'Undetermined (und)' }
             ];
 
+            const DEFAULT_LANG_NAME_SET = new Set(LANGUAGES.map(l => l.defaultName.toLowerCase()));
+
+            function getLanguageDefaultName(code) {
+                const found = LANGUAGES.find(l => l.code === code);
+                return found ? found.defaultName : code;
+            }
+
+            // =========================================================================
+            // DEFAULT AUDIO TRACK LIST (ONLY SOURCE PASS-THROUGH ON LOAD)
+            // =========================================================================
             let nextTrackUid = 2;
-            // DEFAULT: ONLY ONE ROW (All Original Source Audio Tracks — Pass-Through)
             let audioTracks = [
-                { uid: 1, isSource: true, enabled: true, filename: '', lang: 'eng', name: 'All Original Source Audio Tracks', delay: 0 }
+                {
+                    uid: 1,
+                    isSource: true,
+                    filename: '',
+                    lang: 'eng',
+                    name: 'All Original Source Audio Tracks',
+                    delay: 0
+                }
             ];
 
             // =========================================================================
@@ -911,11 +945,18 @@
 
             const srcFileInput = document.getElementById('srcFile');
             const outFileInput = document.getElementById('outFile');
+            const srcFormatBadge = document.getElementById('srcFormatBadge');
+            const containerSelect = document.getElementById('containerSelect');
+            const containerCol = document.getElementById('containerCol');
             const fpsSelect = document.getElementById('fpsSelect');
+            const fpsCol = document.getElementById('fpsCol');
+            const chkFpsFrac = document.getElementById('chkFpsFrac');
+            const fpsFracWrapper = document.getElementById('fpsFracWrapper');
             const customFpsCol = document.getElementById('customFpsCol');
             const customFpsInput = document.getElementById('customFpsInput');
-            const containerCol = document.getElementById('containerCol');
-            const containerSelect = document.getElementById('containerSelect');
+            const altGroupCol = document.getElementById('altGroupCol');
+            const audioAltGroupInput = document.getElementById('audioAltGroup');
+            const altGroupHint = document.getElementById('altGroupHint');
 
             const chkZeroTempStream = document.getElementById('chkZeroTempStream');
             const streamModeCard = document.getElementById('streamModeCard');
@@ -923,243 +964,579 @@
             const streamModeSubtext = document.getElementById('streamModeSubtext');
             const diskModeBadge = document.getElementById('diskModeBadge');
 
-            const chkStripVpsExt = document.getElementById('chkStripVpsExt');
             const chkCopySubs = document.getElementById('chkCopySubs');
             const subsSubtext = document.getElementById('subsSubtext');
-            const rawPythonPreview = document.getElementById('rawPythonPreview');
+
+            const dtsActionSelect = document.getElementById('dtsActionSelect');
+            const negDelayMethodCol = document.getElementById('negDelayMethodCol');
+            const negDelayModeSelect = document.getElementById('negDelayModeSelect');
+            const negDelayBadge = document.getElementById('negDelayBadge');
+            const negDelayHint = document.getElementById('negDelayHint');
 
             const collisionWarnBanner = document.getElementById('collisionWarnBanner');
             const collisionNameText = document.getElementById('collisionNameText');
             const collisionSafeText = document.getElementById('collisionSafeText');
 
             const btnAddAudioTrack = document.getElementById('btnAddAudioTrack');
+            const btnRestoreSourceAudio = document.getElementById('btnRestoreSourceAudio');
             const audioTrackList = document.getElementById('audioTrackList');
 
-            const codecCompatBanner = document.getElementById('codecCompatBanner');
-            const incompatCodecNames = document.getElementById('incompatCodecNames');
-            const btnSwitchToMkv = document.getElementById('btnSwitchToMkv');
-            const chkAutoTranscodeMp4 = document.getElementById('chkAutoTranscodeMp4');
-            const transcodeModeBadge = document.getElementById('transcodeModeBadge');
-
-            const negDelayBanner = document.getElementById('negDelayBanner');
-            const negDelayModeSelect = document.getElementById('negDelayModeSelect');
+            const rawPythonStripperPreview = document.getElementById('rawPythonStripperPreview');
+            const rawPythonMuxPreview = document.getElementById('rawPythonMuxPreview');
 
             // Telemetry DOM
+            const telSourceFmt = document.getElementById('telSourceFmt');
+            const telOutput = document.getElementById('telOutput');
             const telFps = document.getElementById('telFps');
-            const telContainer = document.getElementById('telContainer');
-            const telAudio = document.getElementById('telAudio');
-            const telDiskSaver = document.getElementById('telDiskSaver');
+            const telAudioRows = document.getElementById('telAudioRows');
+            const telAltGroup = document.getElementById('telAltGroup');
+            const telDtsAction = document.getElementById('telDtsAction');
+            const telDiskMode = document.getElementById('telDiskMode');
 
             let userPreferredStream = true;
 
             // =========================================================================
-            // SANITIZATION & HELPERS
+            // HELPERS
             // =========================================================================
+            function toBase64Utf8(str) {
+                return btoa(unescape(encodeURIComponent(str)));
+            }
+
             function sanitizeFilename(str) {
                 return String(str || '').replace(/["'\r\n]/g, '').trim();
-            }
-
-            function sanitizeMp4BoxLabel(str) {
-                return String(str || '').replace(/[:;"'\r\n]/g, ' ').replace(/\s+/g, ' ').trim();
-            }
-
-            function sanitizeMkvLabel(str) {
-                return String(str || '').replace(/["'\r\n]/g, ' ').replace(/\s+/g, ' ').trim();
             }
 
             function enforceSingleLine(cmd) {
                 return String(cmd || '').replace(/[\r\n]+/g, ' ').trim();
             }
 
-            function getActiveFpsString() {
-                if (fpsSelect.value === 'custom') {
-                    return sanitizeFilename(customFpsInput.value) || '48';
-                }
-                return fpsSelect.value;
+            function refreshFpsDropdownLabels() {
+                const isFrac = chkFpsFrac.checked;
+                const fracMap = {
+                    '24': '24000/1001 fps (23.976)',
+                    '25': '25000/1001 fps',
+                    '30': '30000/1001 fps (29.970)',
+                    '48': '48000/1001 fps',
+                    '50': '50000/1001 fps',
+                    '60': '60000/1001 fps (59.940)'
+                };
+                Array.from(fpsSelect.options).forEach(opt => {
+                    if (opt.value !== 'custom') {
+                        opt.text = isFrac ? fracMap[opt.value] : `${opt.value} fps`;
+                    }
+                });
             }
 
-            function detectAudioCodec(track) {
+            function getActiveFpsString() {
+                if (fpsSelect.value === 'custom') {
+                    return sanitizeFilename(customFpsInput.value) || '24000/1001';
+                }
+                const base = parseInt(fpsSelect.value, 10) || 24;
+                return chkFpsFrac.checked ? `${base * 1000}/1001` : `${base}`;
+            }
+
+            function getAltGroupValue() {
+                const parsed = parseInt(audioAltGroupInput.value, 10);
+                if (isNaN(parsed) || parsed < 0) return 0;
+                return Math.min(99, parsed);
+            }
+
+            function detectAudioCodecBadge(track) {
                 if (track.isSource) {
-                    return { label: 'Source Pass-Through', badgeClass: 'badge-primary', mp4Incompat: false, ext: 'mp4' };
+                    return { label: 'Source Pass-Through', badgeClass: 'badge-primary' };
                 }
                 const fn = (track.filename || '').toLowerCase().trim();
                 const ext = fn.includes('.') ? fn.split('.').pop() : '';
                 switch (ext) {
                     case 'eac3':
                     case 'ec3':
-                        return { label: 'E-AC-3', badgeClass: 'badge-info', mp4Incompat: false, ext: ext };
+                        return { label: 'E-AC-3 (Auto Atmos / 7.1)', badgeClass: 'badge-info' };
                     case 'ac3':
-                        return { label: 'AC-3', badgeClass: 'badge-info', mp4Incompat: false, ext: ext };
-                    case 'aac':
-                    case 'm4a':
-                        return { label: 'AAC / M4A', badgeClass: 'badge-success', mp4Incompat: false, ext: ext };
+                        return { label: 'AC-3', badgeClass: 'badge-info' };
+                    case 'ac4':
+                        return { label: 'Dolby AC-4 (Auto dac4)', badgeClass: 'badge-primary' };
+                    case 'thd':
+                    case 'mlp':
+                        return { label: 'TrueHD / MLP (mlpa)', badgeClass: 'badge-dark' };
                     case 'dts':
                     case 'dtshd':
                     case 'dtsma':
-                        return { label: 'DTS / DTS-HD', badgeClass: 'badge-warning text-dark', mp4Incompat: true, ext: ext };
-                    case 'thd':
-                    case 'mlp':
-                        return { label: 'TrueHD / MLP', badgeClass: 'badge-warning text-dark', mp4Incompat: true, ext: ext };
+                        return { label: 'DTS / DTS-HD / DTS:X', badgeClass: 'badge-warning text-dark' };
                     case 'flac':
-                        return { label: 'FLAC', badgeClass: 'badge-warning text-dark', mp4Incompat: true, ext: ext };
+                        return { label: 'FLAC (fLaC)', badgeClass: 'badge-success' };
+                    case 'm4a':
+                    case 'aac':
+                    case 'alac':
+                        return { label: 'AAC / ALAC', badgeClass: 'badge-success' };
+                    case 'opus':
+                        return { label: 'Opus', badgeClass: 'badge-secondary' };
                     default:
-                        return { label: ext ? ext.toUpperCase() : 'AUDIO', badgeClass: 'badge-secondary', mp4Incompat: false, ext: ext || 'eac3' };
+                        return { label: ext ? ext.toUpperCase() : 'EXTERNAL AUDIO', badgeClass: 'badge-secondary' };
                 }
             }
 
-            function buildTempDeleteCmd(tempFiles, isWin) {
-                // Hard safety filter: ONLY temp_dv20_* files can ever be passed to rm/del
-                const safeTempFiles = [...new Set(tempFiles.filter(f => typeof f === 'string' && f.startsWith('temp_dv20_')))];
-                if (safeTempFiles.length === 0) return '';
-                if (isWin) {
-                    return `del /f /q ${safeTempFiles.map(f => `"${f}"`).join(' ')}`;
-                }
-                return `rm -f ${safeTempFiles.map(f => `"${f}"`).join(' ')}`;
-            }
-
             // =========================================================================
-            // PYTHON BITSTREAM FILTER (LAYER-0 STRIP + HEVC VPS MULTIVIEW REWRITER)
+            // PYTHON SCRIPT 1: HEVC LAYER-0 + MULTIVIEW VPS EXTENSION STRIPPER
             // =========================================================================
-            function buildPythonFilterScript(useStream, stripVpsExt) {
-                const vpsFunc = stripVpsExt ? `
-vps_cache = {}
-def strip_vps(n):
-    if n in vps_cache:
-        return vps_cache[n]
-    try:
-        sp = 4 if n[:4] == b"\\x00\\x00\\x00\\x01" else 3
-        hdr = n[:sp + 2]
-        raw = n[sp + 2:]
-        rbsp = bytearray()
-        i = 0
-        L = len(raw)
-        while i < L:
-            if i + 2 < L and raw[i] == 0 and raw[i + 1] == 0 and raw[i + 2] == 3:
-                rbsp.append(0); rbsp.append(0); i += 3
-            else:
-                rbsp.append(raw[i]); i += 1
-        bits = "".join(f"{x:08b}" for x in rbsp)
-        p = 0
-        def rb(k):
-            nonlocal p
-            s = bits[p:p + k]; p += k; return s
-        def ru(k):
-            return int(rb(k), 2)
-        def rue():
-            nonlocal p
-            z = 0
-            while p < len(bits) and bits[p] == "0":
-                z += 1; p += 1
-            p += 1
-            s = "0" * z + "1" + (bits[p:p + z] if z else "")
-            v = ((1 << z) - 1) + (int(bits[p:p + z], 2) if z else 0)
-            p += z
-            return v, s
-        out = []
-        out.append(rb(4))         # vps_video_parameter_set_id
-        rb(2); out.append("11")   # vps_base_layer_internal_flag=1, vps_base_layer_available_flag=1
-        rb(6); out.append("000000") # vps_max_layers_minus1=0
-        msl_s = rb(3); msl = int(msl_s, 2); out.append(msl_s)
-        out.append(rb(1))         # vps_temporal_id_nesting_flag
-        out.append(rb(16))        # vps_reserved_0xffff_16bits
-        # profile_tier_level(1, msl)
-        out.append(rb(96))
-        if msl > 0:
-            flags = [rb(2) for _ in range(msl)]
-            out.extend(flags)
-            if msl < 8:
-                out.append(rb(2 * (8 - msl)))
-            for f in flags:
-                if f[0] == "1": out.append(rb(88))
-                if f[1] == "1": out.append(rb(8))
-        # vps_sub_layer_ordering_info_present_flag + exp-Golomb triplets
-        sl_ord = rb(1); out.append(sl_ord)
-        for _ in range(0 if sl_ord == "1" else msl, msl + 1):
-            out.append(rue()[1]); out.append(rue()[1]); out.append(rue()[1])
-        mlid = ru(6); out.append("000000") # vps_max_layer_id=0
-        nls, _ = rue(); out.append("1")    # vps_num_layer_sets_minus1=0 (ue(0)='1')
-        # Skip layer_id_included_flag[1..nls][0..mlid]
-        for _ in range(1, nls + 1):
-            rb(mlid + 1)
-        # vps_timing_info_present_flag
-        ti = rb(1)
-        if ti == "1":
-            t_bits = [rb(32), rb(32)]
-            poc = rb(1); t_bits.append(poc)
-            if poc == "1":
-                t_bits.append(rue()[1])
-            nhrd, nhrd_s = rue()
-            if nhrd == 0:
-                out.append("1"); out.extend(t_bits); out.append(nhrd_s)
-            else:
-                out.append("0")
-        else:
-            out.append("0")
-        out.append("0") # vps_extension_flag=0
-        out.append("1") # rbsp_stop_one_bit
-        bs = "".join(out)
-        if len(bs) % 8:
-            bs += "0" * (8 - (len(bs) % 8))
-        nb = bytes(int(bs[j:j + 8], 2) for j in range(0, len(bs), 8))
-        # Re-insert emulation prevention bytes
-        epb = bytearray()
-        zc = 0
-        for b in nb:
-            if zc == 2 and b <= 3:
-                epb.append(3); zc = 0
-            epb.append(b)
-            zc = zc + 1 if b == 0 else 0
-        res = hdr + bytes(epb)
-        vps_cache[n] = res
-        return res
-    except Exception:
-        return n
-` : `
-def strip_vps(n):
-    return n
-`;
-
+            function buildPythonStripperScript(useStream) {
                 const openBlock = useStream
-                    ? `f = sys.stdin.buffer\nwith open("temp_dv20_base_eye.hevc", "wb") as o:\n    b = bytearray()\n    while len(b) < 65536:\n        m = f.read(65536)\n        if not m: break\n        b.extend(m)`
+                    ? `f = sys.stdin.buffer\nwith open("temp_dv20_base_eye.hevc", "wb") as o:\n    b = bytearray()\n    while len(b) < 65536:\n        m = f.read(65536)\n        if not m:\n            break\n        b.extend(m)`
                     : `with open("temp_dv20_raw_mv.hevc", "rb") as f, open("temp_dv20_base_eye.hevc", "wb") as o:\n    b = bytearray(f.read(C))`;
 
                 return [
                     'import sys',
+                    '',
                     'C = 16 * 1024 * 1024',
                     'sc = bytes.fromhex("000001")',
                     'k = d = v = 0',
-                    vpsFunc.trim(),
+                    'vps_cache = {}',
+                    '',
+                    'def strip_vps(n):',
+                    '    if n in vps_cache:',
+                    '        return vps_cache[n]',
+                    '    try:',
+                    '        sp = 4 if n[:4] == b"\\x00\\x00\\x00\\x01" else 3',
+                    '        hdr = n[:sp + 2]',
+                    '        raw = n[sp + 2:]',
+                    '        rbsp = bytearray()',
+                    '        i = 0',
+                    '        L = len(raw)',
+                    '        while i < L:',
+                    '            if i + 2 < L and raw[i] == 0 and raw[i + 1] == 0 and raw[i + 2] == 3:',
+                    '                rbsp.append(0)',
+                    '                rbsp.append(0)',
+                    '                i += 3',
+                    '            else:',
+                    '                rbsp.append(raw[i])',
+                    '                i += 1',
+                    '        bits = "".join(f"{x:08b}" for x in rbsp)',
+                    '        p = 0',
+                    '        def rb(cnt):',
+                    '            nonlocal p',
+                    '            s = bits[p:p + cnt]',
+                    '            p += cnt',
+                    '            return s',
+                    '        def ru(cnt):',
+                    '            return int(rb(cnt), 2)',
+                    '        def rue():',
+                    '            nonlocal p',
+                    '            z = 0',
+                    '            while p < len(bits) and bits[p] == "0":',
+                    '                z += 1',
+                    '                p += 1',
+                    '            p += 1',
+                    '            tail = bits[p:p + z] if z else ""',
+                    '            val = ((1 << z) - 1) + (int(tail, 2) if z else 0)',
+                    '            p += z',
+                    '            return val, ("0" * z + "1" + tail)',
+                    '        out = []',
+                    '        out.append(rb(4))           # vps_video_parameter_set_id',
+                    '        rb(2); out.append("11")     # vps_base_layer_internal/available = 1',
+                    '        rb(6); out.append("000000") # vps_max_layers_minus1 = 0',
+                    '        msl_s = rb(3)',
+                    '        msl = int(msl_s, 2)',
+                    '        out.append(msl_s)',
+                    '        out.append(rb(1))           # vps_temporal_id_nesting_flag',
+                    '        out.append(rb(16))          # vps_reserved_0xffff_16bits',
+                    '        # profile_tier_level(1, msl)',
+                    '        out.append(rb(96))',
+                    '        if msl > 0:',
+                    '            flags = [rb(2) for _ in range(msl)]',
+                    '            out.extend(flags)',
+                    '            if msl < 8:',
+                    '                out.append(rb(2 * (8 - msl)))',
+                    '            for fl in flags:',
+                    '                if fl[0] == "1":',
+                    '                    out.append(rb(88))',
+                    '                if fl[1] == "1":',
+                    '                    out.append(rb(8))',
+                    '        sl_ord = rb(1)',
+                    '        out.append(sl_ord)',
+                    '        for _ in range(0 if sl_ord == "1" else msl, msl + 1):',
+                    '            out.append(rue()[1])',
+                    '            out.append(rue()[1])',
+                    '            out.append(rue()[1])',
+                    '        mlid = ru(6)',
+                    '        out.append("000000")        # vps_max_layer_id = 0',
+                    '        nls, _ = rue()',
+                    '        out.append("1")             # vps_num_layer_sets_minus1 = 0',
+                    '        for _ in range(1, nls + 1):',
+                    '            rb(mlid + 1)',
+                    '        ti = rb(1)',
+                    '        if ti == "1":',
+                    '            t_bits = [rb(32), rb(32)]',
+                    '            poc = rb(1)',
+                    '            t_bits.append(poc)',
+                    '            if poc == "1":',
+                    '                t_bits.append(rue()[1])',
+                    '            nhrd, nhrd_s = rue()',
+                    '            if nhrd == 0:',
+                    '                out.append("1")',
+                    '                out.extend(t_bits)',
+                    '                out.append(nhrd_s)',
+                    '            else:',
+                    '                out.append("0")',
+                    '        else:',
+                    '            out.append("0")',
+                    '        out.append("0")             # vps_extension_flag = 0',
+                    '        out.append("1")             # rbsp_stop_one_bit',
+                    '        bs = "".join(out)',
+                    '        if len(bs) % 8:',
+                    '            bs += "0" * (8 - (len(bs) % 8))',
+                    '        nb = bytes(int(bs[j:j + 8], 2) for j in range(0, len(bs), 8))',
+                    '        epb = bytearray()',
+                    '        zc = 0',
+                    '        for byte_val in nb:',
+                    '            if zc == 2 and byte_val <= 3:',
+                    '                epb.append(3)',
+                    '                zc = 0',
+                    '            epb.append(byte_val)',
+                    '            zc = zc + 1 if byte_val == 0 else 0',
+                    '        res = hdr + bytes(epb)',
+                    '        vps_cache[n] = res',
+                    '        return res',
+                    '    except Exception:',
+                    '        return n',
+                    '',
                     openBlock,
                     '    p = b.find(sc)',
-                    '    if p == -1: raise SystemExit("No HEVC stream found")',
+                    '    if p == -1:',
+                    '        raise SystemExit("No HEVC Annex-B stream found")',
                     '    s = p - 1 if p > 0 and b[p - 1] == 0 else p',
                     '    h = p + 3',
                     '    q = h',
                     '    while True:',
                     '        n = b.find(sc, q)',
                     '        if n == -1:',
-                    '            if s > 0: del b[:s]; h -= s; s = 0',
+                    '            if s > 0:',
+                    '                del b[:s]',
+                    '                h -= s',
+                    '                s = 0',
                     '            q = max(h, len(b) - 3)',
                     '            m = f.read(C)',
                     '            if not m:',
-                    '                if len(b) >= h + 2 and (((b[h] & 1) << 5) | (b[h + 1] >> 3)) == 0:',
+                    '                if len(b) >= h + 2 and (((b[h] & 1) << 5) | ((b[h + 1] >> 3) & 31)) == 0:',
                     '                    nal = bytes(b)',
-                    '                    if ((b[h] >> 1) & 63) == 32: nal = strip_vps(nal); v += 1',
-                    '                    o.write(nal); k += 1',
+                    '                    if ((b[h] >> 1) & 63) == 32:',
+                    '                        nal = strip_vps(nal)',
+                    '                        v += 1',
+                    '                    o.write(nal)',
+                    '                    k += 1',
                     '                else:',
                     '                    d += 1',
                     '                break',
-                    '            b.extend(m); continue',
+                    '            b.extend(m)',
+                    '            continue',
                     '        ns = n - 1 if n > s and b[n - 1] == 0 else n',
-                    '        if (((b[h] & 1) << 5) | (b[h + 1] >> 3)) == 0:',
+                    '        if (((b[h] & 1) << 5) | ((b[h + 1] >> 3) & 31)) == 0:',
                     '            nal = bytes(b[s:ns])',
-                    '            if ((b[h] >> 1) & 63) == 32: nal = strip_vps(nal); v += 1',
-                    '            o.write(nal); k += 1',
+                    '            if ((b[h] >> 1) & 63) == 32:',
+                    '                nal = strip_vps(nal)',
+                    '                v += 1',
+                    '            o.write(nal)',
+                    '            k += 1',
                     '        else:',
                     '            d += 1',
-                    '        s = ns; h = n + 3; q = h',
-                    '        if s > C: del b[:s]; h -= s; q -= s; s = 0',
-                    'print("Kept:", k, "Dropped:", d, "VPS rewritten:", v)'
+                    '        s = ns',
+                    '        h = n + 3',
+                    '        q = h',
+                    '        if s > C:',
+                    '            del b[:s]',
+                    '            h -= s',
+                    '            q -= s',
+                    '            s = 0',
+                    'print("Kept:", k, "Dropped:", d, "VPS_cleaned:", v)'
+                ].join('\n');
+            }
+
+            // =========================================================================
+            // PYTHON SCRIPT 2: ZERO-TRANSCODE AUDIO/SUBTITLE MUX ORCHESTRATOR
+            // =========================================================================
+            function buildPythonMuxOrchestratorScript(cfg) {
+                const cfgJson = JSON.stringify(cfg);
+                return [
+                    'import json, os, re, shutil, subprocess, sys',
+                    '',
+                    `CFG = json.loads(${JSON.stringify(cfgJson)})`,
+                    'TEMPS = []',
+                    'HAS_MEDIAINFO = bool(shutil.which("mediainfo"))',
+                    '',
+                    'def reg_temp(path):',
+                    '    if path and os.path.basename(path).startswith("temp_dv20_") and path not in TEMPS:',
+                    '        TEMPS.append(path)',
+                    '    return path',
+                    '',
+                    'def safe_rm(path):',
+                    '    if path and os.path.basename(path).startswith("temp_dv20_") and os.path.exists(path):',
+                    '        try:',
+                    '            os.remove(path)',
+                    '        except OSError:',
+                    '            pass',
+                    '',
+                    'def run_cmd(cmd, desc=None):',
+                    '    if desc:',
+                    '        print(f"[STEP] {desc}", flush=True)',
+                    '    r = subprocess.run(cmd)',
+                    '    if r.returncode != 0:',
+                    '        raise SystemExit(f"[ERROR] Command failed ({r.returncode}): {cmd[0]}")',
+                    '',
+                    'def probe_streams(path, sel):',
+                    '    r = subprocess.run(',
+                    '        ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_streams", "-select_streams", sel, path],',
+                    '        capture_output=True, text=True',
+                    '    )',
+                    '    if r.returncode != 0 or not r.stdout.strip():',
+                    '        return []',
+                    '    return json.loads(r.stdout).get("streams", [])',
+                    '',
+                    'def clean_mp4_name(s):',
+                    '    s = re.sub(r"[:;\\r\\n]+", " ", str(s or "")).strip()',
+                    '    return re.sub(r"\\s+", " ", s) or "Audio"',
+                    '',
+                    'def detect_eac3_dlba(raw_eac3_path):',
+                    '    streams = probe_streams(raw_eac3_path, "a:0")',
+                    '    if not streams:',
+                    '        return "no"',
+                    '    st = streams[0]',
+                    '    desc = (str(st.get("profile", "")) + " " + str(st.get("codec_long_name", ""))).lower()',
+                    '    is_atmos = ("atmos" in desc) or ("joc" in desc)',
+                    '    if not is_atmos:',
+                    '        return "no"',
+                    '    if HAS_MEDIAINFO:',
+                    '        r = subprocess.run(',
+                    '            ["mediainfo", "--Inform=Audio;%ComplexityIndex%", raw_eac3_path],',
+                    '            capture_output=True, text=True',
+                    '        )',
+                    '        val = r.stdout.strip()',
+                    '        if val.isdigit() and int(val) > 0:',
+                    '            return val',
+                    '    return "auto"',
+                    '',
+                    'def prepare_audio_entries():',
+                    '    prepared = []',
+                    '    idx = 0',
+                    '    src = CFG["src"]',
+                    '    container = CFG["container"]',
+                    '    dts_action = CFG["dts_action"]',
+                    '    neg_mode = CFG["neg_delay_mode"]',
+                    '',
+                    '    def add_one_track(in_path, map_spec, codec, profile, lang, title, delay_ms, from_container):',
+                    '        nonlocal idx',
+                    '        idx += 1',
+                    '        c = (codec or "").lower()',
+                    '        prof = (profile or "").lower()',
+                    '        ext = os.path.splitext(in_path)[1].lower()',
+                    '        phys_trim = (container == "mp4" and delay_ms < 0 and neg_mode == "trim")',
+                    '        ss_args = ["-ss", f"{abs(delay_ms) / 1000.0:.3f}"] if phys_trim else []',
+                    '        eff_delay = 0 if phys_trim else delay_ms',
+                    '        map_args = ["-map", map_spec] if map_spec else []',
+                    '',
+                    '        if c == "eac3":',
+                    '            need_raw = from_container or phys_trim or (ext not in (".eac3", ".ec3"))',
+                    '            if need_raw:',
+                    '                out_p = reg_temp(f"temp_dv20_aud_{idx}.eac3")',
+                    '                run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "eac3", out_p],',
+                    '                        f"Demuxing raw E-AC-3 ({title}) for fresh dec3 header")',
+                    '            else:',
+                    '                out_p = in_path',
+                    '            dlba = detect_eac3_dlba(out_p) if container == "mp4" else None',
+                    '            print(f"[INFO] E-AC-3 \'{title}\' -> dlba={dlba}", flush=True)',
+                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": dlba})',
+                    '            return',
+                    '',
+                    '        if c in ("truehd", "mlp"):',
+                    '            out_p = reg_temp(f"temp_dv20_aud_{idx}.thd")',
+                    '            run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "truehd", out_p],',
+                    '                    f"Extracting pure TrueHD/MLP ({title}, stripping any AC-3 core)")',
+                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            return',
+                    '',
+                    '        if c == "ac4":',
+                    '            need_raw = from_container or phys_trim or (ext != ".ac4")',
+                    '            if need_raw:',
+                    '                out_p = reg_temp(f"temp_dv20_aud_{idx}.ac4")',
+                    '                run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "ac4", out_p],',
+                    '                        f"Demuxing raw Dolby AC-4 ({title}) for fresh dac4 header")',
+                    '            else:',
+                    '                out_p = in_path',
+                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            return',
+                    '',
+                    '        if c == "dts":',
+                    '            need_raw = from_container or phys_trim or (ext not in (".dts", ".dtshd", ".dtsma"))',
+                    '            if need_raw:',
+                    '                dts_in = reg_temp(f"temp_dv20_aud_{idx}.dts")',
+                    '                run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "dts", dts_in],',
+                    '                        f"Extracting raw DTS ({title})")',
+                    '            else:',
+                    '                dts_in = in_path',
+                    '            is_coreless = ("express" in prof) or ("lbr" in prof)',
+                    '            is_hd = (not is_coreless) and any(k in prof for k in ("ma", "hra", "dts:x", "dtsx", "hd"))',
+                    '            if dts_action == "keep":',
+                    '                prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            elif dts_action == "both":',
+                    '                prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '                if is_hd:',
+                    '                    core_p = reg_temp(f"temp_dv20_aud_{idx}_core.dts")',
+                    '                    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", dts_in, "-c:a", "copy", "-bsf:a", "dca_core", "-f", "dts", core_p])',
+                    '                    if r.returncode == 0 and os.path.exists(core_p) and os.path.getsize(core_p) > 0:',
+                    '                        prepared.append({"path": core_p, "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None})',
+                    '                    else:',
+                    '                        print(f"[WARN] No extractable DTS core in \'{title}\'; keeping original only.", flush=True)',
+                    '                        safe_rm(core_p)',
+                    '            elif dts_action == "core":',
+                    '                if is_coreless:',
+                    '                    print(f"[WARN] \'{title}\' is coreless DTS ({profile}); keeping original.", flush=True)',
+                    '                    prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '                else:',
+                    '                    core_p = reg_temp(f"temp_dv20_aud_{idx}_core.dts")',
+                    '                    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", dts_in, "-c:a", "copy", "-bsf:a", "dca_core", "-f", "dts", core_p])',
+                    '                    if r.returncode == 0 and os.path.exists(core_p) and os.path.getsize(core_p) > 0:',
+                    '                        prepared.append({"path": core_p, "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None})',
+                    '                        if dts_in != in_path:',
+                    '                            safe_rm(dts_in)',
+                    '                    else:',
+                    '                        print(f"[WARN] Could not extract DTS core from \'{title}\'; falling back to original.", flush=True)',
+                    '                        safe_rm(core_p)',
+                    '                        prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            return',
+                    '',
+                    '        if c == "flac":',
+                    '            need_raw = from_container or phys_trim or (ext != ".flac")',
+                    '            if need_raw:',
+                    '                out_p = reg_temp(f"temp_dv20_aud_{idx}.flac")',
+                    '                run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "flac", out_p],',
+                    '                        f"Extracting raw FLAC ({title})")',
+                    '            else:',
+                    '                out_p = in_path',
+                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            return',
+                    '',
+                    '        if c == "ac3":',
+                    '            need_raw = from_container or phys_trim or (ext != ".ac3")',
+                    '            if need_raw:',
+                    '                out_p = reg_temp(f"temp_dv20_aud_{idx}.ac3")',
+                    '                run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "ac3", out_p],',
+                    '                        f"Extracting raw AC-3 ({title})")',
+                    '            else:',
+                    '                out_p = in_path',
+                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '            return',
+                    '',
+                    '        # ALAC (must stay container-wrapped to preserve magic cookie), AAC, Opus, MP3, etc.',
+                    '        need_wrap = from_container or phys_trim or (c == "alac" and ext not in (".m4a", ".mp4", ".mov"))',
+                    '        if need_wrap:',
+                    '            out_p = reg_temp(f"temp_dv20_aud_{idx}.m4a")',
+                    '            run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-map_chapters", "-1", "-c:a", "copy", out_p],',
+                    '                    f"Wrapping lossless {c.upper() or \'AUDIO\'} ({title}) in temp_dv20_aud_{idx}.m4a")',
+                    '        else:',
+                    '            out_p = in_path',
+                    '        prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None})',
+                    '',
+                    '    for row in CFG["tracks"]:',
+                    '        if row["isSource"]:',
+                    '            src_streams = probe_streams(src, "a")',
+                    '            print(f"[STEP] Discovered {len(src_streams)} embedded audio track(s) in {src}", flush=True)',
+                    '            for a_i, st in enumerate(src_streams):',
+                    '                tags = st.get("tags") or {}',
+                    '                lang = (tags.get("language") or "und")[:3].lower()',
+                    '                title = tags.get("title") or tags.get("handler_name") or f"Audio {a_i + 1}"',
+                    '                add_one_track(src, f"0:a:{a_i}", st.get("codec_name", ""), st.get("profile", ""), lang, title, int(row.get("delay", 0)), True)',
+                    '        else:',
+                    '            ext_path = row["filename"]',
+                    '            if not os.path.exists(ext_path):',
+                    '                raise SystemExit(f"[ERROR] External audio file not found: {ext_path}")',
+                    '            ext_streams = probe_streams(ext_path, "a:0")',
+                    '            st = ext_streams[0] if ext_streams else {}',
+                    '            ext_lower = os.path.splitext(ext_path)[1].lower()',
+                    '            is_cont = ext_lower in (".mp4", ".m4a", ".mkv", ".mka", ".mov", ".ts", ".m2ts")',
+                    '            add_one_track(ext_path, "0:a:0" if is_cont else None, st.get("codec_name", ""), st.get("profile", ""), row["lang"], row["title"], int(row.get("delay", 0)), is_cont)',
+                    '    return prepared',
+                    '',
+                    'def prepare_mp4_subtitles():',
+                    '    if not CFG["copy_subs"]:',
+                    '        return None',
+                    '    src = CFG["src"]',
+                    '    subs = probe_streams(src, "s")',
+                    '    if not subs:',
+                    '        print("[INFO] No subtitles found in source.", flush=True)',
+                    '        return None',
+                    '    text_codecs = {"subrip", "srt", "ass", "ssa", "webvtt", "text", "jacosub", "microdvd", "mpl2", "realtext", "sami", "stl", "subviewer", "vplayer"}',
+                    '    bitmap_codecs = {"hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub", "pgssub"}',
+                    '    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-map_chapters", "-1"]',
+                    '    out_idx = 0',
+                    '    skipped = 0',
+                    '    for s_i, st in enumerate(subs):',
+                    '        cn = (st.get("codec_name") or "").lower()',
+                    '        if cn == "mov_text":',
+                    '            cmd += ["-map", f"0:s:{s_i}", f"-c:s:{out_idx}", "copy"]',
+                    '            out_idx += 1',
+                    '        elif cn in text_codecs:',
+                    '            cmd += ["-map", f"0:s:{s_i}", f"-c:s:{out_idx}", "mov_text"]',
+                    '            out_idx += 1',
+                    '        elif cn in bitmap_codecs:',
+                    '            skipped += 1',
+                    '        else:',
+                    '            skipped += 1',
+                    '    if skipped:',
+                    '        print(f"[INFO] Safely skipped {skipped} bitmap/unsupported subtitle track(s) for MP4 compatibility.", flush=True)',
+                    '    if out_idx == 0:',
+                    '        return None',
+                    '    sub_out = reg_temp("temp_dv20_subs.mp4")',
+                    '    cmd.append(sub_out)',
+                    '    run_cmd(cmd, f"Extracting {out_idx} compatible subtitle track(s) into {sub_out}")',
+                    '    return sub_out',
+                    '',
+                    'def main():',
+                    '    base_hevc = reg_temp("temp_dv20_base_eye.hevc")',
+                    '    if not os.path.exists(base_hevc):',
+                    '        raise SystemExit("[ERROR] temp_dv20_base_eye.hevc not found. Run Step 2 first.")',
+                    '    prepared_audio = prepare_audio_entries()',
+                    '    container = CFG["container"]',
+                    '    out_file = CFG["out"]',
+                    '    fps = CFG["fps"]',
+                    '',
+                    '    if container == "mp4":',
+                    '        sub_file = prepare_mp4_subtitles()',
+                    '        alt_g = int(CFG["alt_group"])',
+                    '        mp4_cmd = ["MP4Box", "-add", f"{base_hevc}:fps={fps}:novpsext:dvp=5:name=Video"]',
+                    '        for a in prepared_audio:',
+                    '            opts = f\'{a["path"]}:lang={a["lang"]}:name={clean_mp4_name(a["title"])}\'',
+                    '            if alt_g > 0:',
+                    '                opts += f":group={alt_g}"',
+                    '            if a.get("dlba"):',
+                    '                opts += f\':dlba={a["dlba"]}\'',
+                    '            if a["delay"] != 0:',
+                    '                opts += f\':delay={a["delay"]}\'',
+                    '            mp4_cmd += ["-add", opts]',
+                    '        if sub_file:',
+                    '            mp4_cmd += ["-add", sub_file]',
+                    '        mp4_cmd += ["-brand", "mp42", "-ab", "dby1", "-new", out_file]',
+                    '        run_cmd(mp4_cmd, f"Muxing final Dolby Vision Profile 5 MP4 -> {out_file}")',
+                    '        print("[STEP] Eagerly cleaning up temp_dv20_* scratch files...", flush=True)',
+                    '        for t in TEMPS:',
+                    '            safe_rm(t)',
+                    '    else:',
+                    '        v_mp4 = reg_temp("temp_dv20_v.mp4")',
+                    '        run_cmd(["MP4Box", "-add", f"{base_hevc}:fps={fps}:novpsext:dvp=5:name=Video", "-brand", "mp42", "-ab", "dby1", "-new", v_mp4],',
+                    '                "Wrapping Profile 5 video into temp_dv20_v.mp4")',
+                    '        print("[STEP] Immediately deleting temp_dv20_base_eye.hevc before mkvmerge...", flush=True)',
+                    '        safe_rm(base_hevc)',
+                    '        mkv_cmd = ["mkvmerge", "-o", out_file, v_mp4]',
+                    '        for i, a in enumerate(prepared_audio):',
+                    '            mkv_cmd += ["--language", f\'0:{a["lang"]}\', "--track-name", f\'0:{a["title"]}\', "--default-track-flag", "0:yes" if i == 0 else "0:no"]',
+                    '            if a["delay"] != 0:',
+                    '                mkv_cmd += ["--sync", f\'0:{a["delay"]}\']',
+                    '            mkv_cmd.append(a["path"])',
+                    '        if CFG["copy_subs"]:',
+                    '            mkv_cmd += ["--no-video", "--no-audio", CFG["src"]]',
+                    '        run_cmd(mkv_cmd, f"Muxing final Dolby Vision Profile 5 MKV -> {out_file}")',
+                    '        print("[STEP] Eagerly cleaning up temp_dv20_* scratch files...", flush=True)',
+                    '        for t in TEMPS:',
+                    '            safe_rm(t)',
+                    '    print(f"[DONE] Successfully built {out_file} with zero audio/video transcoding.", flush=True)',
+                    '',
+                    'main()'
                 ].join('\n');
             }
 
@@ -1168,27 +1545,27 @@ def strip_vps(n):
             // =========================================================================
             function renderAudioTracks() {
                 const srcFile = sanitizeFilename(srcFileInput.value) || '3dsource.mp4';
+                const hasSourceRow = audioTracks.some(t => t.isSource);
+                btnRestoreSourceAudio.style.display = hasSourceRow ? 'none' : 'inline-flex';
+
                 audioTrackList.innerHTML = '';
 
-                let activeOrder = 0;
+                if (audioTracks.length === 0) {
+                    audioTrackList.innerHTML = `<div class="alert alert-light border text-muted small mb-0">No audio tracks configured (output will be video-only). Click <b>+ Restore Source Audio Row</b> or <b>+ Add External Audio Track</b>.</div>`;
+                    updateAllCommands();
+                    return;
+                }
 
                 audioTracks.forEach((track, idx) => {
-                    const isEnabled = track.isSource ? track.enabled : true;
-                    if (isEnabled) activeOrder++;
-                    const isDefault = isEnabled && activeOrder === 1;
-                    const codec = detectAudioCodec(track);
+                    const isFirst = (idx === 0);
+                    const codec = detectAudioCodecBadge(track);
 
                     const card = document.createElement('div');
-                    card.className = 'audio-track-card'
-                        + (isDefault ? ' is-default-track' : '')
-                        + (!isEnabled ? ' is-disabled-track' : '');
+                    card.className = 'audio-track-card' + (isFirst ? ' is-default-track' : '');
 
-                    const trackBadgeText = !isEnabled
-                        ? 'EXCLUDED'
-                        : (isDefault ? `TRACK ${activeOrder} · DEFAULT` : `TRACK ${activeOrder}`);
-                    const trackBadgeClass = !isEnabled
-                        ? 'badge-secondary'
-                        : (isDefault ? 'badge-success' : 'badge-dark');
+                    const orderBadge = `#${idx + 1}`;
+                    const trackBadgeText = isFirst ? `${orderBadge} · DEFAULT` : `${orderBadge} · ENABLED`;
+                    const trackBadgeClass = isFirst ? 'badge-success' : 'badge-dark';
 
                     if (track.isSource) {
                         card.innerHTML = `
@@ -1196,28 +1573,24 @@ def strip_vps(n):
                                 <div class="d-flex flex-wrap align-items-center" style="gap: 0.45rem;">
                                     <span class="badge ${trackBadgeClass}">${trackBadgeText}</span>
                                     <span class="badge badge-primary">All Original Source Audio Tracks — Pass-Through</span>
-                                    <span class="badge badge-light border text-dark">Copies ALL audio tracks from source with original languages &amp; names</span>
+                                    <span class="badge badge-light border text-dark">Auto-probes &amp; preserves all tracks from <code>${srcFile}</code></span>
                                 </div>
                                 <div class="d-flex align-items-center" style="gap: 0.35rem;">
-                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Track Up">▲</button>
-                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-down" data-idx="${idx}" ${idx === audioTracks.length - 1 ? 'disabled' : ''} title="Move Track Down">▼</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-down" data-idx="${idx}" ${idx === audioTracks.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+                                    <button type="button" class="btn btn-outline-danger btn-track-ctrl btn-remove-track" data-uid="${track.uid}" title="Exclude Source Audio">×</button>
                                 </div>
                             </div>
                             <div class="row align-items-center">
                                 <div class="col-12 col-md-8 mb-2 mb-md-0">
-                                    <div class="custom-control custom-switch">
-                                        <input type="checkbox" class="custom-control-input track-src-toggle" id="srcToggle_${track.uid}" data-uid="${track.uid}" ${track.enabled ? 'checked' : ''}>
-                                        <label class="custom-control-label font-weight-bold text-dark" for="srcToggle_${track.uid}" style="font-size: 0.85rem;">
-                                            Pass through all original audio tracks from <code>${srcFile}</code>
-                                        </label>
-                                    </div>
+                                    <p class="small text-dark mb-0">Automatically inspects every embedded audio stream in <code>${srcFile}</code>, preserves original language &amp; title metadata, rebuilds fresh E-AC-3 Atmos/7.1 &amp; AC-4 headers, and applies your DTS action with zero transcoding.</p>
                                 </div>
                                 <div class="col-12 col-md-4">
                                     <div class="field-header">
                                         <label class="pro-label">Optional Delay (ms)</label>
                                     </div>
                                     <div class="input-group">
-                                        <input type="number" class="form-control text-center font-weight-bold track-delay" data-uid="${track.uid}" value="${track.delay}" step="1" ${!isEnabled ? 'disabled' : ''}>
+                                        <input type="number" class="form-control text-center font-weight-bold track-delay" data-uid="${track.uid}" value="${track.delay}" step="1">
                                         <div class="input-group-append"><span class="input-group-text">ms</span></div>
                                     </div>
                                 </div>
@@ -1235,17 +1608,17 @@ def strip_vps(n):
                                     <span class="badge ${codec.badgeClass} track-codec-badge">${codec.label}</span>
                                 </div>
                                 <div class="d-flex align-items-center" style="gap: 0.35rem;">
-                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Track Up">▲</button>
-                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-down" data-idx="${idx}" ${idx === audioTracks.length - 1 ? 'disabled' : ''} title="Move Track Down">▼</button>
-                                    <button type="button" class="btn btn-outline-danger btn-track-ctrl btn-remove-track" data-uid="${track.uid}" title="Remove Track">✕</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-track-ctrl btn-move-down" data-idx="${idx}" ${idx === audioTracks.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+                                    <button type="button" class="btn btn-outline-danger btn-track-ctrl btn-remove-track" data-uid="${track.uid}" title="Remove Track">×</button>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-12 col-md-4 mb-2 mb-md-0">
                                     <div class="field-header">
-                                        <label class="pro-label">External Audio Filename</label>
+                                        <label class="pro-label">External File Name</label>
                                     </div>
-                                    <input type="text" class="form-control font-weight-bold track-filename" data-uid="${track.uid}" value="${(track.filename || '').replace(/"/g, '&quot;')}" placeholder="e.g. ddphindi.eac3 or track.thd">
+                                    <input type="text" class="form-control font-weight-bold track-filename" data-uid="${track.uid}" value="${(track.filename || '').replace(/"/g, '&quot;')}" placeholder="hin.eac3, movie.thd, audio.dtshd, track.ac4">
                                 </div>
                                 <div class="col-6 col-md-3 mb-2 mb-md-0">
                                     <div class="field-header">
@@ -1257,9 +1630,10 @@ def strip_vps(n):
                                 </div>
                                 <div class="col-6 col-md-3 mb-2 mb-md-0">
                                     <div class="field-header">
-                                        <label class="pro-label">Track Name</label>
+                                        <label class="pro-label">Track Title</label>
                                     </div>
-                                    <input type="text" class="form-control track-name" data-uid="${track.uid}" value="${(track.name || '').replace(/"/g, '&quot;')}" placeholder="e.g. Hindi / DDP 7.1">
+                                    <input type="text" class="form-control track-name" data-uid="${track.uid}" value="${(track.name || '').replace(/"/g, '&quot;')}" placeholder="Auto-syncs with Language">
+                                    <span class="helper-hint">Auto-updates on language change unless customized</span>
                                 </div>
                                 <div class="col-12 col-md-2">
                                     <div class="field-header">
@@ -1287,9 +1661,9 @@ def strip_vps(n):
                     btn.addEventListener('click', function() {
                         const i = parseInt(this.getAttribute('data-idx'), 10);
                         if (i > 0) {
-                            const temp = audioTracks[i - 1];
+                            const tmp = audioTracks[i - 1];
                             audioTracks[i - 1] = audioTracks[i];
-                            audioTracks[i] = temp;
+                            audioTracks[i] = tmp;
                             renderAudioTracks();
                         }
                     });
@@ -1299,9 +1673,9 @@ def strip_vps(n):
                     btn.addEventListener('click', function() {
                         const i = parseInt(this.getAttribute('data-idx'), 10);
                         if (i < audioTracks.length - 1) {
-                            const temp = audioTracks[i + 1];
+                            const tmp = audioTracks[i + 1];
                             audioTracks[i + 1] = audioTracks[i];
-                            audioTracks[i] = temp;
+                            audioTracks[i] = tmp;
                             renderAudioTracks();
                         }
                     });
@@ -1315,17 +1689,6 @@ def strip_vps(n):
                     });
                 });
 
-                audioTrackList.querySelectorAll('.track-src-toggle').forEach(chk => {
-                    chk.addEventListener('change', function() {
-                        const uid = parseInt(this.getAttribute('data-uid'), 10);
-                        const track = audioTracks.find(t => t.uid === uid);
-                        if (track) {
-                            track.enabled = this.checked;
-                            renderAudioTracks();
-                        }
-                    });
-                });
-
                 audioTrackList.querySelectorAll('.track-filename').forEach(inp => {
                     inp.addEventListener('input', function() {
                         const uid = parseInt(this.getAttribute('data-uid'), 10);
@@ -1335,7 +1698,7 @@ def strip_vps(n):
                             const card = this.closest('.audio-track-card');
                             const badgeEl = card ? card.querySelector('.track-codec-badge') : null;
                             if (badgeEl) {
-                                const c = detectAudioCodec(track);
+                                const c = detectAudioCodecBadge(track);
                                 badgeEl.className = 'badge ' + c.badgeClass + ' track-codec-badge';
                                 badgeEl.innerText = c.label;
                             }
@@ -1349,7 +1712,16 @@ def strip_vps(n):
                         const uid = parseInt(this.getAttribute('data-uid'), 10);
                         const track = audioTracks.find(t => t.uid === uid);
                         if (track) {
-                            track.lang = this.value;
+                            const newLangCode = this.value;
+                            const newDefaultTitle = getLanguageDefaultName(newLangCode);
+                            const currentTitle = (track.name || '').trim();
+                            if (currentTitle === '' || DEFAULT_LANG_NAME_SET.has(currentTitle.toLowerCase())) {
+                                track.name = newDefaultTitle;
+                                const card = this.closest('.audio-track-card');
+                                const nameInput = card ? card.querySelector('.track-name') : null;
+                                if (nameInput) nameInput.value = newDefaultTitle;
+                            }
+                            track.lang = newLangCode;
                             updateAllCommands();
                         }
                     });
@@ -1380,20 +1752,36 @@ def strip_vps(n):
             }
 
             // =========================================================================
-            // MAIN COMMAND GENERATOR ENGINE
+            // MAIN COMMAND GENERATOR
             // =========================================================================
             function updateAllCommands() {
                 const os = osSelector.value;
                 const isWin = (os === 'win');
                 const pyBin = isWin ? 'python' : 'python3';
+
                 const srcFile = sanitizeFilename(srcFileInput.value) || '3dsource.mp4';
+                const isSrcMkv = /\.mkv$/i.test(srcFile);
+                const srcFmtLabel = isSrcMkv ? 'MKV' : 'MP4';
+                srcFormatBadge.innerText = `Detected Source: ${srcFmtLabel}`;
+                srcFormatBadge.className = isSrcMkv ? 'badge badge-info' : 'badge badge-primary';
+
                 const container = containerSelect.value;
                 const rawOutFile = sanitizeFilename(outFileInput.value) || (container === 'mkv' ? 'final_dv_p5.mkv' : 'final_dv_p5.mp4');
                 const fps = getActiveFpsString();
+                const altGroup = getAltGroupValue();
+                const dtsAction = dtsActionSelect.value;
+                const copySubs = chkCopySubs.checked;
 
-                // Protect against Source == Output collision
+                // Active tracks (source row + non-empty external rows)
+                const activeTracks = audioTracks.filter(t => t.isSource || sanitizeFilename(t.filename) !== '');
+                const externalTracks = activeTracks.filter(t => !t.isSource);
+
+                // Filename collision guard
+                const protectedInputs = new Set([srcFile.toLowerCase()]);
+                externalTracks.forEach(t => protectedInputs.add(sanitizeFilename(t.filename).toLowerCase()));
+
                 let outFile = rawOutFile;
-                if (srcFile.toLowerCase() === rawOutFile.toLowerCase()) {
+                if (protectedInputs.has(rawOutFile.toLowerCase())) {
                     const dotIdx = rawOutFile.lastIndexOf('.');
                     outFile = dotIdx > 0
                         ? `${rawOutFile.slice(0, dotIdx)}_dv_p5${rawOutFile.slice(dotIdx)}`
@@ -1405,16 +1793,27 @@ def strip_vps(n):
                     collisionWarnBanner.style.display = 'none';
                 }
 
-                // Custom FPS field visibility
-                if (fpsSelect.value === 'custom') {
-                    customFpsCol.style.display = 'block';
-                    containerCol.className = 'col-12 col-md-5';
+                // Custom FPS & MP4 Alt Group layout
+                const isCustomFps = (fpsSelect.value === 'custom');
+                customFpsCol.style.display = isCustomFps ? 'block' : 'none';
+                fpsFracWrapper.style.display = isCustomFps ? 'none' : 'inline-flex';
+
+                if (container === 'mp4') {
+                    altGroupCol.style.display = 'block';
+                    audioAltGroupInput.disabled = false;
+                    containerCol.className = isCustomFps ? 'col-12 col-md-4 mb-3 mb-md-0' : 'col-12 col-md-5 mb-3 mb-md-0';
+                    fpsCol.className = isCustomFps ? 'col-12 col-md-3 mb-3 mb-md-0' : 'col-12 col-md-4 mb-3 mb-md-0';
+                    customFpsCol.className = 'col-12 col-md-2 mb-3 mb-md-0';
+                    altGroupCol.className = 'col-12 col-md-3';
+                    altGroupHint.innerText = `Video=0 · Audio=${altGroup} · Subs=3 (never uses :disable)`;
                 } else {
-                    customFpsCol.style.display = 'none';
-                    containerCol.className = 'col-12 col-md-8';
+                    altGroupCol.style.display = 'none';
+                    containerCol.className = isCustomFps ? 'col-12 col-md-5 mb-3 mb-md-0' : 'col-12 col-md-7 mb-3 mb-md-0';
+                    fpsCol.className = isCustomFps ? 'col-12 col-md-4 mb-3 mb-md-0' : 'col-12 col-md-5';
+                    customFpsCol.className = 'col-12 col-md-3';
                 }
 
-                // Zero-Temp Stream availability & UI state
+                // Zero-Temp Streaming Pipe UI state
                 if (isWin) {
                     chkZeroTempStream.checked = false;
                     chkZeroTempStream.disabled = true;
@@ -1422,7 +1821,7 @@ def strip_vps(n):
                     streamModeCard.style.removeProperty('background-color');
                     streamModeLabel.classList.remove('text-success');
                     streamModeLabel.classList.add('text-secondary');
-                    streamModeSubtext.innerText = 'Disabled on Windows to prevent PowerShell binary pipe corruption — immediately deletes temp_dv20_raw_mv.hevc after stripping';
+                    streamModeSubtext.innerText = 'Disabled on Windows PowerShell (binary pipes corrupt data) — uses file-based stripping + immediate eager deletion of temp_dv20_raw_mv.hevc';
                 } else {
                     chkZeroTempStream.disabled = false;
                     if (chkZeroTempStream.checked) {
@@ -1430,7 +1829,7 @@ def strip_vps(n):
                         streamModeCard.style.setProperty('background-color', '#f1fbf3', 'important');
                         streamModeLabel.classList.remove('text-secondary', 'text-dark');
                         streamModeLabel.classList.add('text-success');
-                        streamModeSubtext.innerText = 'Pipes ffmpeg directly into python3 so 60+ GB temp_dv20_raw_mv.hevc never hits disk';
+                        streamModeSubtext.innerText = 'Pipes ffmpeg directly into python3 so 60+ GB temp_dv20_raw_mv.hevc is never written to disk';
                     } else {
                         streamModeCard.style.removeProperty('border-color');
                         streamModeCard.style.removeProperty('background-color');
@@ -1440,291 +1839,146 @@ def strip_vps(n):
                     }
                 }
                 const useZeroTempStream = (!isWin && chkZeroTempStream.checked);
-                const stripVpsExt = chkStripVpsExt.checked;
-                const copySubs = chkCopySubs.checked;
-                const isSrcMkv = /\.mkv$/i.test(srcFile);
 
                 // Subtitle subtext
-                if (container === 'mkv') {
-                    subsSubtext.innerText = copySubs
-                        ? 'mkvmerge copies all subtitles & chapters directly from source'
-                        : 'Subtitles excluded (-S in mkvmerge)';
-                } else {
-                    subsSubtext.innerText = copySubs
-                        ? (isSrcMkv ? 'Source is .mkv — auto-converting subtitles to mov_text in temp_dv20_subs.mp4' : 'Copies all MP4 subtitles into temp_dv20_subs.mp4')
-                        : 'Subtitles excluded';
-                }
+                subsSubtext.innerText = (container === 'mkv')
+                    ? (copySubs ? 'MKV: mkvmerge passes through ALL subtitles (including PGS/VobSub/ASS/SRT) and chapters untouched' : 'Subtitles excluded from final MKV')
+                    : (copySubs ? 'MP4: copies mov_text, auto-converts SRT/ASS/SSA/WebVTT to mov_text, safely skips PGS/VobSub bitmap subs (-map_chapters -1)' : 'Subtitles excluded from final MP4');
 
-                // Active audio tracks
-                const activeTracks = audioTracks.filter(t => t.isSource ? t.enabled : (sanitizeFilename(t.filename) !== ''));
-                const externalActiveTracks = activeTracks.filter(t => !t.isSource);
-                const hasExternalTracks = externalActiveTracks.length > 0;
-
-                // Advisor detection
-                const incompatTracks = externalActiveTracks.filter(t => detectAudioCodec(t).mp4Incompat);
+                // Negative Delay UI state
                 const hasNegDelay = activeTracks.some(t => (parseInt(t.delay, 10) || 0) < 0);
-
-                if (container === 'mp4' && incompatTracks.length > 0) {
-                    const names = [...new Set(incompatTracks.map(t => detectAudioCodec(t).label))];
-                    incompatCodecNames.innerText = names.join(' / ');
-                    codecCompatBanner.style.display = 'block';
-                    transcodeModeBadge.innerText = chkAutoTranscodeMp4.checked
-                        ? 'Active: 768k E-AC-3'
-                        : 'Pass-Through (TV Support Varies)';
-                    transcodeModeBadge.className = chkAutoTranscodeMp4.checked
-                        ? 'badge badge-success'
-                        : 'badge badge-warning text-dark';
+                if (container === 'mp4') {
+                    negDelayModeSelect.disabled = !hasNegDelay;
+                    negDelayBadge.innerText = hasNegDelay ? 'Negative Delay Active' : 'Active when any delay < 0 ms';
+                    negDelayBadge.className = hasNegDelay ? 'badge badge-warning text-dark' : 'badge badge-light border text-muted';
+                    negDelayHint.innerText = 'Choose MP4Box Edit List or lossless ffmpeg -ss physical trim for negative delays.';
                 } else {
-                    codecCompatBanner.style.display = 'none';
+                    negDelayModeSelect.disabled = true;
+                    negDelayBadge.innerText = 'MKV uses native --sync';
+                    negDelayBadge.className = 'badge badge-light border text-muted';
+                    negDelayHint.innerText = 'MKV mode handles positive and negative delays natively via mkvmerge --sync.';
                 }
 
-                if (container === 'mp4' && hasNegDelay) {
-                    negDelayBanner.style.display = 'block';
-                } else {
-                    negDelayBanner.style.display = 'none';
-                }
+                // Telemetry Bar
+                const dtsLabelMap = { keep: 'Keep Original', both: 'Original + Core', core: 'Only Core' };
+                telSourceFmt.innerText = srcFmtLabel;
+                telOutput.innerText = `${container.toUpperCase()} (${outFile})`;
+                telFps.innerText = fps;
+                telAudioRows.innerText = activeTracks.length === 1 && activeTracks[0].isSource
+                    ? '1 (Source Pass-Through)'
+                    : `${activeTracks.length} Row(s)`;
+                telAltGroup.innerText = container === 'mp4' ? (altGroup > 0 ? `group=${altGroup}` : 'None') : 'N/A (MKV)';
+                telDtsAction.innerText = dtsLabelMap[dtsAction] || 'Keep Original';
+                telDiskMode.innerText = useZeroTempStream ? 'Zero-Temp Stream' : 'Eager Cleanup';
 
-                // Telemetry Readout
-                telFps.innerText = `${fps} fps`;
-                telContainer.innerText = (container === 'mp4') ? 'MP4 (dvh1 + dvcC)' : 'MKV (DV Profile 5)';
-                if (!hasExternalTracks && activeTracks.length === 1 && activeTracks[0].isSource) {
-                    telAudio.innerText = 'Source Pass-Through (All Tracks)';
-                } else if (activeTracks.length === 0) {
-                    telAudio.innerText = 'Video Only (0 Audio Tracks)';
-                } else {
-                    const defLabel = activeTracks[0].isSource ? 'Source Audio' : (activeTracks[0].name || activeTracks[0].lang);
-                    telAudio.innerText = `${activeTracks.length} Row(s) (Default: ${defLabel})`;
-                }
-
-                if (useZeroTempStream) {
-                    telDiskSaver.innerText = '~1x 2D size (Zero-Temp Pipe + Eager Cleanup)';
-                    diskModeBadge.innerText = 'Zero-Temp Pipe + Eager Cleanup';
-                    diskModeBadge.className = 'badge badge-success';
-                    document.getElementById('allInOneBadge').innerText = 'Zero-Temp Pipe · Eager Cleanup';
-                } else {
-                    telDiskSaver.innerText = '~1.6x size (Immediate Eager Delete)';
-                    diskModeBadge.innerText = 'Immediate Eager Delete';
-                    diskModeBadge.className = 'badge badge-info';
-                    document.getElementById('allInOneBadge').innerText = 'File-Based · Immediate Eager Delete';
-                }
+                diskModeBadge.innerText = useZeroTempStream ? 'Zero-Temp Stream + Eager Cleanup' : 'File-Based + Immediate Eager Delete';
+                diskModeBadge.className = useZeroTempStream ? 'badge badge-success' : 'badge badge-info';
+                document.getElementById('allInOneBadge').innerText = useZeroTempStream ? 'Zero-Temp Stream · Eager Cleanup' : 'File-Based · Eager Cleanup';
 
                 // =====================================================================
-                // BUILD PYTHON SCRIPT & BASE64 ONE-LINER
+                // BUILD PYTHON SCRIPTS & BASE64 SINGLE-LINE EXECUTORS
                 // =====================================================================
-                const pyScript = buildPythonFilterScript(useZeroTempStream, stripVpsExt);
-                rawPythonPreview.innerText = pyScript;
-                const pyB64 = btoa(pyScript);
-                const pyExecCmd = `${pyBin} -c "import base64;exec(base64.b64decode('${pyB64}'))"`;
+                const stripperPy = buildPythonStripperScript(useZeroTempStream);
+                rawPythonStripperPreview.innerText = stripperPy;
+                const stripperB64 = toBase64Utf8(stripperPy);
+                const stripperExec = `${pyBin} -c "import base64;exec(base64.b64decode('${stripperB64}'))"`;
+
+                const muxCfg = {
+                    src: srcFile,
+                    out: outFile,
+                    container: container,
+                    fps: fps,
+                    alt_group: altGroup,
+                    copy_subs: copySubs,
+                    dts_action: dtsAction,
+                    neg_delay_mode: negDelayModeSelect.value,
+                    tracks: activeTracks.map(t => ({
+                        isSource: !!t.isSource,
+                        filename: t.isSource ? '' : sanitizeFilename(t.filename),
+                        lang: t.lang || 'und',
+                        title: (t.name || getLanguageDefaultName(t.lang || 'und')).trim(),
+                        delay: parseInt(t.delay, 10) || 0
+                    }))
+                };
+
+                const muxPy = buildPythonMuxOrchestratorScript(muxCfg);
+                rawPythonMuxPreview.innerText = muxPy;
+                const muxB64 = toBase64Utf8(muxPy);
+                const muxExec = `${pyBin} -c "import base64;exec(base64.b64decode('${muxB64}'))"`;
 
                 // =====================================================================
-                // STEP 1: PROBE
+                // STEP 1: INSPECT SOURCE
                 // =====================================================================
                 const cmd1 = enforceSingleLine(
-                    `ffprobe -v quiet -select_streams v:0 -show_entries stream=r_frame_rate:stream_side_data -of default=noprint_wrappers=1 "${srcFile}"`
+                    `ffprobe -v quiet -select_streams v:0 -show_entries stream=r_frame_rate:stream_side_data -of default=noprint_wrappers=1 "${srcFile}" && ffprobe -v quiet -show_entries stream=index,codec_type,codec_name,profile,channels:stream_tags=language,title,handler_name -of compact=p=0 "${srcFile}"`
                 );
 
                 // =====================================================================
-                // STEP 2: DEMUX + STRIP 2ND EYE & MULTIVIEW VPS
+                // STEP 2: STRIP 2ND EYE + MULTIVIEW VPS
                 // =====================================================================
                 let cmd2 = '';
                 if (useZeroTempStream) {
                     cmd2 = enforceSingleLine(
-                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc - | ${pyExecCmd}`
+                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc - | ${stripperExec}`
                     );
-                    document.getElementById('lblStep2').innerText = `Step 2: Demux & Strip 2nd Eye${stripVpsExt ? ' + Multiview VPS' : ''} (Zero-Temp Streamed)`;
+                    document.getElementById('lblStep2').innerText = 'Step 2: Strip 3D Second Eye (nuh_layer_id > 0) & Multiview HEVC VPS Extensions (Zero-Temp Stream)';
                     document.getElementById('badgeStep2').innerText = 'ffmpeg | python3 (0 GB raw_mv)';
-                    document.getElementById('noteStep2').innerHTML = '<b>Verify:</b> Prints <code>Kept:</code>, <code>Dropped:</code>, and <code>VPS rewritten:</code> counts and writes only <code>temp_dv20_base_eye.hevc</code>.';
+                    document.getElementById('noteStep2').innerHTML = '<b>Verify:</b> Prints <code>Kept:</code>, <code>Dropped:</code>, and <code>VPS_cleaned:</code> counts and writes only <code>temp_dv20_base_eye.hevc</code>.';
                 } else {
-                    const delRawCmd = buildTempDeleteCmd(['temp_dv20_raw_mv.hevc'], isWin);
+                    const delRaw = isWin ? 'del /f /q "temp_dv20_raw_mv.hevc"' : 'rm -f "temp_dv20_raw_mv.hevc"';
                     cmd2 = enforceSingleLine(
-                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc "temp_dv20_raw_mv.hevc" && ${pyExecCmd} && ${delRawCmd}`
+                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc "temp_dv20_raw_mv.hevc" && ${stripperExec} && ${delRaw}`
                     );
-                    document.getElementById('lblStep2').innerText = `Step 2: Demux, Strip 2nd Eye${stripVpsExt ? ' + Multiview VPS' : ''} & Immediately Delete temp_dv20_raw_mv.hevc`;
-                    document.getElementById('badgeStep2').innerText = isWin ? 'ffmpeg + python + del' : 'ffmpeg + python3 + rm -f';
-                    document.getElementById('noteStep2').innerHTML = '<b>Verify:</b> Extracts <code>temp_dv20_raw_mv.hevc</code>, strips into <code>temp_dv20_base_eye.hevc</code>, and <b>immediately deletes <code>temp_dv20_raw_mv.hevc</code></b> before continuing.';
+                    document.getElementById('lblStep2').innerText = 'Step 2: Extract, Strip 3D Second Eye + VPS & Immediately Delete temp_dv20_raw_mv.hevc';
+                    document.getElementById('badgeStep2').innerText = isWin ? 'ffmpeg + python + del /f /q' : 'ffmpeg + python3 + rm -f';
+                    document.getElementById('noteStep2').innerHTML = '<b>Verify:</b> Extracts <code>temp_dv20_raw_mv.hevc</code>, strips to <code>temp_dv20_base_eye.hevc</code>, and <b>immediately deletes <code>temp_dv20_raw_mv.hevc</code></b> before Step 3.';
                 }
 
                 // =====================================================================
-                // PREP STEP & FINAL MUX + EAGER CLEANUP
+                // STEP 3: ZERO-TRANSCODE AUDIO/SUBS ORCHESTRATOR + FINAL MUX + CLEANUP
                 // =====================================================================
-                const prepCmds = [];
-                const prepTempFiles = [];
-                let cmdMux = '';
-                let muxNoteHtml = '';
+                const cmd3 = enforceSingleLine(muxExec);
+                document.getElementById('lblStep3').innerText = `Step 3: Zero-Transcode Audio/Subtitle Auto-Prep + Final Profile 5 ${container.toUpperCase()} Mux + Eager Temp Cleanup`;
+                document.getElementById('badgeStep3').innerText = container === 'mp4'
+                    ? 'Python Orchestrator + MP4Box + Eager Cleanup'
+                    : 'Python Orchestrator + MP4Box -> Del -> mkvmerge -> Del';
+                document.getElementById('noteStep3').innerHTML = container === 'mp4'
+                    ? `<b>Verify:</b> Auto-probes every source &amp; external audio track, rebuilds fresh Atmos/7.1 <code>dec3</code> &amp; AC-4 <code>dac4</code> headers, applies DTS Action (<code>${dtsLabelMap[dtsAction]}</code>), writes Profile 5 MP4 (<code>group=${altGroup}</code>, zero <code>:disable</code>), and immediately deletes all <code>temp_dv20_*</code> scratch files.`
+                    : `<b>Verify:</b> Wraps Profile 5 video into <code>temp_dv20_v.mp4</code> and <b>immediately deletes <code>temp_dv20_base_eye.hevc</code></b> before <code>mkvmerge</code> runs, muxes 100% lossless audio + all source subtitles/chapters, and deletes all remaining <code>temp_dv20_*</code> files.`;
+
+                // =====================================================================
+                // STEP 4: VERIFY FINAL FILE
+                // =====================================================================
+                let cmd4 = '';
+                const baseVerify = `ffprobe -v quiet -select_streams v:0 -show_entries stream=r_frame_rate,codec_tag_string,view_ids_available:stream_side_data -of default=noprint_wrappers=1 "${outFile}" && ffprobe -v quiet -select_streams a -show_entries stream=index,codec_name,profile,channels:stream_tags=language,handler_name,title -of compact=p=0 "${outFile}"`;
+                const subCountVerify = isWin
+                    ? `ffprobe -v quiet -select_streams s -show_entries stream=index -of csv=p=0 "${outFile}" | Measure-Object -Line`
+                    : `echo "Subtitle tracks:" $(ffprobe -v quiet -select_streams s -show_entries stream=index -of csv=p=0 "${outFile}" | wc -l)`;
 
                 if (container === 'mp4') {
-                    // Per-track :novpsext strictly on HEVC input
-                    const mp4AddArgs = [`-add "temp_dv20_base_eye.hevc:fps=${fps}:novpsext:dvp=5"`];
-
-                    // Extract all source audio tracks if enabled
-                    const sourceTrack = activeTracks.find(t => t.isSource);
-                    if (sourceTrack) {
-                        const srcDelay = parseInt(sourceTrack.delay, 10) || 0;
-                        const srcPhysTrim = (srcDelay < 0) && (negDelayModeSelect.value === 'trim');
-                        const ssPart = srcPhysTrim ? `-ss ${(Math.abs(srcDelay) / 1000).toFixed(3)} ` : '';
-                        prepCmds.push(`ffmpeg -y ${ssPart}-i "${srcFile}" -map 0:a -c:a copy "temp_dv20_orig_audio.mp4"`);
-                        prepTempFiles.push('temp_dv20_orig_audio.mp4');
-                    }
-
-                    // Extract all subtitles if enabled
-                    if (copySubs) {
-                        const subCodec = isSrcMkv ? 'mov_text' : 'copy';
-                        prepCmds.push(`ffmpeg -y -i "${srcFile}" -map 0:s -c:s ${subCodec} "temp_dv20_subs.mp4"`);
-                        prepTempFiles.push('temp_dv20_subs.mp4');
-                    }
-
-                    // Build MP4Box -add arguments in exact user order
-                    let extCounter = 0;
-                    activeTracks.forEach((track, idx) => {
-                        const isFirst = (idx === 0);
-                        const delayMs = parseInt(track.delay, 10) || 0;
-                        const needPhysTrim = (delayMs < 0) && (negDelayModeSelect.value === 'trim');
-
-                        if (track.isSource) {
-                            const effDelay = needPhysTrim ? 0 : delayMs;
-                            if (!hasExternalTracks && effDelay === 0) {
-                                // Only Source Audio & 0 delay -> preserve all original metadata/flags untouched
-                                mp4AddArgs.push(`-add "temp_dv20_orig_audio.mp4"`);
-                            } else {
-                                let opts = 'temp_dv20_orig_audio.mp4';
-                                if (hasExternalTracks) {
-                                    opts += isFirst ? ':group=1' : ':group=1:disable';
-                                }
-                                if (effDelay !== 0) {
-                                    opts += `:delay=${effDelay}`;
-                                }
-                                mp4AddArgs.push(`-add "${opts}"`);
-                            }
-                        } else {
-                            extCounter++;
-                            const extFile = sanitizeFilename(track.filename);
-                            const label = sanitizeMp4BoxLabel(track.name || track.lang);
-                            const codec = detectAudioCodec(track);
-                            const needTranscode = codec.mp4Incompat && chkAutoTranscodeMp4.checked;
-
-                            let inputRef = extFile;
-                            let effDelay = delayMs;
-
-                            if (needTranscode || needPhysTrim) {
-                                const ssPart = needPhysTrim ? `-ss ${(Math.abs(delayMs) / 1000).toFixed(3)} ` : '';
-                                if (needTranscode) {
-                                    const tmpName = `temp_dv20_ext_${extCounter}.eac3`;
-                                    prepCmds.push(`ffmpeg -y ${ssPart}-i "${extFile}" -c:a eac3 -b:a 768k "${tmpName}"`);
-                                    prepTempFiles.push(tmpName);
-                                    inputRef = tmpName;
-                                } else {
-                                    const tmpName = `temp_dv20_ext_${extCounter}.${codec.ext}`;
-                                    prepCmds.push(`ffmpeg -y ${ssPart}-i "${extFile}" -c:a copy "${tmpName}"`);
-                                    prepTempFiles.push(tmpName);
-                                    inputRef = tmpName;
-                                }
-                                if (needPhysTrim) effDelay = 0;
-                            }
-
-                            let opts = `${inputRef}:lang=${track.lang}:name=${label}:group=1`;
-                            if (!isFirst) opts += ':disable';
-                            if (effDelay !== 0) opts += `:delay=${effDelay}`;
-                            mp4AddArgs.push(`-add "${opts}"`);
-                        }
-                    });
-
-                    if (copySubs) {
-                        mp4AddArgs.push(`-add "temp_dv20_subs.mp4"`);
-                    }
-
-                    const mp4DeleteList = ['temp_dv20_base_eye.hevc', ...prepTempFiles];
-                    const eagerDelCmd = buildTempDeleteCmd(mp4DeleteList, isWin);
-
-                    cmdMux = enforceSingleLine(
-                        `MP4Box ${mp4AddArgs.join(' ')} -brand mp42 -ab dby1 -new "${outFile}" && ${eagerDelCmd}`
-                    );
-                    document.getElementById('badgeStepMux').innerText = isWin ? 'MP4Box + del' : 'MP4Box + rm -f';
-                    muxNoteHtml = `<b>Verify:</b> Writes Profile 5 MP4 (<code>dvh1</code> + <code>dvcC</code>) with per-track <code>:novpsext</code>, then <b>immediately deletes</b> <code>${mp4DeleteList.join('</code>, <code>')}</code> on success.`;
+                    const disoCheck = isWin
+                        ? `MP4Box -diso "${outFile}" -std | Select-String -Pattern "EC3SpecificBox|flag_ec3_extension|complexity_index|num_dep_sub|chan_loc|AC4SpecificBox|MLPSpecificBox"`
+                        : `MP4Box -diso "${outFile}" -std | grep -i -E "EC3SpecificBox|flag_ec3_extension|complexity_index|num_dep_sub|chan_loc|AC4SpecificBox|MLPSpecificBox"`;
+                    cmd4 = enforceSingleLine(`${baseVerify} && ${subCountVerify} && ${disoCheck}`);
+                    document.getElementById('badgeStep4').innerText = 'ffprobe + MP4Box -diso';
+                    document.getElementById('noteStep4').innerHTML = '<b>Verify:</b> Confirms <code>dv_profile=5</code>, zero <code>view_ids_available</code>, lists all audio tracks in order, counts subtitles, and inspects <code>EC3SpecificBox</code> (Atmos/7.1), <code>AC4SpecificBox</code>, and <code>MLPSpecificBox</code> headers.';
                 } else {
-                    // MKV MODE:
-                    // Stage A: MP4Box wraps temp_dv20_base_eye.hevc -> temp_dv20_video.mp4 AND IMMEDIATELY deletes temp_dv20_base_eye.hevc
-                    // Stage B: mkvmerge builds final MKV directly from temp_dv20_video.mp4 + audio/subs AND IMMEDIATELY deletes temp_dv20_video.mp4
-                    const mkvAudioArgs = [];
-                    activeTracks.forEach((track, idx) => {
-                        const isFirst = (idx === 0);
-                        const delayMs = parseInt(track.delay, 10) || 0;
-
-                        if (track.isSource) {
-                            let part = `--no-video --no-subtitles --no-chapters`;
-                            if (!isFirst) part += ` --default-track-flag -1:no`;
-                            if (delayMs !== 0) part += ` --sync -1:${delayMs}`;
-                            part += ` "${srcFile}"`;
-                            mkvAudioArgs.push(part);
-                        } else {
-                            const extFile = sanitizeFilename(track.filename);
-                            const label = sanitizeMkvLabel(track.name || track.lang);
-                            let part = `--language 0:${track.lang} --track-name "0:${label}" --default-track-flag 0:${isFirst ? 'yes' : 'no'}`;
-                            if (delayMs !== 0) part += ` --sync 0:${delayMs}`;
-                            part += ` "${extFile}"`;
-                            mkvAudioArgs.push(part);
-                        }
-                    });
-
-                    const sourceSubsChapPart = copySubs
-                        ? ` -D -A "${srcFile}"`
-                        : ` -D -A -S "${srcFile}"`;
-
-                    const delBaseCmd = buildTempDeleteCmd(['temp_dv20_base_eye.hevc'], isWin);
-                    const delVideoCmd = buildTempDeleteCmd(['temp_dv20_video.mp4'], isWin);
-
-                    cmdMux = enforceSingleLine(
-                        `MP4Box -add "temp_dv20_base_eye.hevc:fps=${fps}:novpsext:dvp=5" -brand mp42 -ab dby1 -new "temp_dv20_video.mp4" && ${delBaseCmd} && mkvmerge -o "${outFile}" "temp_dv20_video.mp4" ${mkvAudioArgs.join(' ')}${sourceSubsChapPart} && ${delVideoCmd}`
-                    );
-                    document.getElementById('badgeStepMux').innerText = 'MP4Box -> Eager Del -> mkvmerge -> Eager Del';
-                    muxNoteHtml = `<b>Two-Stage Disk-Safe MKV Mux:</b> Wraps <code>temp_dv20_base_eye.hevc</code> into <code>temp_dv20_video.mp4</code> and <b>immediately deletes <code>temp_dv20_base_eye.hevc</code></b> before <code>mkvmerge</code> starts, then writes lossless <code>${outFile}</code> and <b>immediately deletes <code>temp_dv20_video.mp4</code></b>.`;
+                    cmd4 = enforceSingleLine(`${baseVerify} && ${subCountVerify}`);
+                    document.getElementById('badgeStep4').innerText = 'ffprobe verify';
+                    document.getElementById('noteStep4').innerHTML = '<b>Verify:</b> Confirms <code>dv_profile=5</code>, zero <code>view_ids_available</code>, lists all lossless audio tracks in order, and reports the total subtitle track count.';
                 }
 
                 // =====================================================================
-                // STEP NUMBERING & OUTPUT BOXES
+                // BONUS: ALL-IN-ONE SINGLE-LINE PIPELINE
                 // =====================================================================
-                let stepIdx = 3;
-                const stepPrepCard = document.getElementById('stepPrepCard');
-                const cmdPrep = prepCmds.length > 0 ? enforceSingleLine(prepCmds.join(' && ')) : '';
+                const cmdAll = enforceSingleLine(`${cmd2} && ${cmd3}`);
 
-                if (cmdPrep) {
-                    stepPrepCard.style.display = 'block';
-                    document.getElementById('lblStepPrep').innerText = `Step ${stepIdx}: Prepare Source Audio / Subtitles / External Tracks (${prepCmds.length} Task${prepCmds.length > 1 ? 's' : ''})`;
-                    document.getElementById('noteStepPrep').innerHTML = `<b>Verify:</b> Creates <code>${prepTempFiles.join('</code>, <code>')}</code>; all are automatically deleted right after final muxing.`;
-                    document.getElementById('cmdStepPrep').innerText = cmdPrep;
-                    stepIdx++;
-                } else {
-                    stepPrepCard.style.display = 'none';
-                }
-
-                document.getElementById('lblStepMux').innerText = `Step ${stepIdx}: Mux Final Dolby Vision Profile 5 ${container.toUpperCase()} + Eager Temp Cleanup`;
-                document.getElementById('noteStepMux').innerHTML = muxNoteHtml;
-                document.getElementById('cmdStepMux').innerText = cmdMux;
-
-                // All-in-One Pipeline
-                const chain = [cmd2];
-                if (cmdPrep) chain.push(cmdPrep);
-                chain.push(cmdMux);
-                document.getElementById('cmdAllInOne').innerText = enforceSingleLine(chain.join(' && '));
-
-                document.getElementById('allInOneDesc').innerHTML = useZeroTempStream
-                    ? `Streams <code>${srcFile}</code> directly through <code>python3</code> (<b>0 GB</b> <code>temp_dv20_raw_mv.hevc</code>), ${container === 'mkv' ? 'wraps Profile 5 &amp; immediately deletes <code>temp_dv20_base_eye.hevc</code> before <code>mkvmerge</code>, then deletes <code>temp_dv20_video.mp4</code>' : 'muxes Profile 5 &amp; immediately deletes all <code>temp_dv20_*</code> scratch files'}.`
-                    : `Extracts &amp; strips <code>temp_dv20_raw_mv.hevc</code> with <b>immediate deletion</b> right after stripping, ${container === 'mkv' ? 'wraps Profile 5 &amp; immediately deletes <code>temp_dv20_base_eye.hevc</code> before <code>mkvmerge</code>, then deletes <code>temp_dv20_video.mp4</code>' : 'muxes Profile 5 &amp; immediately deletes all <code>temp_dv20_*</code> scratch files'}.`;
-
-                // Step 1 & Verification Commands
+                // Populate boxes
                 document.getElementById('cmdStep1').innerText = cmd1;
                 document.getElementById('cmdStep2').innerText = cmd2;
-
-                document.getElementById('cmdVerifyVideo').innerText = enforceSingleLine(
-                    `ffprobe -v quiet -select_streams v:0 -show_entries stream=r_frame_rate,codec_tag_string,view_ids_available:stream_side_data -of default=noprint_wrappers=1 "${outFile}"`
-                );
-                document.getElementById('cmdVerifyAudio').innerText = enforceSingleLine(
-                    `ffprobe -v quiet -select_streams a -show_entries stream=index,codec_name,channels:stream_tags=language,title,handler_name -of compact=p=0 "${outFile}"`
-                );
-                document.getElementById('cmdVerifySubs').innerText = enforceSingleLine(
-                    isWin
-                        ? `ffprobe -v quiet -select_streams s -show_entries stream=index -of csv=p=0 "${outFile}" | find /c /v ""`
-                        : `ffprobe -v quiet -select_streams s -show_entries stream=index -of csv=p=0 "${outFile}" | wc -l`
-                );
+                document.getElementById('cmdStep3').innerText = cmd3;
+                document.getElementById('cmdStep4').innerText = cmd4;
+                document.getElementById('cmdAllInOne').innerText = cmdAll;
             }
 
             // =========================================================================
@@ -1748,6 +2002,11 @@ def strip_vps(n):
                 updateAllCommands();
             });
 
+            chkFpsFrac.addEventListener('change', function() {
+                refreshFpsDropdownLabels();
+                updateAllCommands();
+            });
+
             srcFileInput.addEventListener('input', function() {
                 renderAudioTracks();
             });
@@ -1762,16 +2021,10 @@ def strip_vps(n):
                 updateAllCommands();
             });
 
-            btnSwitchToMkv.addEventListener('click', function() {
-                containerSelect.value = 'mkv';
-                containerSelect.dispatchEvent(new Event('change'));
-            });
-
             btnAddAudioTrack.addEventListener('click', function() {
                 audioTracks.push({
                     uid: nextTrackUid++,
                     isSource: false,
-                    enabled: true,
                     filename: '',
                     lang: 'hin',
                     name: 'Hindi',
@@ -1780,20 +2033,37 @@ def strip_vps(n):
                 renderAudioTracks();
             });
 
+            btnRestoreSourceAudio.addEventListener('click', function() {
+                if (!audioTracks.some(t => t.isSource)) {
+                    audioTracks.unshift({
+                        uid: nextTrackUid++,
+                        isSource: true,
+                        filename: '',
+                        lang: 'eng',
+                        name: 'All Original Source Audio Tracks',
+                        delay: 0
+                    });
+                    renderAudioTracks();
+                }
+            });
+
             [
                 outFileInput,
                 fpsSelect,
                 customFpsInput,
-                chkStripVpsExt,
+                audioAltGroupInput,
                 chkCopySubs,
-                chkAutoTranscodeMp4,
+                dtsActionSelect,
                 negDelayModeSelect
             ].forEach(el => {
                 el.addEventListener('change', updateAllCommands);
-                if (el.type === 'text') el.addEventListener('input', updateAllCommands);
+                if (el.type === 'text' || el.type === 'number') {
+                    el.addEventListener('input', updateAllCommands);
+                }
             });
 
             // Initialize UI
+            refreshFpsDropdownLabels();
             renderAudioTracks();
         })();
 
