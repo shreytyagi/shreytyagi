@@ -706,8 +706,8 @@
                                     <span class="badge badge-light border text-muted" id="negDelayBadge">Active when any delay &lt; 0 ms</span>
                                 </div>
                                 <select class="form-control font-weight-bold" id="negDelayModeSelect">
-                                    <option value="elst" selected>MP4Box Edit List (:delay=-N) — Instant &amp; Lossless</option>
-                                    <option value="trim">FFmpeg Physical Trim (-ss) — Best for Older Smart TVs</option>
+                                    <option value="elst">MP4Box Edit List (:delay=-N) — Instant &amp; Lossless</option>
+                                    <option value="trim" selected>FFmpeg Physical Trim (-ss) — Best for Older Smart TVs</option>
                                 </select>
                                 <span class="helper-hint" id="negDelayHint">Applies to negative delays in MP4 mode; MKV uses native <code>mkvmerge --sync</code>.</span>
                             </div>
@@ -820,10 +820,10 @@
                 <!-- Step 2: Zero-Transcode Audio, Subtitle & Final Mux + Instant dec3 Verification + Cleanup -->
                 <div class="console-panel" style="border-left: 4px solid #28a745 !important;">
                     <div class="panel-header-bar">
-                        <span class="panel-subtitle text-success" id="lblStep2">Step 2: Zero-Transcode Audio/Subtitle Prep + Final Profile 5 MP4 Mux + Instant dec3 Verify + Cleanup</span>
-                        <span class="badge badge-success" id="badgeStep2">Python Orchestrator + MP4Box + Eager Cleanup</span>
+                        <span class="panel-subtitle text-success" id="lblStep2">Step 2: Zero-Transcode Audio/Subtitle Prep + Final Profile 5 MP4 Mux + 2-Layer Atmos dec3 Engine + Cleanup</span>
+                        <span class="badge badge-success" id="badgeStep2">Python Orchestrator + MP4Box + 2-Layer dec3 Patcher</span>
                     </div>
-                    <div class="verify-note" id="noteStep2"><b>Verify:</b> Places your chosen Default track first (MP4) or sets <code>--default-track-flag 0:yes</code> (MKV), applies per-track Atmos/7.1 signaling, handles DTS Core &amp; subtitles safely, verifies every <code>dec3</code> box from the MP4 <code>moov</code> atom in &lt;0.1s, and immediately deletes all <code>temp_dv20_*</code> files.</div>
+                    <div class="verify-note" id="noteStep2"><b>Verify:</b> Places your chosen Default track first (MP4) or sets <code>--default-track-flag 0:yes</code> (MKV), guarantees Dolby Atmos <code>dec3</code> bytes via Layer-1 pre-mux temp MP4 + Layer-2 zero-copy in-place <code>moov/dec3</code> verification/patching, handles DTS Core &amp; subtitles safely, and immediately deletes all <code>temp_dv20_*</code> files.</div>
                     <pre class="cmd-box"><code id="cmdStep2"></code></pre>
                     <button type="button" class="btn btn-success px-4 shadow-sm font-weight-bold" onclick="copyTextById('cmdStep2', this, 'Copy Step 2 Command', 'btn-success')">Copy Step 2 Command</button>
                 </div>
@@ -881,52 +881,102 @@
     <script>
         (function() {
             // =========================================================================
-            // LANGUAGE DEFINITIONS (INDIAN + GLOBAL)
+            // CONSTANTS & METADATA TABLES
             // =========================================================================
             const LANGUAGES = [
-                { code: 'eng', defaultName: 'English',      label: 'English (eng)' },
-                { code: 'hin', defaultName: 'Hindi',        label: 'Hindi (hin)' },
-                { code: 'tam', defaultName: 'Tamil',        label: 'Tamil (tam)' },
-                { code: 'tel', defaultName: 'Telugu',       label: 'Telugu (tel)' },
-                { code: 'mal', defaultName: 'Malayalam',    label: 'Malayalam (mal)' },
-                { code: 'kan', defaultName: 'Kannada',      label: 'Kannada (kan)' },
-                { code: 'ben', defaultName: 'Bengali',      label: 'Bengali (ben)' },
-                { code: 'mar', defaultName: 'Marathi',      label: 'Marathi (mar)' },
-                { code: 'guj', defaultName: 'Gujarati',     label: 'Gujarati (guj)' },
-                { code: 'pan', defaultName: 'Punjabi',      label: 'Punjabi (pan)' },
-                { code: 'spa', defaultName: 'Spanish',      label: 'Spanish (spa)' },
-                { code: 'fra', defaultName: 'French',       label: 'French (fra)' },
-                { code: 'deu', defaultName: 'German',       label: 'German (deu)' },
-                { code: 'ita', defaultName: 'Italian',      label: 'Italian (ita)' },
-                { code: 'jpn', defaultName: 'Japanese',     label: 'Japanese (jpn)' },
-                { code: 'kor', defaultName: 'Korean',       label: 'Korean (kor)' },
-                { code: 'zho', defaultName: 'Chinese',      label: 'Chinese (zho)' },
-                { code: 'ara', defaultName: 'Arabic',       label: 'Arabic (ara)' },
-                { code: 'rus', defaultName: 'Russian',      label: 'Russian (rus)' },
-                { code: 'por', defaultName: 'Portuguese',   label: 'Portuguese (por)' },
-                { code: 'und', defaultName: 'Undetermined', label: 'Undetermined (und)' }
+                { code: 'hin', label: 'Hindi (hin)', defaultName: 'Hindi' },
+                { code: 'eng', label: 'English (eng)', defaultName: 'English' },
+                { code: 'tam', label: 'Tamil (tam)', defaultName: 'Tamil' },
+                { code: 'tel', label: 'Telugu (tel)', defaultName: 'Telugu' },
+                { code: 'mal', label: 'Malayalam (mal)', defaultName: 'Malayalam' },
+                { code: 'kan', label: 'Kannada (kan)', defaultName: 'Kannada' },
+                { code: 'ben', label: 'Bengali (ben)', defaultName: 'Bengali' },
+                { code: 'mar', label: 'Marathi (mar)', defaultName: 'Marathi' },
+                { code: 'guj', label: 'Gujarati (guj)', defaultName: 'Gujarati' },
+                { code: 'pan', label: 'Punjabi (pan)', defaultName: 'Punjabi' },
+                { code: 'jpn', label: 'Japanese (jpn)', defaultName: 'Japanese' },
+                { code: 'kor', label: 'Korean (kor)', defaultName: 'Korean' },
+                { code: 'spa', label: 'Spanish (spa)', defaultName: 'Spanish' },
+                { code: 'fra', label: 'French (fra)', defaultName: 'French' },
+                { code: 'deu', label: 'German (deu)', defaultName: 'German' },
+                { code: 'ita', label: 'Italian (ita)', defaultName: 'Italian' },
+                { code: 'por', label: 'Portuguese (por)', defaultName: 'Portuguese' },
+                { code: 'zho', label: 'Chinese (zho)', defaultName: 'Chinese' },
+                { code: 'rus', label: 'Russian (rus)', defaultName: 'Russian' },
+                { code: 'ara', label: 'Arabic (ara)', defaultName: 'Arabic' },
+                { code: 'und', label: 'Undetermined (und)', defaultName: 'Audio' }
             ];
 
             const DEFAULT_LANG_NAME_SET = new Set(LANGUAGES.map(l => l.defaultName.toLowerCase()));
 
             const SIGNAL_MODES = [
-                { value: 'auto',     label: 'Auto-Detect (Scan Bitstream)' },
-                { value: 'atmos16',  label: 'Dolby Atmos (E-AC-3 JOC — Force dlba=16)' },
-                { value: 'atmos12',  label: 'Dolby Atmos (E-AC-3 JOC — Force dlba=12)' },
-                { value: 'ddp71',    label: 'Dolby Digital Plus 7.1 (DD+ 7.1)' },
-                { value: 'standard', label: 'Standard (5.1 / 2.0 / Non-Atmos)' }
+                { value: 'auto', label: 'Auto-Detect (Bit-Inspect E-AC-3 Atmos / 7.1 / Standard)' },
+                { value: 'atmos16', label: 'Force Dolby Atmos (E-AC-3 JOC · Complexity Index 16)' },
+                { value: 'atmos12', label: 'Force Dolby Atmos (E-AC-3 JOC · Complexity Index 12)' },
+                { value: 'ddp71', label: 'Dolby Digital Plus 7.1 (Dependent Substream · No Atmos)' },
+                { value: 'standard', label: 'Standard 5.1 / 2.0 / 1.0 (No Atmos Flag)' }
             ];
 
-            function getLanguageDefaultName(code) {
-                const found = LANGUAGES.find(l => l.code === code);
-                return found ? found.defaultName : code;
-            }
+            // =========================================================================
+            // DOM ELEMENT REFERENCES
+            // =========================================================================
+            const osSelector = document.getElementById('osSelector');
+            const guideMac = document.getElementById('guideMac');
+            const guideWin = document.getElementById('guideWin');
+            const guideLinux = document.getElementById('guideLinux');
+
+            const srcFileInput = document.getElementById('srcFile');
+            const outFileInput = document.getElementById('outFile');
+            const srcFormatBadge = document.getElementById('srcFormatBadge');
+
+            const containerSelect = document.getElementById('containerSelect');
+            const containerCol = document.getElementById('containerCol');
+            const fpsSelect = document.getElementById('fpsSelect');
+            const fpsCol = document.getElementById('fpsCol');
+            const customFpsCol = document.getElementById('customFpsCol');
+            const customFpsInput = document.getElementById('customFpsInput');
+            const altGroupCol = document.getElementById('altGroupCol');
+            const audioAltGroupInput = document.getElementById('audioAltGroup');
+            const altGroupHint = document.getElementById('altGroupHint');
+            const infoAltGroupNum = document.getElementById('infoAltGroupNum');
+
+            const dtsActionSelect = document.getElementById('dtsActionSelect');
+            const negDelayModeSelect = document.getElementById('negDelayModeSelect');
+            const negDelayBadge = document.getElementById('negDelayBadge');
+            const negDelayHint = document.getElementById('negDelayHint');
+
+            const chkZeroTempStream = document.getElementById('chkZeroTempStream');
+            const streamModeCard = document.getElementById('streamModeCard');
+            const streamModeLabel = document.getElementById('streamModeLabel');
+            const streamModeSubtext = document.getElementById('streamModeSubtext');
+            const diskModeBadge = document.getElementById('diskModeBadge');
+            const chkCopySubs = document.getElementById('chkCopySubs');
+            const subsSubtext = document.getElementById('subsSubtext');
+
+            const collisionWarnBanner = document.getElementById('collisionWarnBanner');
+            const collisionNameText = document.getElementById('collisionNameText');
+            const collisionSafeText = document.getElementById('collisionSafeText');
+
+            const telSourceFmt = document.getElementById('telSourceFmt');
+            const telOutput = document.getElementById('telOutput');
+            const telAudioRows = document.getElementById('telAudioRows');
+            const telDefaultTrack = document.getElementById('telDefaultTrack');
+            const telDtsAction = document.getElementById('telDtsAction');
+            const telDiskMode = document.getElementById('telDiskMode');
+
+            const audioTrackList = document.getElementById('audioTrackList');
+            const btnAddAudioTrack = document.getElementById('btnAddAudioTrack');
+            const btnRestoreSourceAudio = document.getElementById('btnRestoreSourceAudio');
+
+            const rawPythonStripperPreview = document.getElementById('rawPythonStripperPreview');
+            const rawPythonMuxPreview = document.getElementById('rawPythonMuxPreview');
 
             // =========================================================================
-            // DEFAULT AUDIO TRACK LIST (ONLY SOURCE PASS-THROUGH ON LOAD)
+            // APPLICATION STATE
             // =========================================================================
             let nextTrackUid = 2;
             let defaultTrackUid = 1;
+            let userPreferredStream = true;
             let audioTracks = [
                 {
                     uid: 1,
@@ -940,93 +990,33 @@
             ];
 
             // =========================================================================
-            // DOM REFERENCES
+            // HELPER UTILITIES
             // =========================================================================
-            const osSelector = document.getElementById('osSelector');
-            const guideMac = document.getElementById('guideMac');
-            const guideWin = document.getElementById('guideWin');
-            const guideLinux = document.getElementById('guideLinux');
-
-            const srcFileInput = document.getElementById('srcFile');
-            const outFileInput = document.getElementById('outFile');
-            const srcFormatBadge = document.getElementById('srcFormatBadge');
-            const containerSelect = document.getElementById('containerSelect');
-            const containerCol = document.getElementById('containerCol');
-            const fpsSelect = document.getElementById('fpsSelect');
-            const fpsCol = document.getElementById('fpsCol');
-            const customFpsCol = document.getElementById('customFpsCol');
-            const customFpsInput = document.getElementById('customFpsInput');
-            const altGroupCol = document.getElementById('altGroupCol');
-            const audioAltGroupInput = document.getElementById('audioAltGroup');
-            const altGroupHint = document.getElementById('altGroupHint');
-            const infoAltGroupNum = document.getElementById('infoAltGroupNum');
-
-            const chkZeroTempStream = document.getElementById('chkZeroTempStream');
-            const streamModeCard = document.getElementById('streamModeCard');
-            const streamModeLabel = document.getElementById('streamModeLabel');
-            const streamModeSubtext = document.getElementById('streamModeSubtext');
-            const diskModeBadge = document.getElementById('diskModeBadge');
-
-            const chkCopySubs = document.getElementById('chkCopySubs');
-            const subsSubtext = document.getElementById('subsSubtext');
-
-            const dtsActionSelect = document.getElementById('dtsActionSelect');
-            const negDelayModeSelect = document.getElementById('negDelayModeSelect');
-            const negDelayBadge = document.getElementById('negDelayBadge');
-            const negDelayHint = document.getElementById('negDelayHint');
-
-            const collisionWarnBanner = document.getElementById('collisionWarnBanner');
-            const collisionNameText = document.getElementById('collisionNameText');
-            const collisionSafeText = document.getElementById('collisionSafeText');
-
-            const btnAddAudioTrack = document.getElementById('btnAddAudioTrack');
-            const btnRestoreSourceAudio = document.getElementById('btnRestoreSourceAudio');
-            const audioTrackList = document.getElementById('audioTrackList');
-
-            const rawPythonStripperPreview = document.getElementById('rawPythonStripperPreview');
-            const rawPythonMuxPreview = document.getElementById('rawPythonMuxPreview');
-
-            // Telemetry DOM
-            const telSourceFmt = document.getElementById('telSourceFmt');
-            const telOutput = document.getElementById('telOutput');
-            const telAudioRows = document.getElementById('telAudioRows');
-            const telDefaultTrack = document.getElementById('telDefaultTrack');
-            const telDtsAction = document.getElementById('telDtsAction');
-            const telDiskMode = document.getElementById('telDiskMode');
-
-            let userPreferredStream = true;
-
-            // =========================================================================
-            // HELPERS
-            // =========================================================================
-            function toBase64Utf8(str) {
-                return btoa(unescape(encodeURIComponent(str)));
-            }
-
             function sanitizeFilename(str) {
-                return String(str || '').replace(/["'\r\n]/g, '').trim();
+                return String(str || '').replace(/[\r\n"'`]+/g, '').trim();
             }
 
-            function enforceSingleLine(cmd) {
-                return String(cmd || '').replace(/[\r\n]+/g, ' ').trim();
+            function getLanguageDefaultName(code) {
+                const found = LANGUAGES.find(l => l.code === code);
+                return found ? found.defaultName : 'Audio';
             }
 
             function getActiveFpsString() {
                 if (fpsSelect.value === 'custom') {
                     return sanitizeFilename(customFpsInput.value) || '48';
                 }
-                return fpsSelect.value || '48';
+                return fpsSelect.value;
             }
 
             function getAltGroupValue() {
                 const parsed = parseInt(audioAltGroupInput.value, 10);
-                if (isNaN(parsed) || parsed < 0) return 0;
+                if (isNaN(parsed) || parsed < 0) return 2;
                 return Math.min(99, parsed);
             }
 
             function ensureValidDefaultTrack() {
                 if (audioTracks.length === 0) {
-                    defaultTrackUid = -1;
+                    defaultTrackUid = null;
                     return;
                 }
                 if (!audioTracks.some(t => t.uid === defaultTrackUid)) {
@@ -1036,220 +1026,251 @@
 
             function detectAudioCodecBadge(track) {
                 if (track.isSource) {
-                    return { label: 'Source Pass-Through', badgeClass: 'badge-primary' };
+                    return { label: 'Original Source Audio', badgeClass: 'badge-primary' };
                 }
-                const fn = (track.filename || '').toLowerCase().trim();
-                const ext = fn.includes('.') ? fn.split('.').pop() : '';
-                switch (ext) {
-                    case 'eac3':
-                    case 'ec3':
-                        return { label: 'E-AC-3 (DD+ / Atmos)', badgeClass: 'badge-info' };
-                    case 'ac3':
-                        return { label: 'AC-3', badgeClass: 'badge-info' };
-                    case 'ac4':
-                        return { label: 'Dolby AC-4 (dac4)', badgeClass: 'badge-primary' };
-                    case 'thd':
-                    case 'mlp':
-                        return { label: 'TrueHD / MLP (mlpa)', badgeClass: 'badge-dark' };
-                    case 'dts':
-                    case 'dtshd':
-                    case 'dtsma':
-                        return { label: 'DTS / DTS-HD / DTS:X', badgeClass: 'badge-warning text-dark' };
-                    case 'flac':
-                        return { label: 'FLAC (fLaC)', badgeClass: 'badge-success' };
-                    case 'm4a':
-                    case 'aac':
-                    case 'alac':
-                        return { label: 'AAC / ALAC', badgeClass: 'badge-success' };
-                    case 'opus':
-                        return { label: 'Opus', badgeClass: 'badge-secondary' };
-                    case 'mp3':
-                        return { label: 'MP3', badgeClass: 'badge-secondary' };
-                    default:
-                        return { label: ext ? ext.toUpperCase() : 'EXTERNAL AUDIO', badgeClass: 'badge-secondary' };
+                const fn = (track.filename || '').trim().toLowerCase();
+                if (/\.(eac3|ec3)$/.test(fn)) {
+                    return { label: 'E-AC-3 (DD+ / Atmos)', badgeClass: 'badge-primary' };
                 }
+                if (/\.ac3$/.test(fn)) {
+                    return { label: 'AC-3 (Dolby Digital)', badgeClass: 'badge-info' };
+                }
+                if (/\.ac4$/.test(fn)) {
+                    return { label: 'Dolby AC-4 (Immersive)', badgeClass: 'badge-primary' };
+                }
+                if (/\.(thd|mlp)$/.test(fn)) {
+                    return { label: 'TrueHD / MLP (Lossless)', badgeClass: 'badge-warning text-dark' };
+                }
+                if (/\.(dts|dtshd|dtsma)$/.test(fn)) {
+                    return { label: 'DTS / DTS-HD (Lossless)', badgeClass: 'badge-warning text-dark' };
+                }
+                if (/\.flac$/.test(fn)) {
+                    return { label: 'FLAC (Lossless)', badgeClass: 'badge-info' };
+                }
+                if (/\.(m4a|aac|mp4|mov|alac)$/.test(fn)) {
+                    return { label: 'AAC / ALAC / MP4 Audio', badgeClass: 'badge-secondary' };
+                }
+                if (/\.(mkv|mka)$/.test(fn)) {
+                    return { label: 'Matroska Audio Container', badgeClass: 'badge-secondary' };
+                }
+                return { label: 'External Audio (Zero-Transcode)', badgeClass: 'badge-secondary' };
+            }
+
+            function enforceSingleLine(cmd) {
+                return String(cmd || '').replace(/[\r\n]+/g, ' ').replace(/\s{2,}/g, ' ').trim();
+            }
+
+            function toBase64Utf8(str) {
+                const bytes = new TextEncoder().encode(str);
+                let binary = '';
+                const chunkSize = 0x8000;
+                for (let i = 0; i < bytes.length; i += chunkSize) {
+                    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+                }
+                return btoa(binary);
             }
 
             // =========================================================================
             // PYTHON SCRIPT 1: HEVC LAYER-0 + MULTIVIEW VPS EXTENSION STRIPPER
             // =========================================================================
-            function buildPythonStripperScript(useStream) {
-                const openBlock = useStream
-                    ? `f = sys.stdin.buffer\nwith open("temp_dv20_base_eye.hevc", "wb") as o:\n    b = bytearray()\n    while len(b) < 65536:\n        m = f.read(65536)\n        if not m:\n            break\n        b.extend(m)`
-                    : `with open("temp_dv20_raw_mv.hevc", "rb") as f, open("temp_dv20_base_eye.hevc", "wb") as o:\n    b = bytearray(f.read(C))`;
+            function buildPythonStripperScript(useStdin) {
+                const openInputLine = useStdin
+                    ? 'fin = sys.stdin.buffer'
+                    : 'fin = open("temp_dv20_raw_mv.hevc", "rb")';
+                const closeInputLine = useStdin ? 'pass' : 'fin.close()';
 
                 return [
                     'import sys',
                     '',
-                    'C = 16 * 1024 * 1024',
-                    'sc = bytes.fromhex("000001")',
-                    'k = d = v = 0',
-                    'vps_cache = {}',
+                    'CHUNK = 16 * 1024 * 1024',
+                    'SC = b"\\x00\\x00\\x01"',
                     '',
-                    'def strip_vps(n):',
-                    '    if n in vps_cache:',
-                    '        return vps_cache[n]',
+                    'def remove_epb(data):',
+                    '    out = bytearray()',
+                    '    i = 0',
+                    '    n = len(data)',
+                    '    while i < n:',
+                    '        if i + 2 < n and data[i] == 0 and data[i + 1] == 0 and data[i + 2] == 3:',
+                    '            out.append(0)',
+                    '            out.append(0)',
+                    '            i += 3',
+                    '        else:',
+                    '            out.append(data[i])',
+                    '            i += 1',
+                    '    return bytes(out)',
+                    '',
+                    'def add_epb(data):',
+                    '    out = bytearray()',
+                    '    zeros = 0',
+                    '    for b in data:',
+                    '        if zeros == 2 and b <= 3:',
+                    '            out.append(3)',
+                    '            zeros = 0',
+                    '        out.append(b)',
+                    '        zeros = zeros + 1 if b == 0 else 0',
+                    '    return bytes(out)',
+                    '',
+                    'class BitReader:',
+                    '    def __init__(self, data):',
+                    '        self.data = data',
+                    '        self.pos = 0',
+                    '        self.total = len(data) * 8',
+                    '    def read(self, n):',
+                    '        v = 0',
+                    '        for _ in range(n):',
+                    '            b = (self.data[self.pos >> 3] >> (7 - (self.pos & 7))) & 1',
+                    '            v = (v << 1) | b',
+                    '            self.pos += 1',
+                    '        return v',
+                    '    def read_bits_str(self, n):',
+                    '        return "".join(str(self.read(1)) for _ in range(n))',
+                    '    def read_ue(self):',
+                    '        z = 0',
+                    '        while self.pos < self.total and self.read(1) == 0:',
+                    '            z += 1',
+                    '        if z == 0:',
+                    '            return 0, "1"',
+                    '        suf = self.read(z)',
+                    '        val = (1 << z) - 1 + suf',
+                    '        return val, ("0" * z) + "1" + format(suf, f"0{z}b")',
+                    '',
+                    'def clean_vps_nalu(nalu, hdr_off):',
                     '    try:',
-                    '        sp = 4 if n[:4] == b"\\x00\\x00\\x00\\x01" else 3',
-                    '        hdr = n[:sp + 2]',
-                    '        raw = n[sp + 2:]',
-                    '        rbsp = bytearray()',
-                    '        i = 0',
-                    '        L = len(raw)',
-                    '        while i < L:',
-                    '            if i + 2 < L and raw[i] == 0 and raw[i + 1] == 0 and raw[i + 2] == 3:',
-                    '                rbsp.append(0)',
-                    '                rbsp.append(0)',
-                    '                i += 3',
-                    '            else:',
-                    '                rbsp.append(raw[i])',
-                    '                i += 1',
-                    '        bits = "".join(f"{x:08b}" for x in rbsp)',
-                    '        p = 0',
-                    '        def rb(cnt):',
-                    '            nonlocal p',
-                    '            s = bits[p:p + cnt]',
-                    '            p += cnt',
-                    '            return s',
-                    '        def ru(cnt):',
-                    '            return int(rb(cnt), 2)',
-                    '        def rue():',
-                    '            nonlocal p',
-                    '            z = 0',
-                    '            while p < len(bits) and bits[p] == "0":',
-                    '                z += 1',
-                    '                p += 1',
-                    '            p += 1',
-                    '            tail = bits[p:p + z] if z else ""',
-                    '            val = ((1 << z) - 1) + (int(tail, 2) if z else 0)',
-                    '            p += z',
-                    '            return val, ("0" * z + "1" + tail)',
+                    '        prefix = nalu[:hdr_off + 2]',
+                    '        rbsp = remove_epb(nalu[hdr_off + 2:])',
+                    '        br = BitReader(rbsp)',
                     '        out = []',
-                    '        out.append(rb(4))           # vps_video_parameter_set_id',
-                    '        rb(2); out.append("11")     # vps_base_layer_internal/available = 1',
-                    '        rb(6); out.append("000000") # vps_max_layers_minus1 = 0',
-                    '        msl_s = rb(3)',
-                    '        msl = int(msl_s, 2)',
-                    '        out.append(msl_s)',
-                    '        out.append(rb(1))           # vps_temporal_id_nesting_flag',
-                    '        out.append(rb(16))          # vps_reserved_0xffff_16bits',
-                    '        out.append(rb(96))          # profile_tier_level(1, msl)',
-                    '        if msl > 0:',
-                    '            flags = [rb(2) for _ in range(msl)]',
-                    '            out.extend(flags)',
-                    '            if msl < 8:',
-                    '                out.append(rb(2 * (8 - msl)))',
-                    '            for fl in flags:',
-                    '                if fl[0] == "1":',
-                    '                    out.append(rb(88))',
-                    '                if fl[1] == "1":',
-                    '                    out.append(rb(8))',
-                    '        sl_ord = rb(1)',
-                    '        out.append(sl_ord)',
-                    '        for _ in range(0 if sl_ord == "1" else msl, msl + 1):',
-                    '            out.append(rue()[1])',
-                    '            out.append(rue()[1])',
-                    '            out.append(rue()[1])',
-                    '        mlid = ru(6)',
-                    '        out.append("000000")        # vps_max_layer_id = 0',
-                    '        nls, _ = rue()',
-                    '        out.append("1")             # vps_num_layer_sets_minus1 = 0',
-                    '        for _ in range(1, nls + 1):',
-                    '            rb(mlid + 1)',
-                    '        ti = rb(1)',
-                    '        if ti == "1":',
-                    '            t_bits = [rb(32), rb(32)]',
-                    '            poc = rb(1)',
-                    '            t_bits.append(poc)',
-                    '            if poc == "1":',
-                    '                t_bits.append(rue()[1])',
-                    '            nhrd, nhrd_s = rue()',
-                    '            if nhrd == 0:',
-                    '                out.append("1")',
-                    '                out.extend(t_bits)',
-                    '                out.append(nhrd_s)',
-                    '            else:',
-                    '                out.append("0")',
-                    '        else:',
-                    '            out.append("0")',
-                    '        out.append("0")             # vps_extension_flag = 0',
-                    '        out.append("1")             # rbsp_stop_one_bit',
-                    '        bs = "".join(out)',
-                    '        if len(bs) % 8:',
-                    '            bs += "0" * (8 - (len(bs) % 8))',
-                    '        nb = bytes(int(bs[j:j + 8], 2) for j in range(0, len(bs), 8))',
-                    '        epb = bytearray()',
-                    '        zc = 0',
-                    '        for byte_val in nb:',
-                    '            if zc == 2 and byte_val <= 3:',
-                    '                epb.append(3)',
-                    '                zc = 0',
-                    '            epb.append(byte_val)',
-                    '            zc = zc + 1 if byte_val == 0 else 0',
-                    '        res = hdr + bytes(epb)',
-                    '        vps_cache[n] = res',
-                    '        return res',
+                    '        out.append(br.read_bits_str(4))   # vps_video_parameter_set_id',
+                    '        br.read(2)                        # base_layer_internal/available',
+                    '        out.append("11")',
+                    '        br.read(6)                        # vps_max_layers_minus1 -> 0',
+                    '        out.append("000000")',
+                    '        max_sub = br.read(3)              # vps_max_sub_layers_minus1',
+                    '        out.append(format(max_sub, "03b"))',
+                    '        out.append(br.read_bits_str(1))   # vps_temporal_id_nesting_flag',
+                    '        out.append(br.read_bits_str(16))  # vps_reserved_0xffff_16bits',
+                    '        out.append(br.read_bits_str(96))  # general profile_tier_level',
+                    '        sl_prof = []',
+                    '        sl_lvl = []',
+                    '        for _ in range(max_sub):',
+                    '            p = br.read(1)',
+                    '            l = br.read(1)',
+                    '            sl_prof.append(p)',
+                    '            sl_lvl.append(l)',
+                    '            out.append(f"{p}{l}")',
+                    '        if max_sub > 0:',
+                    '            for _ in range(max_sub, 8):',
+                    '                out.append(br.read_bits_str(2))',
+                    '        for i in range(max_sub):',
+                    '            if sl_prof[i]:',
+                    '                out.append(br.read_bits_str(88))',
+                    '            if sl_lvl[i]:',
+                    '                out.append(br.read_bits_str(8))',
+                    '        ord_pres = br.read(1)',
+                    '        out.append(str(ord_pres))',
+                    '        for _ in range(0 if ord_pres else max_sub, max_sub + 1):',
+                    '            out.append(br.read_ue()[1])',
+                    '            out.append(br.read_ue()[1])',
+                    '            out.append(br.read_ue()[1])',
+                    '        orig_max_lid = br.read(6)         # vps_max_layer_id -> 0',
+                    '        out.append("000000")',
+                    '        num_ls, _ = br.read_ue()          # vps_num_layer_sets_minus1 -> 0',
+                    '        out.append("1")',
+                    '        if num_ls > 0:',
+                    '            br.pos += num_ls * (orig_max_lid + 1)',
+                    '        timing_pres = br.read(1)',
+                    '        out.append(str(timing_pres))',
+                    '        if timing_pres:',
+                    '            out.append(br.read_bits_str(64))',
+                    '            poc_prop = br.read(1)',
+                    '            out.append(str(poc_prop))',
+                    '            if poc_prop:',
+                    '                out.append(br.read_ue()[1])',
+                    '            br.read_ue()                  # vps_num_hrd_parameters -> 0',
+                    '            out.append("1")',
+                    '        out.append("0")                   # vps_extension_flag = 0',
+                    '        bits = "".join(out) + "1"',
+                    '        if len(bits) % 8 != 0:',
+                    '            bits += "0" * (8 - (len(bits) % 8))',
+                    '        new_rbsp = bytes(int(bits[i:i + 8], 2) for i in range(0, len(bits), 8))',
+                    '        return prefix + add_epb(new_rbsp), (new_rbsp != rbsp)',
                     '    except Exception:',
-                    '        return n',
+                    '        return nalu, False',
                     '',
-                    openBlock,
-                    '    p = b.find(sc)',
-                    '    if p == -1:',
-                    '        raise SystemExit("No HEVC Annex-B stream found")',
-                    '    s = p - 1 if p > 0 and b[p - 1] == 0 else p',
-                    '    h = p + 3',
-                    '    q = h',
-                    '    while True:',
-                    '        n = b.find(sc, q)',
-                    '        if n == -1:',
-                    '            if s > 0:',
-                    '                del b[:s]',
-                    '                h -= s',
-                    '                s = 0',
-                    '            q = max(h, len(b) - 3)',
-                    '            m = f.read(C)',
-                    '            if not m:',
-                    '                if len(b) >= h + 2 and (((b[h] & 1) << 5) | ((b[h + 1] >> 3) & 31)) == 0:',
-                    '                    nal = bytes(b)',
-                    '                    if ((b[h] >> 1) & 63) == 32:',
-                    '                        nal = strip_vps(nal)',
-                    '                        v += 1',
-                    '                    o.write(nal)',
-                    '                    k += 1',
+                    'def main():',
+                    '    kept = dropped = vps_cleaned = 0',
+                    `    ${openInputLine}`,
+                    '    try:',
+                    '        with open("temp_dv20_base_eye.hevc", "wb") as fout:',
+                    '            buf = bytearray(fin.read(CHUNK))',
+                    '            pos = buf.find(SC)',
+                    '            if pos == -1:',
+                    '                raise SystemExit("[ERROR] No Annex-B HEVC start codes found.")',
+                    '            start = pos - 1 if pos > 0 and buf[pos - 1] == 0 else pos',
+                    '            hdr = pos + 3',
+                    '            search = hdr',
+                    '            while True:',
+                    '                nxt = buf.find(SC, search)',
+                    '                if nxt == -1:',
+                    '                    if start > 0:',
+                    '                        del buf[:start]',
+                    '                        hdr -= start',
+                    '                        start = 0',
+                    '                    search = max(hdr, len(buf) - 3)',
+                    '                    more = fin.read(CHUNK)',
+                    '                    if not more:',
+                    '                        if len(buf) >= hdr + 2:',
+                    '                            layer_id = ((buf[hdr] & 0x01) << 5) | ((buf[hdr + 1] >> 3) & 0x1F)',
+                    '                            if layer_id == 0:',
+                    '                                nal_type = (buf[hdr] >> 1) & 0x3F',
+                    '                                nalu = bytes(buf[start:])',
+                    '                                if nal_type == 32:',
+                    '                                    nalu, ch = clean_vps_nalu(nalu, hdr - start)',
+                    '                                    if ch:',
+                    '                                        vps_cleaned += 1',
+                    '                                fout.write(nalu)',
+                    '                                kept += 1',
+                    '                            else:',
+                    '                                dropped += 1',
+                    '                        break',
+                    '                    buf.extend(more)',
+                    '                    continue',
+                    '                nxt_start = nxt - 1 if nxt > start and buf[nxt - 1] == 0 else nxt',
+                    '                layer_id = ((buf[hdr] & 0x01) << 5) | ((buf[hdr + 1] >> 3) & 0x1F)',
+                    '                if layer_id == 0:',
+                    '                    nal_type = (buf[hdr] >> 1) & 0x3F',
+                    '                    nalu = bytes(buf[start:nxt_start])',
+                    '                    if nal_type == 32:',
+                    '                        nalu, ch = clean_vps_nalu(nalu, hdr - start)',
+                    '                        if ch:',
+                    '                            vps_cleaned += 1',
+                    '                    fout.write(nalu)',
+                    '                    kept += 1',
                     '                else:',
-                    '                    d += 1',
-                    '                break',
-                    '            b.extend(m)',
-                    '            continue',
-                    '        ns = n - 1 if n > s and b[n - 1] == 0 else n',
-                    '        if (((b[h] & 1) << 5) | ((b[h + 1] >> 3) & 31)) == 0:',
-                    '            nal = bytes(b[s:ns])',
-                    '            if ((b[h] >> 1) & 63) == 32:',
-                    '                nal = strip_vps(nal)',
-                    '                v += 1',
-                    '            o.write(nal)',
-                    '            k += 1',
-                    '        else:',
-                    '            d += 1',
-                    '        s = ns',
-                    '        h = n + 3',
-                    '        q = h',
-                    '        if s > C:',
-                    '            del b[:s]',
-                    '            h -= s',
-                    '            q -= s',
-                    '            s = 0',
-                    'print("Kept:", k, "Dropped:", d, "VPS_cleaned:", v)'
+                    '                    dropped += 1',
+                    '                start = nxt_start',
+                    '                hdr = nxt + 3',
+                    '                search = hdr',
+                    '                if start > CHUNK:',
+                    '                    del buf[:start]',
+                    '                    hdr -= start',
+                    '                    search -= start',
+                    '                    start = 0',
+                    '    finally:',
+                    `        ${closeInputLine}`,
+                    '    print(f"Kept: {kept} Dropped: {dropped} VPS_cleaned: {vps_cleaned}", flush=True)',
+                    '',
+                    'main()'
                 ].join('\n');
             }
 
             // =========================================================================
-            // PYTHON SCRIPT 2: ZERO-TRANSCODE MUX ORCHESTRATOR + MOOV/DEC3 VERIFIER
+            // PYTHON SCRIPT 2: ZERO-TRANSCODE MUX ORCHESTRATOR + 2-LAYER ATMOS DEC3 ENGINE
             // =========================================================================
             function buildPythonMuxOrchestratorScript(cfg) {
                 const cfgJson = JSON.stringify(cfg);
                 return [
-                    'import json, os, re, struct, subprocess, sys',
+                    'import json, os, re, shutil, struct, subprocess, sys',
                     '',
                     `CFG = json.loads(${JSON.stringify(cfgJson)})`,
                     'TEMPS = []',
@@ -1287,14 +1308,13 @@
                     '    s = re.sub(r"[:;\\r\\n]+", " ", str(s or "")).strip()',
                     '    return re.sub(r"\\s+", " ", s) or "Audio"',
                     '',
-                    'def resolve_eac3_dlba(raw_eac3_path, signal_mode):',
+                    'def resolve_eac3_signal(raw_eac3_path, signal_mode):',
                     '    if signal_mode == "atmos16":',
-                    '        return "16", True',
+                    '        return True, 16',
                     '    if signal_mode == "atmos12":',
-                    '        return "12", True',
+                    '        return True, 12',
                     '    if signal_mode in ("ddp71", "standard"):',
-                    '        return "no", False',
-                    '    # Auto-detect using BOTH ffprobe (10M probe) AND ffmpeg stderr text',
+                    '        return False, 0',
                     '    is_atmos = False',
                     '    streams = probe_streams(raw_eac3_path, "a:0")',
                     '    if streams:',
@@ -1307,74 +1327,242 @@
                     '        err = (r.stderr or "").lower()',
                     '        if ("dolby atmos" in err) or ("joc" in err):',
                     '            is_atmos = True',
-                    '    return ("16", True) if is_atmos else ("no", False)',
+                    '    return (True, 16) if is_atmos else (False, 0)',
                     '',
-                    'def verify_mp4_dec3_moov(mp4_path, expected_atmos_flags):',
-                    '    print(f"[VERIFY] Scanning moov/dec3 boxes in {mp4_path}...", flush=True)',
-                    '    moov_data = None',
+                    'def parse_dec3_payload(payload):',
+                    '    bits = "".join(f"{x:08b}" for x in payload)',
+                    '    bp = 13  # data_rate',
+                    '    num_ind_sub = int(bits[bp:bp + 3], 2); bp += 3',
+                    '    dep_total = 0',
+                    '    chan_loc_val = 0',
+                    '    for _ in range(num_ind_sub + 1):',
+                    '        bp += 19  # fscod(2)+bsid(5)+res(1)+asvc(1)+bsmod(3)+acmod(3)+lfeon(1)+res(3)',
+                    '        num_dep = int(bits[bp:bp + 4], 2); bp += 4',
+                    '        dep_total += num_dep',
+                    '        if num_dep > 0:',
+                    '            chan_loc_val = int(bits[bp:bp + 9], 2); bp += 9',
+                    '        else:',
+                    '            bp += 1',
+                    '    base_len = (bp + 7) // 8',
+                    '    flag_a = 0',
+                    '    comp_a = 0',
+                    '    if len(payload) >= base_len + 1:',
+                    '        flag_a = payload[base_len] & 1',
+                    '        if flag_a == 1 and len(payload) >= base_len + 2:',
+                    '            comp_a = payload[base_len + 1]',
+                    '    return base_len, dep_total, chan_loc_val, flag_a, comp_a',
+                    '',
+                    'def iter_mp4_boxes(buf, start=0, end=None):',
+                    '    if end is None:',
+                    '        end = len(buf)',
+                    '    pos = start',
+                    '    while pos + 8 <= end:',
+                    '        sz, btype = struct.unpack(">I4s", buf[pos:pos + 8])',
+                    '        hdr = 8',
+                    '        if sz == 1 and pos + 16 <= end:',
+                    '            sz = struct.unpack(">Q", buf[pos + 8:pos + 16])[0]',
+                    '            hdr = 16',
+                    '        elif sz == 0:',
+                    '            sz = end - pos',
+                    '        if sz < hdr or pos + sz > end:',
+                    '            break',
+                    '        yield pos, sz, hdr, btype',
+                    '        pos += sz',
+                    '',
+                    'def find_top_moov(mp4_path):',
                     '    fsize = os.path.getsize(mp4_path)',
+                    '    moov_info = None',
+                    '    next_box = None',
                     '    with open(mp4_path, "rb") as f:',
                     '        pos = 0',
                     '        while pos + 8 <= fsize:',
                     '            f.seek(pos)',
-                    '            hdr = f.read(8)',
-                    '            if len(hdr) < 8:',
+                    '            h = f.read(8)',
+                    '            if len(h) < 8:',
                     '                break',
-                    '            sz, btype = struct.unpack(">I4s", hdr)',
+                    '            sz, btype = struct.unpack(">I4s", h)',
+                    '            hdr = 8',
                     '            if sz == 1:',
                     '                sz = struct.unpack(">Q", f.read(8))[0]',
-                    '                hdr_len = 16',
+                    '                hdr = 16',
                     '            elif sz == 0:',
                     '                sz = fsize - pos',
-                    '                hdr_len = 8',
-                    '            else:',
-                    '                hdr_len = 8',
+                    '            if sz < hdr:',
+                    '                break',
+                    '            if moov_info is not None and next_box is None:',
+                    '                next_box = (pos, sz, hdr, btype)',
                     '            if btype == b"moov":',
-                    '                f.seek(pos + hdr_len)',
-                    '                moov_data = f.read(sz - hdr_len)',
-                    '                break',
-                    '            if sz < hdr_len:',
-                    '                break',
+                    '                f.seek(pos)',
+                    '                moov_info = (pos, sz, hdr, f.read(sz))',
                     '            pos += sz',
-                    '    if not moov_data:',
-                    '        print("[WARN] Could not locate moov atom for dec3 verification.", flush=True)',
-                    '        return',
+                    '    return moov_info, next_box, fsize',
+                    '',
+                    'def patch_dec3_in_box(box_bytes, expected_specs, ec3_counter):',
+                    '    btype = box_bytes[4:8]',
+                    '    hdr = 8',
+                    '    sz = struct.unpack(">I", box_bytes[:4])[0]',
+                    '    if sz == 1:',
+                    '        hdr = 16',
+                    '    if btype in (b"moov", b"trak", b"mdia", b"minf", b"stbl"):',
+                    '        out = bytearray(box_bytes[:hdr])',
+                    '        changed = False',
+                    '        for p, csz, chdr, ct in iter_mp4_boxes(box_bytes, hdr, len(box_bytes)):',
+                    '            sub, ch = patch_dec3_in_box(box_bytes[p:p + csz], expected_specs, ec3_counter)',
+                    '            out.extend(sub)',
+                    '            changed = changed or ch',
+                    '        if changed:',
+                    '            struct.pack_into(">I", out, 0, len(out))',
+                    '        return bytes(out), changed',
+                    '    if btype == b"stsd":',
+                    '        pre = hdr + 8  # version/flags(4) + entry_count(4)',
+                    '        out = bytearray(box_bytes[:pre])',
+                    '        changed = False',
+                    '        for p, csz, chdr, ct in iter_mp4_boxes(box_bytes, pre, len(box_bytes)):',
+                    '            sub, ch = patch_dec3_in_box(box_bytes[p:p + csz], expected_specs, ec3_counter)',
+                    '            out.extend(sub)',
+                    '            changed = changed or ch',
+                    '        if changed:',
+                    '            struct.pack_into(">I", out, 0, len(out))',
+                    '        return bytes(out), changed',
+                    '    if btype == b"ec-3":',
+                    '        idx = ec3_counter[0]',
+                    '        ec3_counter[0] += 1',
+                    '        ver = struct.unpack(">H", box_bytes[hdr + 8:hdr + 10])[0] if len(box_bytes) >= hdr + 10 else 0',
+                    '        se_hdr = hdr + (28 if ver == 0 else (44 if ver == 1 else 64))',
+                    '        out = bytearray(box_bytes[:se_hdr])',
+                    '        changed = False',
+                    '        for p, csz, chdr, ct in iter_mp4_boxes(box_bytes, se_hdr, len(box_bytes)):',
+                    '            if ct == b"dec3" and idx < len(expected_specs):',
+                    '                want_atmos, comp_idx = expected_specs[idx]',
+                    '                payload = box_bytes[p + chdr:p + csz]',
+                    '                base_len, _, _, flag_a, comp_a = parse_dec3_payload(payload)',
+                    '                if want_atmos and (flag_a != 1 or comp_a != comp_idx):',
+                    '                    new_payload = payload[:base_len] + bytes([0x01, comp_idx])',
+                    '                    new_dec3 = struct.pack(">I4s", 8 + len(new_payload), b"dec3") + new_payload',
+                    '                    out.extend(new_dec3)',
+                    '                    changed = True',
+                    '                    continue',
+                    '            out.extend(box_bytes[p:p + csz])',
+                    '        if changed:',
+                    '            struct.pack_into(">I", out, 0, len(out))',
+                    '        return bytes(out), changed',
+                    '    return box_bytes, False',
+                    '',
+                    'def shrink_free_in_moov(moov_bytes, delta):',
+                    '    if delta <= 0:',
+                    '        return moov_bytes, True',
+                    '    hdr = 16 if struct.unpack(">I", moov_bytes[:4])[0] == 1 else 8',
+                    '    out = bytearray(moov_bytes[:hdr])',
+                    '    shrunk = False',
+                    '    for p, csz, chdr, ct in iter_mp4_boxes(moov_bytes, hdr, len(moov_bytes)):',
+                    '        if not shrunk and ct in (b"free", b"skip") and csz >= 8 + delta:',
+                    '            new_sz = csz - delta',
+                    '            out.extend(struct.pack(">I4s", new_sz, ct) + (b"\\x00" * (new_sz - 8)))',
+                    '            shrunk = True',
+                    '            continue',
+                    '        if not shrunk and ct == b"udta":',
+                    '            u_out = bytearray(moov_bytes[p:p + chdr])',
+                    '            u_shrunk = False',
+                    '            for up, usz, uhdr, ut in iter_mp4_boxes(moov_bytes, p + chdr, p + csz):',
+                    '                if not u_shrunk and ut in (b"free", b"skip") and usz >= 8 + delta:',
+                    '                    new_usz = usz - delta',
+                    '                    u_out.extend(struct.pack(">I4s", new_usz, ut) + (b"\\x00" * (new_usz - 8)))',
+                    '                    u_shrunk = True',
+                    '                else:',
+                    '                    u_out.extend(moov_bytes[up:up + usz])',
+                    '            if u_shrunk:',
+                    '                struct.pack_into(">I", u_out, 0, len(u_out))',
+                    '                out.extend(u_out)',
+                    '                shrunk = True',
+                    '                continue',
+                    '        out.extend(moov_bytes[p:p + csz])',
+                    '    if shrunk:',
+                    '        struct.pack_into(">I", out, 0, len(out))',
+                    '    return bytes(out), shrunk',
+                    '',
+                    'def patch_mp4_dec3(mp4_path, expected_specs):',
+                    '    moov_info, next_box, fsize = find_top_moov(mp4_path)',
+                    '    if not moov_info:',
+                    '        return False',
+                    '    moov_off, moov_sz, _, moov_bytes = moov_info',
+                    '    new_moov, changed = patch_dec3_in_box(moov_bytes, expected_specs, [0])',
+                    '    if not changed:',
+                    '        return True',
+                    '    delta = len(new_moov) - moov_sz',
+                    '    if delta == 0:',
+                    '        with open(mp4_path, "r+b") as f:',
+                    '            f.seek(moov_off)',
+                    '            f.write(new_moov)',
+                    '        return True',
+                    '    if moov_off + moov_sz == fsize:',
+                    '        with open(mp4_path, "r+b") as f:',
+                    '            f.seek(moov_off)',
+                    '            f.write(new_moov)',
+                    '            f.truncate(moov_off + len(new_moov))',
+                    '        return True',
+                    '    if delta > 0:',
+                    '        fitted_moov, ok = shrink_free_in_moov(new_moov, delta)',
+                    '        if ok and len(fitted_moov) == moov_sz:',
+                    '            with open(mp4_path, "r+b") as f:',
+                    '                f.seek(moov_off)',
+                    '                f.write(fitted_moov)',
+                    '            return True',
+                    '        if next_box and next_box[3] in (b"free", b"skip") and next_box[1] >= 8 + delta:',
+                    '            new_free_sz = next_box[1] - delta',
+                    '            with open(mp4_path, "r+b") as f:',
+                    '                f.seek(moov_off)',
+                    '                f.write(new_moov)',
+                    '                f.write(struct.pack(">I4s", new_free_sz, next_box[3]) + (b"\\x00" * (new_free_sz - 8)))',
+                    '            return True',
+                    '    return False',
+                    '',
+                    'def verify_mp4_dec3_moov(mp4_path, expected_specs, quiet=False):',
+                    '    if not quiet:',
+                    '        print(f"[VERIFY] Scanning moov/dec3 boxes in {mp4_path}...", flush=True)',
+                    '    moov_info, _, _ = find_top_moov(mp4_path)',
+                    '    if not moov_info:',
+                    '        return False',
+                    '    moov_bytes = moov_info[3]',
                     '    idx = 0',
-                    '    track_num = 0',
+                    '    tnum = 0',
+                    '    all_ok = True',
                     '    while True:',
-                    '        p = moov_data.find(b"dec3", idx)',
+                    '        p = moov_bytes.find(b"dec3", idx)',
                     '        if p == -1 or p < 4:',
                     '            break',
-                    '        box_sz = struct.unpack(">I", moov_data[p - 4:p])[0]',
-                    '        payload = moov_data[p + 4:p - 4 + box_sz]',
+                    '        box_sz = struct.unpack(">I", moov_bytes[p - 4:p])[0]',
+                    '        payload = moov_bytes[p + 4:p - 4 + box_sz]',
                     '        idx = p + 4',
                     '        if len(payload) < 5:',
                     '            continue',
-                    '        track_num += 1',
-                    '        bits = "".join(f"{x:08b}" for x in payload)',
-                    '        bp = 13  # skip data_rate',
-                    '        num_ind_sub = int(bits[bp:bp + 3], 2); bp += 3',
-                    '        dep_total = 0',
-                    '        chan_loc_val = 0',
-                    '        for _ in range(num_ind_sub + 1):',
-                    '            bp += 2 + 5 + 1 + 1 + 3 + 1 + 3  # fscod..reserved',
-                    '            num_dep = int(bits[bp:bp + 4], 2); bp += 4',
-                    '            dep_total += num_dep',
-                    '            if num_dep > 0:',
-                    '                chan_loc_val = int(bits[bp:bp + 9], 2); bp += 9',
-                    '            else:',
-                    '                bp += 1',
-                    '        flag_a = 0',
-                    '        comp_a = 0',
-                    '        rem_bits = len(bits) - bp',
-                    '        if rem_bits >= 8:',
-                    '            bp += 7  # reserved',
-                    '            flag_a = int(bits[bp:bp + 1], 2); bp += 1',
-                    '            if flag_a == 1 and (len(bits) - bp) >= 8:',
-                    '                comp_a = int(bits[bp:bp + 8], 2); bp += 8',
-                    '        print(f"  [dec3 Track #{track_num}] num_dep_sub={dep_total}, chan_loc=0x{chan_loc_val:03X}, flag_ec3_extension_type_a={flag_a}, complexity_index_type_a={comp_a}", flush=True)',
-                    '        if track_num - 1 < len(expected_atmos_flags) and expected_atmos_flags[track_num - 1] and flag_a == 0:',
-                    '            print(f"  [WARN] Track #{track_num} was marked Dolby Atmos, but MP4Box left flag_ec3_extension_type_a=0!", flush=True)',
+                    '        _, dep_total, chan_loc_val, flag_a, comp_a = parse_dec3_payload(payload)',
+                    '        want_atmos, want_comp = expected_specs[tnum] if tnum < len(expected_specs) else (False, 0)',
+                    '        tnum += 1',
+                    '        if want_atmos and (flag_a != 1 or comp_a != want_comp):',
+                    '            all_ok = False',
+                    '            tag = "[NEEDS PATCH]"',
+                    '        elif flag_a == 1:',
+                    '            tag = "[DOLBY ATMOS OK]"',
+                    '        elif dep_total > 0:',
+                    '            tag = "[DD+ 7.1 OK]"',
+                    '        else:',
+                    '            tag = "[STANDARD OK]"',
+                    '        if not quiet:',
+                    '            print(f"  [dec3 Track #{tnum}] num_dep_sub={dep_total}, chan_loc=0x{chan_loc_val:03X}, flag_ec3_extension_type_a={flag_a}, complexity_index_type_a={comp_a} {tag}", flush=True)',
+                    '    return all_ok and (tnum >= len(expected_specs))',
+                    '',
+                    'def build_atmos_temp_mp4(raw_eac3_path, idx, comp_idx, title):',
+                    '    atmos_mp4 = reg_temp(f"temp_dv20_atmos_{idx}.mp4")',
+                    '    mp4muxer_bin = shutil.which("mp4muxer")',
+                    '    if mp4muxer_bin:',
+                    '        r = subprocess.run([mp4muxer_bin, "--input-file", raw_eac3_path, "--output-file", atmos_mp4], capture_output=True)',
+                    '        if r.returncode == 0 and os.path.exists(atmos_mp4) and verify_mp4_dec3_moov(atmos_mp4, [(True, comp_idx)], quiet=True):',
+                    '            print(f"[INFO] Layer-1 Atmos temp MP4 built via Dolby mp4muxer ({title}, comp={comp_idx})", flush=True)',
+                    '            return atmos_mp4',
+                    '    run_cmd(["ffmpeg", "-y", "-loglevel", "error", "-i", raw_eac3_path, "-c:a", "copy", atmos_mp4],',
+                    '            f"Layer-1 Atmos temp MP4 wrap + binary dec3 patch ({title}, comp={comp_idx})")',
+                    '    patch_mp4_dec3(atmos_mp4, [(True, comp_idx)])',
+                    '    return atmos_mp4',
                     '',
                     'def prepare_audio_entries():',
                     '    prepared = []',
@@ -1384,7 +1572,6 @@
                     '    dts_action = CFG["dts_action"]',
                     '    neg_mode = CFG["neg_delay_mode"]',
                     '',
-                    '    # In MP4 mode, move the chosen Default row FIRST so Sony Bravia plays it by default without :disable',
                     '    rows = list(CFG["tracks"])',
                     '    if container == "mp4":',
                     '        def_rows = [r for r in rows if r.get("isDefault")]',
@@ -1410,16 +1597,23 @@
                     '                        f"Demuxing raw E-AC-3 ({title}) for fresh dec3 header")',
                     '            else:',
                     '                out_p = in_path',
-                    '            dlba, exp_atmos = resolve_eac3_dlba(out_p, signal_mode) if container == "mp4" else (None, False)',
-                    '            print(f"[INFO] E-AC-3 \'{title}\' (mode={signal_mode}) -> dlba={dlba}", flush=True)',
-                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": dlba, "is_eac3": True, "exp_atmos": exp_atmos, "is_def": is_def})',
+                    '            want_atmos, comp_idx = resolve_eac3_signal(out_p, signal_mode) if container == "mp4" else (False, 0)',
+                    '            if container == "mp4" and want_atmos:',
+                    '                atmos_mp4 = build_atmos_temp_mp4(out_p, idx, comp_idx, title)',
+                    '                if out_p != in_path:',
+                    '                    safe_rm(out_p)',
+                    '                prepared.append({"path": atmos_mp4, "mp4_sel": "#audio", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": True, "exp_atmos": True, "comp_idx": comp_idx, "is_def": is_def})',
+                    '            else:',
+                    '                dlba_flag = "no" if container == "mp4" else None',
+                    '                print(f"[INFO] E-AC-3 \'{title}\' (mode={signal_mode}) -> standard/7.1 (dlba={dlba_flag})", flush=True)',
+                    '                prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": dlba_flag, "is_eac3": True, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
                     '        if c in ("truehd", "mlp"):',
                     '            out_p = reg_temp(f"temp_dv20_aud_{idx}.thd")',
                     '            run_cmd(["ffmpeg", "-y", "-loglevel", "error"] + ss_args + ["-i", in_path] + map_args + ["-c:a", "copy", "-f", "truehd", out_p],',
                     '                    f"Extracting pure TrueHD/MLP ({title}, stripping any AC-3 core)")',
-                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '            prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
                     '        if c == "ac4":',
@@ -1430,7 +1624,7 @@
                     '                        f"Demuxing raw Dolby AC-4 ({title}) for fresh dac4 header")',
                     '            else:',
                     '                out_p = in_path',
-                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '            prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
                     '        if c == "dts":',
@@ -1444,32 +1638,32 @@
                     '            is_coreless = ("express" in prof) or ("lbr" in prof)',
                     '            is_hd = (not is_coreless) and any(k in prof for k in ("ma", "hra", "dts:x", "dtsx", "hd"))',
                     '            if dts_action == "keep":',
-                    '                prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '                prepared.append({"path": dts_in, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            elif dts_action == "both":',
-                    '                prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '                prepared.append({"path": dts_in, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '                if is_hd:',
                     '                    core_p = reg_temp(f"temp_dv20_aud_{idx}_core.dts")',
                     '                    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", dts_in, "-c:a", "copy", "-bsf:a", "dca_core", "-f", "dts", core_p])',
                     '                    if r.returncode == 0 and os.path.exists(core_p) and os.path.getsize(core_p) > 0:',
-                    '                        prepared.append({"path": core_p, "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": False})',
+                    '                        prepared.append({"path": core_p, "mp4_sel": "", "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": False})',
                     '                    else:',
                     '                        print(f"[WARN] No extractable DTS core in \'{title}\'; keeping original only.", flush=True)',
                     '                        safe_rm(core_p)',
                     '            elif dts_action == "core":',
                     '                if is_coreless:',
                     '                    print(f"[WARN] \'{title}\' is coreless DTS ({profile}); keeping original.", flush=True)',
-                    '                    prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '                    prepared.append({"path": dts_in, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '                else:',
                     '                    core_p = reg_temp(f"temp_dv20_aud_{idx}_core.dts")',
                     '                    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", dts_in, "-c:a", "copy", "-bsf:a", "dca_core", "-f", "dts", core_p])',
                     '                    if r.returncode == 0 and os.path.exists(core_p) and os.path.getsize(core_p) > 0:',
-                    '                        prepared.append({"path": core_p, "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '                        prepared.append({"path": core_p, "mp4_sel": "", "lang": lang, "title": f"{title} (DTS Core)", "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '                        if dts_in != in_path:',
                     '                            safe_rm(dts_in)',
                     '                    else:',
                     '                        print(f"[WARN] Could not extract DTS core from \'{title}\'; falling back to original.", flush=True)',
                     '                        safe_rm(core_p)',
-                    '                        prepared.append({"path": dts_in, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '                        prepared.append({"path": dts_in, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
                     '        if c == "flac":',
@@ -1480,7 +1674,7 @@
                     '                        f"Extracting raw FLAC ({title})")',
                     '            else:',
                     '                out_p = in_path',
-                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '            prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
                     '        if c == "ac3":',
@@ -1491,10 +1685,9 @@
                     '                        f"Extracting raw AC-3 ({title})")',
                     '            else:',
                     '                out_p = in_path',
-                    '            prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '            prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '            return',
                     '',
-                    '        # ALAC (must stay container-wrapped to preserve magic cookie), AAC, Opus, MP3, etc.',
                     '        need_wrap = from_container or phys_trim or (c == "alac" and ext not in (".m4a", ".mp4", ".mov"))',
                     '        if need_wrap:',
                     '            out_p = reg_temp(f"temp_dv20_aud_{idx}.m4a")',
@@ -1502,7 +1695,7 @@
                     '                    f"Wrapping lossless {c.upper() or \'AUDIO\'} ({title}) in temp_dv20_aud_{idx}.m4a")',
                     '        else:',
                     '            out_p = in_path',
-                    '        prepared.append({"path": out_p, "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "is_def": is_def})',
+                    '        prepared.append({"path": out_p, "mp4_sel": "", "lang": lang, "title": title, "delay": eff_delay, "dlba": None, "is_eac3": False, "exp_atmos": False, "comp_idx": 0, "is_def": is_def})',
                     '',
                     '    for row in rows:',
                     '        row_def = bool(row.get("isDefault"))',
@@ -1573,9 +1766,10 @@
                     '        sub_file = prepare_mp4_subtitles()',
                     '        alt_g = int(CFG["alt_group"])',
                     '        mp4_cmd = ["MP4Box", "-add", f"{base_hevc}:fps={fps}:novpsext:dvp=5:name=Video"]',
-                    '        expected_atmos = []',
+                    '        expected_eac3_specs = []',
+                    '        has_any_atmos = False',
                     '        for a in prepared_audio:',
-                    '            opts = f\'{a["path"]}:lang={a["lang"]}:name={clean_mp4_name(a["title"])}\'',
+                    '            opts = f\'{a["path"]}{a.get("mp4_sel", "")}:lang={a["lang"]}:name={clean_mp4_name(a["title"])}\'',
                     '            if alt_g > 0:',
                     '                opts += f":group={alt_g}"',
                     '            if a.get("dlba"):',
@@ -1584,13 +1778,23 @@
                     '                opts += f\':delay={a["delay"]}\'',
                     '            mp4_cmd += ["-add", opts]',
                     '            if a.get("is_eac3"):',
-                    '                expected_atmos.append(bool(a.get("exp_atmos")))',
+                    '                expected_eac3_specs.append((bool(a.get("exp_atmos")), int(a.get("comp_idx", 0))))',
+                    '                if a.get("exp_atmos"):',
+                    '                    has_any_atmos = True',
                     '        if sub_file:',
                     '            mp4_cmd += ["-add", sub_file]',
+                    '        if has_any_atmos:',
+                    '            mp4_cmd += ["-udta", "0:type=free:str=" + ("0" * 128)]',
                     '        mp4_cmd += ["-brand", "mp42", "-ab", "isom", "-ab", "iso6", "-ab", "dby1", "-new", out_file]',
                     '        run_cmd(mp4_cmd, f"Muxing final Dolby Vision Profile 5 MP4 -> {out_file}")',
-                    '        if expected_atmos:',
-                    '            verify_mp4_dec3_moov(out_file, expected_atmos)',
+                    '        if expected_eac3_specs:',
+                    '            ok = verify_mp4_dec3_moov(out_file, expected_eac3_specs, quiet=False)',
+                    '            if not ok:',
+                    '                print("[STEP] Layer-2: Applying zero-copy in-place moov/dec3 Atmos patch...", flush=True)',
+                    '                if patch_mp4_dec3(out_file, expected_eac3_specs):',
+                    '                    verify_mp4_dec3_moov(out_file, expected_eac3_specs, quiet=False)',
+                    '                else:',
+                    '                    print("[WARN] In-place dec3 patch could not find free space in moov.", flush=True)',
                     '        print("[STEP] Eagerly cleaning up temp_dv20_* scratch files...", flush=True)',
                     '        for t in TEMPS:',
                     '            safe_rm(t)',
@@ -2053,7 +2257,7 @@
                 let cmd1 = '';
                 if (useZeroTempStream) {
                     cmd1 = enforceSingleLine(
-                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc - | ${stripperExec}`
+                        `ffmpeg -y -loglevel error -stats -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc - | ${stripperExec}`
                     );
                     document.getElementById('lblStep1').innerText = 'Step 1: Extract & Strip 2nd 3D Eye (nuh_layer_id > 0) + HEVC Multiview VPS (Zero-Temp Stream)';
                     document.getElementById('badgeStep1').innerText = 'ffmpeg | python3 (0 GB raw_mv)';
@@ -2061,7 +2265,7 @@
                 } else {
                     const delRaw = isWin ? 'del /f /q "temp_dv20_raw_mv.hevc"' : 'rm -f "temp_dv20_raw_mv.hevc"';
                     cmd1 = enforceSingleLine(
-                        `ffmpeg -y -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc "temp_dv20_raw_mv.hevc" && ${stripperExec} && ${delRaw}`
+                        `ffmpeg -y -loglevel error -stats -i "${srcFile}" -map 0:v:0 -c:v copy -bsf:v hevc_mp4toannexb -f hevc "temp_dv20_raw_mv.hevc" && ${stripperExec} && ${delRaw}`
                     );
                     document.getElementById('lblStep1').innerText = 'Step 1: Extract, Strip 2nd 3D Eye + VPS & Immediately Delete temp_dv20_raw_mv.hevc';
                     document.getElementById('badgeStep1').innerText = isWin ? 'ffmpeg + python + del /f /q' : 'ffmpeg + python3 + rm -f';
