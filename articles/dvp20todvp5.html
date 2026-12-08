@@ -2,7 +2,7 @@
 
 
 HTML icon
-dv20-to-p5-generator-v2
+dv20-to-p5-generator-v3
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -40,7 +40,7 @@ dv20-to-p5-generator-v2
 						<span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">QuickTime + Bravia Atmos</span>
 					</div>
 					<h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Dolby Vision Profile 20.0 (MV-HEVC) &rarr; Profile 5 Lossless Generator</h1>
-					<p class="mt-1 text-xs text-slate-400 sm:text-sm">Bit-exact ITU-T H.265 VPS cleaning, 2-layer Dolby Atmos <code class="text-cyan-300">dec3</code>/<code class="text-cyan-300">moov</code> engine, native <code class="text-cyan-300">-no-iod</code> + <code class="text-cyan-300">-chapqt</code> chapters, and container + OS date stamping.</p>
+					<p class="mt-1 text-xs text-slate-400 sm:text-sm">Bit-exact ITU-T H.265 VPS cleaning, 2-layer Dolby Atmos <code class="text-cyan-300">dec3</code>/<code class="text-cyan-300">moov</code> engine, native <code class="text-cyan-300">-no-iod</code> + <code class="text-cyan-300">:chap</code> / <code class="text-cyan-300">-chap</code> chapters, and container + OS date stamping.</p>
 				</div>
 				<div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:w-auto">
 					<div class="rounded-xl border border-[#232d42] bg-[#0e1420] px-3 py-2">
@@ -186,13 +186,13 @@ dv20-to-p5-generator-v2
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center rounded-xl border border-[#232d42] bg-[#121826] p-3">
 						<div>
 							<label for="mp4ChapterFormatSelect" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">MP4 Chapter Format</label>
-							<p class="text-[11px] text-slate-400 mt-0.5">QuickTime + Nero uses <code class="font-mono text-slate-300">-chapqt</code> + deduped <code class="font-mono text-slate-300">chpl</code>; Nero Only writes <code class="font-mono text-slate-300">chpl</code> with zero extra track.</p>
+							<p class="text-[11px] text-slate-400 mt-0.5">QuickTime + Nero uses <code class="font-mono text-slate-300">.srt:chap</code> + <code class="font-mono text-slate-300">-chap</code>; Nero Only uses <code class="font-mono text-slate-300">-chap</code> (zero extra track).</p>
 						</div>
 						<select id="mp4ChapterFormatSelect"
 							class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">
 							<option value="qt_and_nero" selected>QuickTime + Nero (Default)</option>
 							<option value="nero_only">Nero chpl Only (No Extra Track)</option>
-							<option value="qt_only">QuickTime Only (-chapqt)</option>
+							<option value="qt_only">QuickTime Only (.srt:chap)</option>
 						</select>
 					</div>
 				</div>
@@ -1181,31 +1181,27 @@ dv20-to-p5-generator-v2
 					'            f.truncate(m_off + len(new_moov))',
 					'    return validate_atmos_temp_mp4(out_mp4, target_ci)',
 					'',
-					'# --- CHAPTERS (QUICKTIME -chapqt + EXACT 9-BYTE NERO CHPL v1 PAYLOAD) ---',
+					'# --- CHAPTERS (SAFE GPAC -chap + QUICKTIME .srt:chap) ---',
 					'def fmt_chap_ts(sec_val):',
 					'    total_ms = max(0, int(round(float(sec_val) * 1000.0)))',
 					'    s_tot, ms = divmod(total_ms, 1000)',
 					'    m_tot, sec = divmod(s_tot, 60)',
 					'    hr, mn = divmod(m_tot, 60)',
 					'    return f"{hr:02d}:{mn:02d}:{sec:02d}.{ms:03d}", total_ms',
-					'def build_nero_chpl_payload(entries):',
-					'    if not entries: return b""',
-					'    capped = entries[:255]',
-					'    body = bytearray(struct.pack(">B3sIB", 1, b"\\x00\\x00\\x00", 0, len(capped)))',
-					'    for total_ms, name in capped:',
-					'        raw_n = name.encode("utf-8")[:255]',
-					'        while len(raw_n) > 0:',
-					'            try:',
-					'                raw_n.decode("utf-8")',
-					'                break',
-					'            except UnicodeDecodeError: raw_n = raw_n[:-1]',
-					'        body.extend(struct.pack(">QB", int(total_ms) * 10000, len(raw_n)))',
-					'        body.extend(raw_n)',
-					'    return bytes(body)',
+					'def fmt_srt_ms(total_ms):',
+					'    total_ms = max(0, int(total_ms))',
+					'    s_tot, ms = divmod(total_ms, 1000)',
+					'    m_tot, sec = divmod(s_tot, 60)',
+					'    hr, mn = divmod(m_tot, 60)',
+					'    return f"{hr:02d}:{mn:02d}:{sec:02d},{ms:03d}"',
 					'def export_chapters():',
 					'    if not CFG["copy_chapters"]: return None, None',
-					'    chaps = ffprobe_json(CFG["src"], ["-show_chapters"]).get("chapters") or []',
+					'    meta = ffprobe_json(CFG["src"], ["-show_format", "-show_chapters"])',
+					'    chaps = meta.get("chapters") or []',
 					'    if not chaps: return None, None',
+					'    dur_ms = 0',
+					'    try: dur_ms = int(round(float((meta.get("format") or {}).get("duration") or 0.0) * 1000.0))',
+					'    except Exception: dur_ms = 0',
 					'    chap_txt = reg_tmp("temp_dv20_chapters.txt")',
 					'    entries = []',
 					'    lines_out = []',
@@ -1217,12 +1213,18 @@ dv20-to-p5-generator-v2
 					'        entries.append((total_ms, nm))',
 					'    with open(chap_txt, "w", encoding="utf-8", newline="\\n") as fo:',
 					'        fo.write("\\n".join(lines_out) + "\\n")',
-					'    chpl_bin = None',
-					'    if CFG["container"] == "mp4" and CFG["mp4_chap_format"] in ("nero_only", "qt_and_nero"):',
-					'        chpl_bin = reg_tmp("temp_dv20_chpl.bin")',
-					'        with open(chpl_bin, "wb") as cf: cf.write(build_nero_chpl_payload(entries))',
+					'    chap_srt = None',
+					'    if CFG["container"] == "mp4" and CFG["mp4_chap_format"] in ("qt_only", "qt_and_nero"):',
+					'        chap_srt = reg_tmp("temp_dv20_qt_chap.srt")',
+					'        srt_blocks = []',
+					'        for i, (st_ms, nm) in enumerate(entries):',
+					'            en_ms = entries[i + 1][0] if (i + 1 < len(entries)) else max(dur_ms, st_ms + 1000)',
+					'            if en_ms <= st_ms: en_ms = st_ms + 1000',
+					'            srt_blocks.append(f"{i + 1}\\n{fmt_srt_ms(st_ms)} --> {fmt_srt_ms(en_ms)}\\n{nm}\\n")',
+					'        with open(chap_srt, "w", encoding="utf-8", newline="\\n") as sf:',
+					'            sf.write("\\n".join(srt_blocks))',
 					'    print(f"[INFO] Exported {len(entries)} chapter(s) from source.", flush=True)',
-					'    return chap_txt, chpl_bin',
+					'    return chap_txt, chap_srt',
 					'',
 					'# --- LAYER-2 ZERO-COPY MOOV PATCHER & VERIFIER ---',
 					'def stamp_box_time(box_ba, mp4_sec):',
@@ -1799,7 +1801,7 @@ dv20-to-p5-generator-v2
 					'    try:',
 					'        if CFG["container"] == "mp4":',
 					'            prepared_subs = prepare_mp4_subtitles(selected_subs, vid_w, vid_h)',
-					'            chap_txt, chpl_bin = export_chapters()',
+					'            chap_txt, chap_srt = export_chapters()',
 					'            pad_bin = reg_tmp("temp_dv20_pad.bin")',
 					'            with open(pad_bin, "wb") as pf: pf.write(b"\\x00" * 256)',
 					'            mp4_cmd = ["MP4Box", "-no-iod", "-add", f"{HEVC_PATH}:fps={fps}:novpsext:dvp=5:group=1:name=Video"]',
@@ -1818,13 +1820,13 @@ dv20-to-p5-generator-v2
 					'            for s in prepared_subs:',
 					'                mp4_cmd += ["-add", f\'{s["path"]}{s["extra"]}:group=3:lang={s["lang"]}:name={clean_mp4_name(s["title"])}:disable\']',
 					'            cfmt = CFG["mp4_chap_format"]',
-					'            if cfmt == "nero_only" and chpl_bin:',
-					'                mp4_cmd += ["-udta", f"0:type=chpl:src={chpl_bin}"]',
-					'            elif cfmt == "qt_only" and chap_txt:',
-					'                mp4_cmd += ["-chapqt", chap_txt]',
-					'            elif cfmt == "qt_and_nero" and chap_txt:',
-					'                mp4_cmd += ["-chapqt", chap_txt]',
-					'                if chpl_bin: mp4_cmd += ["-udta", f"0:type=chpl:src={chpl_bin}"]',
+					'            if cfmt == "nero_only" and chap_txt:',
+					'                mp4_cmd += ["-chap", chap_txt]',
+					'            elif cfmt == "qt_only" and chap_srt:',
+					'                mp4_cmd += ["-add", f"{chap_srt}:chap:disable"]',
+					'            elif cfmt == "qt_and_nero":',
+					'                if chap_srt: mp4_cmd += ["-add", f"{chap_srt}:chap:disable"]',
+					'                if chap_txt: mp4_cmd += ["-chap", chap_txt]',
 					'            mp4_cmd += ["-udta", f"0:type=pad0:src={pad_bin}", "-brand", "mp42", "-ab", "mp41", "-ab", "isom", "-ab", "iso6", "-ab", "msdh", "-ab", "dby1", "-new", cli_safe_path(out_file)]',
 					'            run_cmd(mp4_cmd, f"Muxing Dolby Vision Profile 5 MP4 -> {out_file}")',
 					'            layer2_patch_and_verify(out_file, soun_targets, default_soun_idx, date_info, strip_chpl=(cfmt == "qt_only"))',
@@ -2055,4 +2057,4 @@ dv20-to-p5-generator-v2
 	</script>
 </body>
 </html>
-Analyzing why the code file got truncated
+Converting multimedia chapters for specific specifications
