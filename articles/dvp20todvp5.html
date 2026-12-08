@@ -1,118 +1,185 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Dolby Vision Profile 20 (MV-HEVC) to Profile 5 Lossless Command Generator</title>
+
+	<!-- Bootstrap CSS -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">	
+	
+	<!-- Social Media Meta Tag for Link Sharing -->
+	<meta property="og:title" content="Dolby Vision Profile 20 (MV-HEVC) to Profile 5 Lossless Command Generator">
+
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+	<!-- JQuery -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+	
+	<!-- Botstrap JS -->
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	
+	<!-- Local CSS -->
+	<link href="/css/style.css" rel="stylesheet">
+
+	<!-- Local JS -->
+	<script src="/js/script.js"></script>
+
+	<!-- YouTube JS -->
+	<script src="https://apis.google.com/js/platform.js"></script>
+
+	<!-- Scoped Tailwind CSS (tw- prefix, Preflight disabled so site Bootstrap header/footer remain 100% untouched) -->
 	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			prefix: 'tw-',
+			corePlugins: {
+				preflight: false
+			}
+		};
+	</script>
+
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 	<style>
-		body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #090d16; color: #e2e8f0; }
-		code, pre, textarea.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+		body {
+			background-color: #090d16;
+		}
+		:where(#dv20-tool-app) {
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+			color: #e2e8f0;
+			text-align: left;
+		}
+		:where(#dv20-tool-app) *, :where(#dv20-tool-app) ::before, :where(#dv20-tool-app) ::after {
+			box-sizing: border-box;
+			border-width: 0;
+			border-style: solid;
+			border-color: #232d42;
+		}
+		:where(#dv20-tool-app) h1, :where(#dv20-tool-app) h2, :where(#dv20-tool-app) h3, :where(#dv20-tool-app) p, :where(#dv20-tool-app) label {
+			margin-top: 0;
+			margin-bottom: 0;
+		}
+		:where(#dv20-tool-app) button, :where(#dv20-tool-app) input, :where(#dv20-tool-app) select, :where(#dv20-tool-app) textarea {
+			font-family: inherit;
+			line-height: inherit;
+		}
+		:where(#dv20-tool-app) code, :where(#dv20-tool-app) pre, :where(#dv20-tool-app) textarea.mono {
+			font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+		}
+		:where(#dv20-tool-app) code {
+			font-size: inherit;
+			color: inherit;
+		}
 		::-webkit-scrollbar { width: 8px; height: 8px; }
 		::-webkit-scrollbar-track { background: #0d1320; }
 		::-webkit-scrollbar-thumb { background: #263248; border-radius: 9999px; }
 		::-webkit-scrollbar-thumb:hover { background: #3b4c6b; }
 	</style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-	<!-- Toast Notification -->
-	<div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm font-semibold text-emerald-300 shadow-2xl backdrop-blur">
-		<span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+<body style="display: flex; flex-direction: column; min-height: 100vh; margin: 0;" data-master-category="">
+
+	<!-- Navbar will be loaded here -->
+	<div id="navbar-container"></div>
+
+	<div class="container mt-1 text-justify flex-grow-1">
+
+		<div id="dv20-tool-app" class="tw-antialiased selection:tw-bg-cyan-500/30 selection:tw-text-cyan-200">
+<!-- Toast Notification -->
+	<div id="toastBox" class="tw-fixed tw-bottom-5 tw-right-5 tw-z-50 tw-hidden tw-items-center tw-gap-2 tw-rounded-xl tw-border tw-border-emerald-500/40 tw-bg-slate-900/95 tw-px-4 tw-py-3 tw-text-sm tw-font-semibold tw-text-emerald-300 tw-shadow-2xl tw-backdrop-blur">
+		<span class="tw-h-2 tw-w-2 tw-rounded-full tw-bg-emerald-400"></span>
 		<span id="toastMsg">Copied to clipboard</span>
 	</div>
 
-	<div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+	<div class="tw-w-full tw-py-4">
 		<!-- Header -->
-		<header class="mb-6 rounded-2xl border border-[#1f293d] bg-gradient-to-br from-[#101726] via-[#0d1320] to-[#0a0f1a] p-5 sm:p-6 shadow-xl">
-			<div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+		<header class="tw-mb-6 tw-rounded-2xl tw-border tw-border-[#1f293d] tw-bg-gradient-to-br tw-from-[#101726] tw-via-[#0d1320] tw-to-[#0a0f1a] tw-p-5 sm:tw-p-6 tw-shadow-xl">
+			<div class="tw-flex tw-flex-col tw-gap-4 lg:tw-flex-row lg:tw-items-center lg:tw-justify-between">
 				<div>
-					<div class="mb-2 flex flex-wrap items-center gap-2">
-						<span class="inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300">Zero-Transcode Pipeline</span>
-						<span class="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">DV P20.0 &rarr; P5</span>
-						<span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">QuickTime + Bravia Atmos</span>
+					<div class="tw-mb-2 tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+						<span class="tw-inline-flex tw-items-center tw-rounded-full tw-border tw-border-cyan-500/30 tw-bg-cyan-500/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-cyan-300">Zero-Transcode Pipeline</span>
+						<span class="tw-inline-flex tw-items-center tw-rounded-full tw-border tw-border-amber-500/30 tw-bg-amber-500/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-amber-300">DV P20.0 &rarr; P5</span>
+						<span class="tw-inline-flex tw-items-center tw-rounded-full tw-border tw-border-emerald-500/30 tw-bg-emerald-500/10 tw-px-2.5 tw-py-0.5 tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-emerald-300">QuickTime + Bravia Atmos</span>
 					</div>
-					<h1 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Dolby Vision Profile 20.0 (MV-HEVC) &rarr; Profile 5 Lossless Generator</h1>
-					<p class="mt-1 text-xs text-slate-400 sm:text-sm">Bit-exact ITU-T H.265 VPS cleaning, 2-layer Dolby Atmos <code class="text-cyan-300">dec3</code>/<code class="text-cyan-300">moov</code> engine, native <code class="text-cyan-300">-no-iod</code> + <code class="text-cyan-300">:chap</code> / <code class="text-cyan-300">-chap</code> chapters, and container + OS date stamping.</p>
+					<h1 class="tw-text-xl tw-font-extrabold tw-tracking-tight tw-text-white sm:tw-text-2xl">Dolby Vision Profile 20.0 (MV-HEVC) &rarr; Profile 5 Lossless Generator</h1>
+					<p class="tw-mt-1 tw-text-xs tw-text-slate-400 sm:tw-text-sm">Bit-exact ITU-T H.265 VPS cleaning, 2-layer Dolby Atmos <code class="tw-text-cyan-300">dec3</code>/<code class="tw-text-cyan-300">moov</code> engine, native <code class="tw-text-cyan-300">-no-iod</code> + <code class="tw-text-cyan-300">:chap</code> / <code class="tw-text-cyan-300">-chap</code> chapters, and container + OS date stamping.</p>
 				</div>
-				<div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:w-auto">
-					<div class="rounded-xl border border-[#232d42] bg-[#0e1420] px-3 py-2">
-						<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Container</div>
-						<div id="telContainer" class="mt-0.5 text-xs font-bold text-cyan-300">MP4 (dvh1)</div>
+				<div class="tw-grid tw-grid-cols-2 tw-gap-2 sm:tw-grid-cols-4 lg:tw-w-auto">
+					<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#0e1420] tw-px-3 tw-py-2">
+						<div class="tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-400">Container</div>
+						<div id="telContainer" class="tw-mt-0.5 tw-text-xs tw-font-bold tw-text-cyan-300">MP4 (dvh1)</div>
 					</div>
-					<div class="rounded-xl border border-[#232d42] bg-[#0e1420] px-3 py-2">
-						<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Audio Rack</div>
-						<div id="telAudio" class="mt-0.5 text-xs font-bold text-emerald-300">1 track</div>
+					<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#0e1420] tw-px-3 tw-py-2">
+						<div class="tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-400">Audio Rack</div>
+						<div id="telAudio" class="tw-mt-0.5 tw-text-xs tw-font-bold tw-text-emerald-300">1 track</div>
 					</div>
-					<div class="rounded-xl border border-[#232d42] bg-[#0e1420] px-3 py-2">
-						<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Chapters</div>
-						<div id="telChapters" class="mt-0.5 text-xs font-bold text-amber-300">QT + Nero</div>
+					<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#0e1420] tw-px-3 tw-py-2">
+						<div class="tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-400">Chapters</div>
+						<div id="telChapters" class="tw-mt-0.5 tw-text-xs tw-font-bold tw-text-amber-300">QT + Nero</div>
 					</div>
-					<div class="rounded-xl border border-[#232d42] bg-[#0e1420] px-3 py-2">
-						<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Date Stamp</div>
-						<div id="telDate" class="mt-0.5 text-xs font-bold text-slate-300">System</div>
+					<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#0e1420] tw-px-3 tw-py-2">
+						<div class="tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-400">Date Stamp</div>
+						<div id="telDate" class="tw-mt-0.5 tw-text-xs tw-font-bold tw-text-slate-300">System</div>
 					</div>
 				</div>
 			</div>
 		</header>
 
 		<!-- Filename Collision Warning -->
-		<div id="collisionWarnBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/30 px-4 py-3 mb-5 text-xs sm:text-sm text-rose-200">
-			<span class="font-bold text-rose-400">Filename Collision Prevented:</span>
-			Output matches an input file (<code id="collisionNameText" class="font-mono text-rose-100 bg-rose-950/70 px-1.5 py-0.5 rounded"></code>). Commands automatically write to <code id="collisionSafeText" class="font-mono text-emerald-300 bg-slate-900 px-1.5 py-0.5 rounded"></code>.
+		<div id="collisionWarnBanner" class="tw-hidden tw-rounded-xl tw-border tw-border-rose-500/40 tw-bg-rose-950/30 tw-px-4 tw-py-3 tw-mb-5 tw-text-xs sm:tw-text-sm tw-text-rose-200">
+			<span class="tw-font-bold tw-text-rose-400">Filename Collision Prevented:</span>
+			Output matches an input file (<code id="collisionNameText" class="tw-font-mono tw-text-rose-100 tw-bg-rose-950/70 tw-px-1.5 tw-py-0.5 tw-rounded"></code>). Commands automatically write to <code id="collisionSafeText" class="tw-font-mono tw-text-emerald-300 tw-bg-slate-900 tw-px-1.5 tw-py-0.5 tw-rounded"></code>.
 		</div>
 
 		<!-- Inline External Filename Validation Warning -->
-		<div id="inputWarnBanner" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-4 py-3 mb-5 text-xs sm:text-sm text-amber-200">
-			<span class="font-bold text-amber-400">Input Rack Notice:</span>
+		<div id="inputWarnBanner" class="tw-hidden tw-rounded-xl tw-border tw-border-amber-500/40 tw-bg-amber-950/30 tw-px-4 tw-py-3 tw-mb-5 tw-text-xs sm:tw-text-sm tw-text-amber-200">
+			<span class="tw-font-bold tw-text-amber-400">Input Rack Notice:</span>
 			<span id="inputWarnText"></span>
 		</div>
 
 		<!-- SECTION 1: Source, Output & Core Settings -->
-		<section class="mb-6 rounded-2xl border border-[#1f293d] bg-[#0f1624] p-5 shadow-lg">
-			<div class="mb-4 flex items-center justify-between border-b border-[#1f293d] pb-3">
-				<h2 class="text-sm font-bold uppercase tracking-wider text-cyan-300">1. Source, Target &amp; Container Settings</h2>
-				<span class="text-[11px] text-slate-400">All commands run in your current terminal folder</span>
+		<section class="tw-mb-6 tw-rounded-2xl tw-border tw-border-[#1f293d] tw-bg-[#0f1624] tw-p-5 tw-shadow-lg">
+			<div class="tw-mb-4 tw-flex tw-items-center tw-justify-between tw-border-b tw-border-[#1f293d] tw-pb-3">
+				<h2 class="tw-text-sm tw-font-bold tw-uppercase tw-tracking-wider tw-text-cyan-300">1. Source, Target &amp; Container Settings</h2>
+				<span class="tw-text-[11px] tw-text-slate-400">All commands run in your current terminal folder</span>
 			</div>
 
-			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+			<div class="tw-grid tw-grid-cols-1 tw-gap-4 md:tw-grid-cols-2 lg:tw-grid-cols-4">
 				<div>
-					<label for="srcFileInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Source MV-HEVC File</label>
+					<label for="srcFileInput" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Source MV-HEVC File</label>
 					<input id="srcFileInput" type="text" value="3dsource.mp4" placeholder="3dsource.mp4"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:border-cyan-400 focus:outline-none">
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">
 				</div>
 				<div>
-					<label for="outFileInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Output Filename</label>
+					<label for="outFileInput" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Output Filename</label>
 					<input id="outFileInput" type="text" value="final_dv_p5.mp4" placeholder="final_dv_p5.mp4"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:border-cyan-400 focus:outline-none">
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">
 				</div>
 				<div>
-					<label for="containerSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Target Container</label>
+					<label for="containerSelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Target Container</label>
 					<select id="containerSelect"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-cyan-200 focus:border-cyan-400 focus:outline-none">
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-cyan-200 focus:tw-border-cyan-400 focus:tw-outline-none">
 						<option value="mp4" selected>MP4 (QuickTime + Sony Bravia)</option>
 						<option value="mkv">MKV (mkvmerge Lossless)</option>
 					</select>
 				</div>
 				<div>
-					<label for="shellSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Terminal Shell</label>
+					<label for="shellSelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Terminal Shell</label>
 					<select id="shellSelect"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-200 focus:border-cyan-400 focus:outline-none">
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-slate-200 focus:tw-border-cyan-400 focus:tw-outline-none">
 						<option value="posix" selected>macOS / Linux (zsh / bash)</option>
 						<option value="pwsh">Windows (PowerShell)</option>
 					</select>
 				</div>
 			</div>
 
-			<div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+			<div class="tw-mt-4 tw-grid tw-grid-cols-1 tw-gap-4 md:tw-grid-cols-3">
 				<!-- FPS Controls -->
-				<div class="rounded-xl border border-[#232d42] bg-[#121826] p-3">
-					<label for="fpsSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Video Frame Rate</label>
-					<div class="mt-1.5 flex items-center gap-2">
+				<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+					<label for="fpsSelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Video Frame Rate</label>
+					<div class="tw-mt-1.5 tw-flex tw-items-center tw-gap-2">
 						<select id="fpsSelect"
-							class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-100 focus:border-cyan-400 focus:outline-none">
+							class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">
 							<option value="auto" selected>Auto-Detect from Source</option>
 							<option value="24">24 fps</option>
 							<option value="25">25 fps</option>
@@ -121,70 +188,70 @@
 							<option value="50">50 fps</option>
 							<option value="60">60 fps</option>
 						</select>
-						<label id="fpsFracWrap" class="flex shrink-0 items-center gap-1.5 rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-2 text-xs text-slate-300 opacity-50">
-							<input id="fpsFracCheckbox" type="checkbox" disabled class="h-3.5 w-3.5 rounded accent-cyan-400">
+						<label id="fpsFracWrap" class="tw-flex tw-shrink-0 tw-items-center tw-gap-1.5 tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-2 tw-text-xs tw-text-slate-300 tw-opacity-50">
+							<input id="fpsFracCheckbox" type="checkbox" disabled class="tw-h-3.5 tw-w-3.5 tw-rounded tw-accent-cyan-400">
 							<span>/1001</span>
 						</label>
 					</div>
-					<p class="mt-1.5 text-[11px] text-slate-400">Auto snaps within 0.05% to exact cinema rationals.</p>
+					<p class="tw-mt-1.5 tw-text-[11px] tw-text-slate-400">Auto snaps within 0.05% to exact cinema rationals.</p>
 				</div>
 
 				<!-- DTS Policy -->
-				<div class="rounded-xl border border-[#232d42] bg-[#121826] p-3">
-					<label for="dtsActionSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">Action for DTS / DTS-HD</label>
+				<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+					<label for="dtsActionSelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">Action for DTS / DTS-HD</label>
 					<select id="dtsActionSelect"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-100 focus:border-cyan-400 focus:outline-none">
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">
 						<option value="keep" selected>Keep Original (Lossless)</option>
 						<option value="orig_plus_core">Original + Extracted DTS Core</option>
 						<option value="core_only">Only DTS Core (dca_core)</option>
 					</select>
-					<p class="mt-1.5 text-[11px] text-slate-400">Skips duplicates on plain DTS &amp; falls back cleanly on coreless DTS.</p>
+					<p class="tw-mt-1.5 tw-text-[11px] tw-text-slate-400">Skips duplicates on plain DTS &amp; falls back cleanly on coreless DTS.</p>
 				</div>
 
 				<!-- Custom Creation / Modified Date -->
-				<div class="rounded-xl border border-[#232d42] bg-[#121826] p-3">
-					<label for="customDateInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">Custom Creation &amp; Modified Date</label>
+				<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+					<label for="customDateInput" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-emerald-300">Custom Creation &amp; Modified Date</label>
 					<input id="customDateInput" type="text" value="" placeholder="YYYY-MM-DD or YYYY-MM-DD HH:MM:SS"
-						class="mt-1.5 w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm text-slate-100 focus:border-emerald-400 focus:outline-none">
-					<div id="dateStatusBadge" class="mt-1.5 text-[11px] text-slate-400">Blank &mdash; keeps current system timestamp.</div>
+						class="tw-mt-1.5 tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-text-slate-100 focus:tw-border-emerald-400 focus:tw-outline-none">
+					<div id="dateStatusBadge" class="tw-mt-1.5 tw-text-[11px] tw-text-slate-400">Blank &mdash; keeps current system timestamp.</div>
 				</div>
 			</div>
 
 			<!-- Subtitles & Chapters Row -->
-			<div class="mt-4 space-y-3">
-				<div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-					<label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#232d42] bg-[#121826] p-3">
-						<input id="copySubsCheckbox" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded accent-cyan-400">
+			<div class="tw-mt-4 tw-space-y-3">
+				<div class="tw-grid tw-grid-cols-1 tw-gap-3 md:tw-grid-cols-3">
+					<label class="tw-flex tw-cursor-pointer tw-items-start tw-gap-2.5 tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+						<input id="copySubsCheckbox" type="checkbox" checked class="tw-mt-0.5 tw-h-4 tw-w-4 tw-rounded tw-accent-cyan-400">
 						<div>
-							<div class="text-xs font-bold text-slate-200">Copy Subtitles from Source</div>
-							<div class="text-[11px] text-slate-400">OFF by default in player; MP4 skips bitmap PGS/VobSub cleanly.</div>
+							<div class="tw-text-xs tw-font-bold tw-text-slate-200">Copy Subtitles from Source</div>
+							<div class="tw-text-[11px] tw-text-slate-400">OFF by default in player; MP4 skips bitmap PGS/VobSub cleanly.</div>
 						</div>
 					</label>
-					<label id="copyAllSubLangsWrap" class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#232d42] bg-[#121826] p-3">
-						<input id="copyAllSubLangsCheckbox" type="checkbox" class="mt-0.5 h-4 w-4 rounded accent-cyan-400">
+					<label id="copyAllSubLangsWrap" class="tw-flex tw-cursor-pointer tw-items-start tw-gap-2.5 tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+						<input id="copyAllSubLangsCheckbox" type="checkbox" class="tw-mt-0.5 tw-h-4 tw-w-4 tw-rounded tw-accent-cyan-400">
 						<div>
-							<div class="text-xs font-bold text-slate-200">Copy All Subtitle Languages</div>
-							<div class="text-[11px] text-slate-400">Unchecked = English-only (silently skips if 0).</div>
+							<div class="tw-text-xs tw-font-bold tw-text-slate-200">Copy All Subtitle Languages</div>
+							<div class="tw-text-[11px] tw-text-slate-400">Unchecked = English-only (silently skips if 0).</div>
 						</div>
 					</label>
-					<label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#232d42] bg-[#121826] p-3">
-						<input id="copyChaptersCheckbox" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded accent-amber-400">
+					<label class="tw-flex tw-cursor-pointer tw-items-start tw-gap-2.5 tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
+						<input id="copyChaptersCheckbox" type="checkbox" checked class="tw-mt-0.5 tw-h-4 tw-w-4 tw-rounded tw-accent-amber-400">
 						<div>
-							<div class="text-xs font-bold text-slate-200">Copy Chapters from Source</div>
-							<div class="text-[11px] text-slate-400">Preserves chapter markers cleanly.</div>
+							<div class="tw-text-xs tw-font-bold tw-text-slate-200">Copy Chapters from Source</div>
+							<div class="tw-text-[11px] tw-text-slate-400">Preserves chapter markers cleanly.</div>
 						</div>
 					</label>
 				</div>
 
 				<!-- MP4 Chapter Format Selector -->
-				<div id="mp4ChapterFormatWrap" class="pt-1">
-					<div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center rounded-xl border border-[#232d42] bg-[#121826] p-3">
+				<div id="mp4ChapterFormatWrap" class="tw-pt-1">
+					<div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-3 tw-items-center tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3">
 						<div>
-							<label for="mp4ChapterFormatSelect" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">MP4 Chapter Format</label>
-							<p class="text-[11px] text-slate-400 mt-0.5">QuickTime + Nero uses <code class="font-mono text-slate-300">.srt:chap</code> + <code class="font-mono text-slate-300">-chap</code>; Nero Only uses <code class="font-mono text-slate-300">-chap</code> (zero extra track).</p>
+							<label for="mp4ChapterFormatSelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-amber-300">MP4 Chapter Format</label>
+							<p class="tw-text-[11px] tw-text-slate-400 tw-mt-0.5">QuickTime + Nero uses <code class="tw-font-mono tw-text-slate-300">.srt:chap</code> + <code class="tw-font-mono tw-text-slate-300">-chap</code>; Nero Only uses <code class="tw-font-mono tw-text-slate-300">-chap</code> (zero extra track).</p>
 						</div>
 						<select id="mp4ChapterFormatSelect"
-							class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">
+							class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-amber-200 focus:tw-border-amber-400 focus:tw-outline-none">
 							<option value="qt_and_nero" selected>QuickTime + Nero (Default)</option>
 							<option value="nero_only">Nero chpl Only (No Extra Track)</option>
 							<option value="qt_only">QuickTime Only (.srt:chap)</option>
@@ -193,14 +260,14 @@
 				</div>
 
 				<!-- Negative Delay Handling (MP4 only, visible when any audio delay < 0) -->
-				<div id="negDelayWrap" class="hidden rounded-xl border border-amber-500/30 bg-amber-950/20 p-3">
-					<div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+				<div id="negDelayWrap" class="tw-hidden tw-rounded-xl tw-border tw-border-amber-500/30 tw-bg-amber-950/20 tw-p-3">
+					<div class="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-3 tw-items-center">
 						<div>
-							<label for="negDelaySelect" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">Negative Audio Delay Handling (MP4)</label>
-							<p class="text-[11px] text-slate-300 mt-0.5">Trimming cuts leading frames via FFmpeg (zeros MP4Box delay to prevent double-shift).</p>
+							<label for="negDelaySelect" class="tw-block tw-text-[11px] tw-font-bold tw-uppercase tw-tracking-wider tw-text-amber-300">Negative Audio Delay Handling (MP4)</label>
+							<p class="tw-text-[11px] tw-text-slate-300 tw-mt-0.5">Trimming cuts leading frames via FFmpeg (zeros MP4Box delay to prevent double-shift).</p>
 						</div>
 						<select id="negDelaySelect"
-							class="w-full rounded-lg border border-amber-500/40 bg-[#0a0f1a] px-3 py-2 text-xs sm:text-sm font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">
+							class="tw-w-full tw-rounded-lg tw-border tw-border-amber-500/40 tw-bg-[#0a0f1a] tw-px-3 tw-py-2 tw-text-xs sm:tw-text-sm tw-font-semibold tw-text-amber-200 focus:tw-border-amber-400 focus:tw-outline-none">
 							<option value="elst" selected>Container Edit List (MP4Box :delay=-ms)</option>
 							<option value="trim">Trim Leading Audio Frames (ffmpeg -ss)</option>
 						</select>
@@ -210,112 +277,131 @@
 		</section>
 
 		<!-- SECTION 2: Audio & External Subtitle Rack -->
-		<section class="mb-6 rounded-2xl border border-[#1f293d] bg-[#0f1624] p-5 shadow-lg">
-			<div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-[#1f293d] pb-3">
+		<section class="tw-mb-6 tw-rounded-2xl tw-border tw-border-[#1f293d] tw-bg-[#0f1624] tw-p-5 tw-shadow-lg">
+			<div class="tw-mb-4 tw-flex tw-flex-col tw-gap-2 sm:tw-flex-row sm:tw-items-center sm:tw-justify-between tw-border-b tw-border-[#1f293d] tw-pb-3">
 				<div>
-					<h2 class="text-sm font-bold uppercase tracking-wider text-cyan-300">2. Audio Track Rack &amp; External Subtitles</h2>
-					<p class="text-[11px] text-slate-400">Track order and Default track are mutually exclusive. Use &uarr;/&darr; to reorder tracks directly.</p>
+					<h2 class="tw-text-sm tw-font-bold tw-uppercase tw-tracking-wider tw-text-cyan-300">2. Audio Track Rack &amp; External Subtitles</h2>
+					<p class="tw-text-[11px] tw-text-slate-400">Track order and Default track are mutually exclusive. Use &uarr;/&darr; to reorder tracks directly.</p>
 				</div>
-				<div class="flex flex-wrap gap-2">
-					<button id="addAudioBtn" type="button" class="rounded-lg bg-cyan-600 px-3 py-2 text-xs font-bold text-white shadow hover:bg-cyan-500 active:scale-95 transition">+ Add External Audio</button>
-					<button id="addExtSubBtn" type="button" class="rounded-lg border border-[#2b3852] bg-[#151e30] px-3 py-2 text-xs font-bold text-slate-200 hover:bg-[#1c2840] active:scale-95 transition">+ Add External Subtitle</button>
+				<div class="tw-flex tw-flex-wrap tw-gap-2">
+					<button id="addAudioBtn" type="button" class="tw-rounded-lg tw-bg-cyan-600 tw-px-3 tw-py-2 tw-text-xs tw-font-bold tw-text-white tw-shadow hover:tw-bg-cyan-500 active:tw-scale-95 tw-transition">+ Add External Audio</button>
+					<button id="addExtSubBtn" type="button" class="tw-rounded-lg tw-border tw-border-[#2b3852] tw-bg-[#151e30] tw-px-3 tw-py-2 tw-text-xs tw-font-bold tw-text-slate-200 hover:tw-bg-[#1c2840] active:tw-scale-95 tw-transition">+ Add External Subtitle</button>
 				</div>
 			</div>
 
 			<!-- Audio Tracks List -->
-			<div id="audioTracksContainer" class="space-y-3"></div>
+			<div id="audioTracksContainer" class="tw-space-y-3"></div>
 
 			<!-- External Subtitles List -->
-			<div id="extSubsSection" class="mt-5 hidden border-t border-[#1f293d] pt-4">
-				<h3 class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-300">External Subtitles (.srt / .vtt / .ass / .ssa)</h3>
-				<div id="extSubsContainer" class="space-y-2.5"></div>
+			<div id="extSubsSection" class="tw-mt-5 tw-hidden tw-border-t tw-border-[#1f293d] tw-pt-4">
+				<h3 class="tw-mb-2.5 tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300">External Subtitles (.srt / .vtt / .ass / .ssa)</h3>
+				<div id="extSubsContainer" class="tw-space-y-2.5"></div>
 			</div>
 		</section>
 
 		<!-- SECTION 3: Generated Commands -->
-		<section class="mb-8 rounded-2xl border border-[#1f293d] bg-[#0f1624] p-5 shadow-lg">
-			<div class="mb-4 flex items-center justify-between border-b border-[#1f293d] pb-3">
-				<h2 class="text-sm font-bold uppercase tracking-wider text-emerald-300">3. Generated Single-Line Commands</h2>
-				<span class="text-[11px] text-slate-400">UTF-8 Safe Base64 &bull; Zero External Script Files Needed</span>
+		<section class="tw-mb-8 tw-rounded-2xl tw-border tw-border-[#1f293d] tw-bg-[#0f1624] tw-p-5 tw-shadow-lg">
+			<div class="tw-mb-4 tw-flex tw-items-center tw-justify-between tw-border-b tw-border-[#1f293d] tw-pb-3">
+				<h2 class="tw-text-sm tw-font-bold tw-uppercase tw-tracking-wider tw-text-emerald-300">3. Generated Single-Line Commands</h2>
+				<span class="tw-text-[11px] tw-text-slate-400">UTF-8 Safe Base64 &bull; Zero External Script Files Needed</span>
 			</div>
 
 			<!-- Hero All-in-One Card -->
-			<div class="mb-5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/30 via-[#0d1624] to-[#0a0f1a] p-4 shadow-md">
-				<div class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+			<div class="tw-mb-5 tw-rounded-xl tw-border tw-border-emerald-500/40 tw-bg-gradient-to-br tw-from-emerald-950/30 tw-via-[#0d1624] tw-to-[#0a0f1a] tw-p-4 tw-shadow-md">
+				<div class="tw-mb-2 tw-flex tw-flex-col tw-gap-2 sm:tw-flex-row sm:tw-items-center sm:tw-justify-between">
 					<div>
-						<div class="flex items-center gap-2">
-							<span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Recommended</span>
-							<h3 class="text-sm font-bold text-white">One Command for Full Process (Pre-Flight &rarr; Wizard &rarr; Step 1 &rarr; Step 2)</h3>
+						<div class="tw-flex tw-items-center tw-gap-2">
+							<span class="tw-rounded tw-bg-emerald-500/20 tw-px-2 tw-py-0.5 tw-text-[10px] tw-font-extrabold tw-uppercase tw-tracking-wider tw-text-emerald-300">Recommended</span>
+							<h3 class="tw-text-sm tw-font-bold tw-text-white">One Command for Full Process (Pre-Flight &rarr; Wizard &rarr; Step 1 &rarr; Step 2)</h3>
 						</div>
-						<p class="mt-0.5 text-[11px] text-slate-300">Validates files/dates &amp; runs any prompts <strong>before</strong> extracting 60 GB; preserves <code class="text-emerald-300">temp_dv20_base_eye.hevc</code> on failure/Ctrl+C.</p>
+						<p class="tw-mt-0.5 tw-text-[11px] tw-text-slate-300">Validates files/dates &amp; runs any prompts <strong>before</strong> extracting 60 GB; preserves <code class="tw-text-emerald-300">temp_dv20_base_eye.hevc</code> on failure/Ctrl+C.</p>
 					</div>
 					<button type="button" onclick="copyTextById('cmdAllInOne', 'Full Pipeline Command')"
-						class="shrink-0 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-emerald-500 active:scale-95 transition">Copy Full Command</button>
+						class="tw-shrink-0 tw-rounded-lg tw-bg-emerald-600 tw-px-4 tw-py-2 tw-text-xs tw-font-bold tw-text-white tw-shadow hover:tw-bg-emerald-500 active:tw-scale-95 tw-transition">Copy Full Command</button>
 				</div>
 				<textarea id="cmdAllInOne" readonly rows="4"
-					class="mono w-full rounded-lg border border-emerald-500/30 bg-[#070b12] p-3 text-[11px] leading-relaxed text-emerald-200 focus:outline-none"></textarea>
+					class="mono tw-w-full tw-rounded-lg tw-border tw-border-emerald-500/30 tw-bg-[#070b12] tw-p-3 tw-text-[11px] tw-leading-relaxed tw-text-emerald-200 focus:tw-outline-none"></textarea>
 			</div>
 
 			<!-- Individual Steps -->
-			<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-				<div class="rounded-xl border border-[#232d42] bg-[#121826] p-4">
-					<div class="mb-2 flex items-center justify-between gap-2">
+			<div class="tw-grid tw-grid-cols-1 tw-gap-4 lg:tw-grid-cols-2">
+				<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-4">
+					<div class="tw-mb-2 tw-flex tw-items-center tw-justify-between tw-gap-2">
 						<div>
-							<h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300">Step 1 Only: Extract &amp; Clean Layer-0 HEVC</h3>
-							<p class="text-[11px] text-slate-400">Streams into <code class="text-slate-300">.part</code> &rarr; atomic commit to <code class="text-slate-300">temp_dv20_base_eye.hevc</code>.</p>
+							<h3 class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-cyan-300">Step 1 Only: Extract &amp; Clean Layer-0 HEVC</h3>
+							<p class="tw-text-[11px] tw-text-slate-400">Streams into <code class="tw-text-slate-300">.part</code> &rarr; atomic commit to <code class="tw-text-slate-300">temp_dv20_base_eye.hevc</code>.</p>
 						</div>
 						<button type="button" onclick="copyTextById('cmdStep1', 'Step 1 Command')"
-							class="shrink-0 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20">Copy</button>
+							class="tw-shrink-0 tw-rounded-lg tw-border tw-border-cyan-500/40 tw-bg-cyan-500/10 tw-px-3 tw-py-1.5 tw-text-xs tw-font-bold tw-text-cyan-300 hover:tw-bg-cyan-500/20">Copy</button>
 					</div>
 					<textarea id="cmdStep1" readonly rows="3"
-						class="mono w-full rounded-lg border border-[#232d42] bg-[#070b12] p-2.5 text-[11px] text-cyan-200 focus:outline-none"></textarea>
+						class="mono tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#070b12] tw-p-2.5 tw-text-[11px] tw-text-cyan-200 focus:tw-outline-none"></textarea>
 				</div>
 
-				<div class="rounded-xl border border-[#232d42] bg-[#121826] p-4">
-					<div class="mb-2 flex items-center justify-between gap-2">
+				<div class="tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-4">
+					<div class="tw-mb-2 tw-flex tw-items-center tw-justify-between tw-gap-2">
 						<div>
-							<h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Step 2 Only: Mux, Patch dec3/moov &amp; Stamp Dates</h3>
-							<p class="text-[11px] text-slate-400">Reuses existing <code class="text-slate-300">temp_dv20_base_eye.hevc</code> immediately.</p>
+							<h3 class="tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-amber-300">Step 2 Only: Mux, Patch dec3/moov &amp; Stamp Dates</h3>
+							<p class="tw-text-[11px] tw-text-slate-400">Reuses existing <code class="tw-text-slate-300">temp_dv20_base_eye.hevc</code> immediately.</p>
 						</div>
 						<button type="button" onclick="copyTextById('cmdStep2', 'Step 2 Command')"
-							class="shrink-0 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20">Copy</button>
+							class="tw-shrink-0 tw-rounded-lg tw-border tw-border-amber-500/40 tw-bg-amber-500/10 tw-px-3 tw-py-1.5 tw-text-xs tw-font-bold tw-text-amber-300 hover:tw-bg-amber-500/20">Copy</button>
 					</div>
 					<textarea id="cmdStep2" readonly rows="3"
-						class="mono w-full rounded-lg border border-[#232d42] bg-[#070b12] p-2.5 text-[11px] text-amber-200 focus:outline-none"></textarea>
+						class="mono tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#070b12] tw-p-2.5 tw-text-[11px] tw-text-amber-200 focus:tw-outline-none"></textarea>
 				</div>
 			</div>
 
 			<!-- Collapsible Python Script Inspector -->
-			<details class="mt-5 rounded-xl border border-[#232d42] bg-[#0b101b]">
-				<summary class="cursor-pointer select-none px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-300 hover:text-white">
+			<details class="tw-mt-5 tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#0b101b]">
+				<summary class="tw-cursor-pointer tw-select-none tw-px-4 tw-py-3 tw-text-xs tw-font-bold tw-uppercase tw-tracking-wider tw-text-slate-300 hover:tw-text-white">
 					Inspect Generated Embedded Python Scripts (All-in-One, Step 1 &amp; Step 2)
 				</summary>
-				<div class="space-y-4 border-t border-[#232d42] p-4">
+				<div class="tw-space-y-4 tw-border-t tw-border-[#232d42] tw-p-4">
 					<div>
-						<div class="mb-1.5 flex items-center justify-between">
-							<span class="text-xs font-bold text-emerald-300">All-in-One Python (Pre-Flight &rarr; Wizard &rarr; Step 1 &rarr; Step 2)</span>
-							<button type="button" onclick="copyTextById('inspectPyAll', 'All-in-One Python')" class="rounded border border-[#2b3852] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-[#1a2438]">Copy Python</button>
+						<div class="tw-mb-1.5 tw-flex tw-items-center tw-justify-between">
+							<span class="tw-text-xs tw-font-bold tw-text-emerald-300">All-in-One Python (Pre-Flight &rarr; Wizard &rarr; Step 1 &rarr; Step 2)</span>
+							<button type="button" onclick="copyTextById('inspectPyAll', 'All-in-One Python')" class="tw-rounded tw-border tw-border-[#2b3852] tw-px-2.5 tw-py-1 tw-text-[11px] tw-font-semibold tw-text-slate-300 hover:tw-bg-[#1a2438]">Copy Python</button>
 						</div>
-						<textarea id="inspectPyAll" readonly rows="10" class="mono w-full rounded-lg border border-[#232d42] bg-[#060910] p-2.5 text-[11px] text-slate-300 focus:outline-none"></textarea>
+						<textarea id="inspectPyAll" readonly rows="10" class="mono tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#060910] tw-p-2.5 tw-text-[11px] tw-text-slate-300 focus:tw-outline-none"></textarea>
 					</div>
 					<div>
-						<div class="mb-1.5 flex items-center justify-between">
-							<span class="text-xs font-bold text-cyan-300">Step 1 Only Python (Bit-Exact ITU-T H.265 VPS Cleaner)</span>
-							<button type="button" onclick="copyTextById('inspectPy1', 'Step 1 Python')" class="rounded border border-[#2b3852] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-[#1a2438]">Copy Python</button>
+						<div class="tw-mb-1.5 tw-flex tw-items-center tw-justify-between">
+							<span class="tw-text-xs tw-font-bold tw-text-cyan-300">Step 1 Only Python (Bit-Exact ITU-T H.265 VPS Cleaner)</span>
+							<button type="button" onclick="copyTextById('inspectPy1', 'Step 1 Python')" class="tw-rounded tw-border tw-border-[#2b3852] tw-px-2.5 tw-py-1 tw-text-[11px] tw-font-semibold tw-text-slate-300 hover:tw-bg-[#1a2438]">Copy Python</button>
 						</div>
-						<textarea id="inspectPy1" readonly rows="8" class="mono w-full rounded-lg border border-[#232d42] bg-[#060910] p-2.5 text-[11px] text-slate-300 focus:outline-none"></textarea>
+						<textarea id="inspectPy1" readonly rows="8" class="mono tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#060910] tw-p-2.5 tw-text-[11px] tw-text-slate-300 focus:tw-outline-none"></textarea>
 					</div>
 					<div>
-						<div class="mb-1.5 flex items-center justify-between">
-							<span class="text-xs font-bold text-amber-300">Step 2 Only Python (Wizard, Layer-1/2 dec3/moov Engine, Date Stamper)</span>
-							<button type="button" onclick="copyTextById('inspectPy2', 'Step 2 Python')" class="rounded border border-[#2b3852] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-[#1a2438]">Copy Python</button>
+						<div class="tw-mb-1.5 tw-flex tw-items-center tw-justify-between">
+							<span class="tw-text-xs tw-font-bold tw-text-amber-300">Step 2 Only Python (Wizard, Layer-1/2 dec3/moov Engine, Date Stamper)</span>
+							<button type="button" onclick="copyTextById('inspectPy2', 'Step 2 Python')" class="tw-rounded tw-border tw-border-[#2b3852] tw-px-2.5 tw-py-1 tw-text-[11px] tw-font-semibold tw-text-slate-300 hover:tw-bg-[#1a2438]">Copy Python</button>
 						</div>
-						<textarea id="inspectPy2" readonly rows="8" class="mono w-full rounded-lg border border-[#232d42] bg-[#060910] p-2.5 text-[11px] text-slate-300 focus:outline-none"></textarea>
+						<textarea id="inspectPy2" readonly rows="8" class="mono tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#060910] tw-p-2.5 tw-text-[11px] tw-text-slate-300 focus:tw-outline-none"></textarea>
 					</div>
 				</div>
 			</details>
 		</section>
 	</div>
+		</div>
+
+	</div>
+	
+	<div id="footer-container">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark nav-bottom">
+            <div class="container">
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item">
+                            <a class="nav-link disabled" href="#" id="current-year">
+                                Copyright © 2027 by Shrey Tyagi. All rights reserved.
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
 
 	<script>
 		// Global clipboard helper using execCommand('copy') for universal browser/iframe support
@@ -330,12 +416,12 @@
 				var msg = document.getElementById('toastMsg');
 				if (toast && msg) {
 					msg.textContent = (label || 'Text') + ' copied to clipboard';
-					toast.classList.remove('hidden');
-					toast.classList.add('flex');
+					toast.classList.remove('tw-hidden');
+					toast.classList.add('tw-flex');
 					clearTimeout(window.__toastTimer);
 					window.__toastTimer = setTimeout(function() {
-						toast.classList.add('hidden');
-						toast.classList.remove('flex');
+						toast.classList.add('tw-hidden');
+						toast.classList.remove('tw-flex');
 					}, 2200);
 				}
 			} catch (e) {}
@@ -487,8 +573,8 @@
 				audioTracksContainer.innerHTML = '';
 				audioTracks.forEach(function(t, idx) {
 					var card = document.createElement('div');
-					var dim = t.isSource && !t.included ? 'opacity-55 border-dashed' : '';
-					card.className = 'rounded-xl border border-[#232d42] bg-[#121826] p-3.5 transition ' + dim;
+					var dim = t.isSource && !t.included ? 'tw-opacity-55 tw-border-dashed' : '';
+					card.className = 'tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3.5 tw-transition ' + dim;
 
 					var langOpts = LANG_OPTIONS.map(function(o) {
 						return '<option value="' + o[0] + '"' + (t.lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -499,42 +585,42 @@
 					}).join('');
 
 					var leftControl = t.isSource
-						? '<div class="flex items-center gap-2">' +
-							'<span class="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-cyan-300">Source Pass-Through</span>' +
-							'<button type="button" data-act="toggleSrc" class="rounded-md border px-2 py-0.5 text-[11px] font-bold ' +
-								(t.included ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-slate-600 bg-slate-800 text-slate-400') + '">' +
+						? '<div class="tw-flex tw-items-center tw-gap-2">' +
+							'<span class="tw-rounded tw-bg-cyan-500/20 tw-px-2 tw-py-0.5 tw-text-[10px] tw-font-bold tw-uppercase tw-text-cyan-300">Source Pass-Through</span>' +
+							'<button type="button" data-act="toggleSrc" class="tw-rounded-md tw-border tw-px-2 tw-py-0.5 tw-text-[11px] tw-font-bold ' +
+								(t.included ? 'tw-border-emerald-500/40 tw-bg-emerald-500/15 tw-text-emerald-300' : 'tw-border-slate-600 tw-bg-slate-800 tw-text-slate-400') + '">' +
 								(t.included ? 'Included' : 'Excluded') + '</button>' +
 						  '</div>'
-						: '<input type="text" data-field="filename" value="' + escapeHtmlAttr(t.filename) + '" placeholder="e.g. eng.eac3 or audio.mka" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none">';
+						: '<input type="text" data-field="filename" value="' + escapeHtmlAttr(t.filename) + '" placeholder="e.g. eng.eac3 or audio.mka" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">';
 
 					var langControl = t.isSource
-						? '<div class="flex h-full items-center rounded-lg border border-[#1f293d] bg-[#0a0f1a]/60 px-2.5 py-1.5 text-[11px] text-slate-400" title="Source audio tracks automatically preserve their original container language tags">Preserves source language(s)</div>'
-						: '<select data-field="lang" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none">' + langOpts + '</select>';
+						? '<div class="tw-flex tw-h-full tw-items-center tw-rounded-lg tw-border tw-border-[#1f293d] tw-bg-[#0a0f1a]/60 tw-px-2.5 tw-py-1.5 tw-text-[11px] tw-text-slate-400" title="Source audio tracks automatically preserve their original container language tags">Preserves source language(s)</div>'
+						: '<select data-field="lang" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">' + langOpts + '</select>';
 
 					var titlePlaceholder = t.isSource ? 'Optional label (for 1 inbuilt track)' : 'Track Name (e.g. English Atmos)';
-					var delBtn = t.isSource ? '' : '<button type="button" data-act="del" title="Remove" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">&times;</button>';
+					var delBtn = t.isSource ? '' : '<button type="button" data-act="del" title="Remove" class="tw-rounded-lg tw-border tw-border-rose-500/30 tw-bg-rose-500/10 tw-px-2 tw-py-1 tw-text-xs tw-font-bold tw-text-rose-300 hover:tw-bg-rose-500/20">&times;</button>';
 
 					card.innerHTML =
-						'<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
-							'<div class="flex items-center gap-2">' +
-								'<span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1d273b] text-[11px] font-bold text-slate-300">' + (idx + 1) + '</span>' +
-								'<div class="flex items-center gap-1">' +
-									'<button type="button" data-act="up" ' + (idx === 0 ? 'disabled' : '') + ' class="rounded border border-[#2b3852] bg-[#0e1420] px-1.5 py-0.5 text-[11px] text-slate-300 hover:bg-[#1c2840] disabled:opacity-30">&uarr;</button>' +
-									'<button type="button" data-act="down" ' + (idx === audioTracks.length - 1 ? 'disabled' : '') + ' class="rounded border border-[#2b3852] bg-[#0e1420] px-1.5 py-0.5 text-[11px] text-slate-300 hover:bg-[#1c2840] disabled:opacity-30">&darr;</button>' +
+						'<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-2 tw-mb-2.5">' +
+							'<div class="tw-flex tw-items-center tw-gap-2">' +
+								'<span class="tw-inline-flex tw-h-5 tw-w-5 tw-items-center tw-justify-center tw-rounded-full tw-bg-[#1d273b] tw-text-[11px] tw-font-bold tw-text-slate-300">' + (idx + 1) + '</span>' +
+								'<div class="tw-flex tw-items-center tw-gap-1">' +
+									'<button type="button" data-act="up" ' + (idx === 0 ? 'disabled' : '') + ' class="tw-rounded tw-border tw-border-[#2b3852] tw-bg-[#0e1420] tw-px-1.5 tw-py-0.5 tw-text-[11px] tw-text-slate-300 hover:tw-bg-[#1c2840] disabled:tw-opacity-30">&uarr;</button>' +
+									'<button type="button" data-act="down" ' + (idx === audioTracks.length - 1 ? 'disabled' : '') + ' class="tw-rounded tw-border tw-border-[#2b3852] tw-bg-[#0e1420] tw-px-1.5 tw-py-0.5 tw-text-[11px] tw-text-slate-300 hover:tw-bg-[#1c2840] disabled:tw-opacity-30">&darr;</button>' +
 								'</div>' +
-								'<label class="ml-1 flex cursor-pointer items-center gap-1.5 text-xs font-semibold ' + (t.isDefault ? 'text-emerald-300' : 'text-slate-400') + '">' +
-									'<input type="radio" name="defaultAudioRadio" data-act="def" ' + (t.isDefault ? 'checked' : '') + ' ' + (t.isSource && !t.included ? 'disabled' : '') + ' class="accent-emerald-400">' +
+								'<label class="tw-ml-1 tw-flex tw-cursor-pointer tw-items-center tw-gap-1.5 tw-text-xs tw-font-semibold ' + (t.isDefault ? 'tw-text-emerald-300' : 'tw-text-slate-400') + '">' +
+									'<input type="radio" name="defaultAudioRadio" data-act="def" ' + (t.isDefault ? 'checked' : '') + ' ' + (t.isSource && !t.included ? 'disabled' : '') + ' class="tw-accent-emerald-400">' +
 									'<span>Default</span>' +
 								'</label>' +
 							'</div>' +
-							'<div class="flex items-center gap-2">' + delBtn + '</div>' +
+							'<div class="tw-flex tw-items-center tw-gap-2">' + delBtn + '</div>' +
 						'</div>' +
-						'<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">' +
-							'<div class="lg:col-span-1">' + leftControl + '</div>' +
+						'<div class="tw-grid tw-grid-cols-1 tw-gap-2.5 sm:tw-grid-cols-2 lg:tw-grid-cols-5">' +
+							'<div class="lg:tw-col-span-1">' + leftControl + '</div>' +
 							'<div>' + langControl + '</div>' +
-							'<div><input type="text" data-field="title" value="' + escapeHtmlAttr(t.title) + '" placeholder="' + titlePlaceholder + '" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"></div>' +
-							'<div><select data-field="signal" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-amber-200 focus:border-cyan-400 focus:outline-none">' + sigOpts + '</select></div>' +
-							'<div><input type="number" data-field="delay" value="' + t.delay + '" step="1" placeholder="Delay (ms)" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" title="Delay in milliseconds (e.g. -50 or 120)"></div>' +
+							'<div><input type="text" data-field="title" value="' + escapeHtmlAttr(t.title) + '" placeholder="' + titlePlaceholder + '" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none"></div>' +
+							'<div><select data-field="signal" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-amber-200 focus:tw-border-cyan-400 focus:tw-outline-none">' + sigOpts + '</select></div>' +
+							'<div><input type="number" data-field="delay" value="' + t.delay + '" step="1" placeholder="Delay (ms)" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none" title="Delay in milliseconds (e.g. -50 or 120)"></div>' +
 						'</div>';
 
 					card.addEventListener('click', function(e) {
@@ -566,29 +652,29 @@
 
 			function renderExtSubs() {
 				if (externalSubs.length === 0) {
-					extSubsSection.classList.add('hidden');
+					extSubsSection.classList.add('tw-hidden');
 					return;
 				}
-				extSubsSection.classList.remove('hidden');
+				extSubsSection.classList.remove('tw-hidden');
 				extSubsContainer.innerHTML = '';
 				externalSubs.forEach(function(s, idx) {
 					var row = document.createElement('div');
-					row.className = 'rounded-xl border border-[#232d42] bg-[#121826] p-3';
+					row.className = 'tw-rounded-xl tw-border tw-border-[#232d42] tw-bg-[#121826] tw-p-3';
 					var langOpts = LANG_OPTIONS.map(function(o) {
 						return '<option value="' + o[0] + '"' + (s.lang === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
 					}).join('');
 
 					row.innerHTML =
-						'<div class="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">' +
-							'<div class="sm:col-span-1 flex items-center gap-1">' +
-								'<button type="button" data-act="up" ' + (idx === 0 ? 'disabled' : '') + ' class="rounded border border-[#2b3852] bg-[#0e1420] px-1.5 py-0.5 text-[11px] text-slate-300 disabled:opacity-30">&uarr;</button>' +
-								'<button type="button" data-act="down" ' + (idx === externalSubs.length - 1 ? 'disabled' : '') + ' class="rounded border border-[#2b3852] bg-[#0e1420] px-1.5 py-0.5 text-[11px] text-slate-300 disabled:opacity-30">&darr;</button>' +
+						'<div class="tw-grid tw-grid-cols-1 tw-gap-2 sm:tw-grid-cols-12 tw-items-center">' +
+							'<div class="sm:tw-col-span-1 tw-flex tw-items-center tw-gap-1">' +
+								'<button type="button" data-act="up" ' + (idx === 0 ? 'disabled' : '') + ' class="tw-rounded tw-border tw-border-[#2b3852] tw-bg-[#0e1420] tw-px-1.5 tw-py-0.5 tw-text-[11px] tw-text-slate-300 disabled:tw-opacity-30">&uarr;</button>' +
+								'<button type="button" data-act="down" ' + (idx === externalSubs.length - 1 ? 'disabled' : '') + ' class="tw-rounded tw-border tw-border-[#2b3852] tw-bg-[#0e1420] tw-px-1.5 tw-py-0.5 tw-text-[11px] tw-text-slate-300 disabled:tw-opacity-30">&darr;</button>' +
 							'</div>' +
-							'<div class="sm:col-span-4"><input type="text" data-field="filename" value="' + escapeHtmlAttr(s.filename) + '" placeholder="e.g. eng.srt" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"></div>' +
-							'<div class="sm:col-span-2"><select data-field="lang" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none">' + langOpts + '</select></div>' +
-							'<div class="sm:col-span-3"><input type="text" data-field="title" value="' + escapeHtmlAttr(s.title) + '" placeholder="Subtitle Name (e.g. English)" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"></div>' +
-							'<div class="sm:col-span-1"><input type="number" data-field="delay" value="' + s.delay + '" step="1" title="Delay (ms)" class="w-full rounded-lg border border-[#232d42] bg-[#0a0f1a] px-2.5 py-1.5 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"></div>' +
-							'<div class="sm:col-span-1 text-right"><button type="button" data-act="del" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20">&times;</button></div>' +
+							'<div class="sm:tw-col-span-4"><input type="text" data-field="filename" value="' + escapeHtmlAttr(s.filename) + '" placeholder="e.g. eng.srt" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none"></div>' +
+							'<div class="sm:tw-col-span-2"><select data-field="lang" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none">' + langOpts + '</select></div>' +
+							'<div class="sm:tw-col-span-3"><input type="text" data-field="title" value="' + escapeHtmlAttr(s.title) + '" placeholder="Subtitle Name (e.g. English)" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none"></div>' +
+							'<div class="sm:tw-col-span-1"><input type="number" data-field="delay" value="' + s.delay + '" step="1" title="Delay (ms)" class="tw-w-full tw-rounded-lg tw-border tw-border-[#232d42] tw-bg-[#0a0f1a] tw-px-2.5 tw-py-1.5 tw-text-xs tw-text-slate-100 focus:tw-border-cyan-400 focus:tw-outline-none"></div>' +
+							'<div class="sm:tw-col-span-1 tw-text-right"><button type="button" data-act="del" class="tw-rounded-lg tw-border tw-border-rose-500/30 tw-bg-rose-500/10 tw-px-2 tw-py-1 tw-text-xs tw-font-bold tw-text-rose-300 hover:tw-bg-rose-500/20">&times;</button></div>' +
 						'</div>';
 
 					row.addEventListener('click', function(e) {
@@ -1905,15 +1991,15 @@
 				// FPS fractional toggle
 				var isAutoFps = fpsSelect.value === 'auto';
 				fpsFracCheckbox.disabled = isAutoFps;
-				fpsFracWrap.classList.toggle('opacity-50', isAutoFps);
+				fpsFracWrap.classList.toggle('tw-opacity-50', isAutoFps);
 				var resolvedFps = isAutoFps
 					? 'auto'
 					: (fpsFracCheckbox.checked ? (parseInt(fpsSelect.value, 10) * 1000) + '/1001' : fpsSelect.value);
 
 				// Subtitle & Chapter UI visibility
 				copyAllSubLangsCheckbox.disabled = !copySubs;
-				copyAllSubLangsWrap.classList.toggle('opacity-50', !copySubs);
-				mp4ChapterFormatWrap.classList.toggle('hidden', !(container === 'mp4' && copyChapters));
+				copyAllSubLangsWrap.classList.toggle('tw-opacity-50', !copySubs);
+				mp4ChapterFormatWrap.classList.toggle('tw-hidden', !(container === 'mp4' && copyChapters));
 
 				// Active audio & external subs
 				var activeAudio = audioTracks
@@ -1942,22 +2028,22 @@
 
 				// Negative delay banner (MP4 only)
 				var hasNegDelay = container === 'mp4' && activeAudio.some(function(a) { return a.delay < 0; });
-				negDelayWrap.classList.toggle('hidden', !hasNegDelay);
+				negDelayWrap.classList.toggle('tw-hidden', !hasNegDelay);
 
 				// Custom date live validation (pass invalid text through so Python pre-flight fails fast!)
 				var rawDate = (customDateInput.value || '').trim();
 				var dv = validateCustomDateUI(rawDate);
 				dateStatusBadge.textContent = dv.label;
-				dateStatusBadge.className = 'mt-1.5 text-[11px] ' + (dv.valid ? (dv.empty ? 'text-slate-400' : 'text-emerald-300 font-semibold') : 'text-rose-400 font-semibold');
+				dateStatusBadge.className = 'tw-mt-1.5 tw-text-[11px] ' + (dv.valid ? (dv.empty ? 'tw-text-slate-400' : 'tw-text-emerald-300 tw-font-semibold') : 'tw-text-rose-400 tw-font-semibold');
 
 				// Filename collision check
 				var outCheck = computeSafeOutputPath(outFileInput.value, srcFile, activeAudio, activeExtSubs, container);
 				if (outCheck.collided) {
-					collisionWarnBanner.classList.remove('hidden');
+					collisionWarnBanner.classList.remove('tw-hidden');
 					collisionNameText.textContent = sanitizePath(outFileInput.value);
 					collisionSafeText.textContent = outCheck.safe;
 				} else {
-					collisionWarnBanner.classList.add('hidden');
+					collisionWarnBanner.classList.add('tw-hidden');
 				}
 
 				// Inline blank / duplicate external filename validation
@@ -1982,10 +2068,10 @@
 				});
 				if (dupExt.length > 0) warnParts.push('Duplicate external filename(s): ' + dupExt.join(', '));
 				if (warnParts.length > 0) {
-					inputWarnBanner.classList.remove('hidden');
+					inputWarnBanner.classList.remove('tw-hidden');
 					inputWarnText.textContent = warnParts.join(' \u2022 ');
 				} else {
-					inputWarnBanner.classList.add('hidden');
+					inputWarnBanner.classList.add('tw-hidden');
 				}
 
 				// Telemetry badges
