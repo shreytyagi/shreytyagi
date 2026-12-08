@@ -2,7 +2,7 @@
 
 
 HTML icon
-dv20-to-p5-generator-v3
+dv20-to-p5-generator-v4
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -1366,7 +1366,7 @@ dv20-to-p5-generator-v3
 					'    cur_body_len = sum(len(c) for c in top_children)',
 					'    delta = (m_hl + cur_body_len) - m_sz',
 					'    if udta_pos is not None:',
-					'        new_udta, _ = absorb_delta_in_udta(top_children[udta_pos], delta, strip_chpl)',
+					'        new_udta, _ = absorb_delta_in_udta(top_children[udta_pos], delta, strip_chpl and len(chap_ref_ids) > 0)',
 					'        top_children[udta_pos] = new_udta',
 					'    new_body = b"".join(top_children)',
 					'    new_moov_sz = m_hl + len(new_body)',
@@ -1525,6 +1525,11 @@ dv20-to-p5-generator-v3
 					'            break',
 					'        except Exception: pass',
 					'    with open(dst_p, "w", encoding="utf-8", newline="\\n") as fo: fo.write(txt or "")',
+					'def clean_srt_for_mp4box(srt_p):',
+					'    txt = open(srt_p, "r", encoding="utf-8", errors="replace").read()',
+					'    txt = re.sub(r"\\{\\\\[^}\\n]*\\}", "", txt)',
+					'    txt = re.sub(r"<(?!/?[ibuIBU]\\b)[/!]?[a-zA-Z][a-zA-Z0-9:_-]*(?:\\s[^>\\n]*)?>", "", txt)',
+					'    with open(srt_p, "w", encoding="utf-8", newline="\\n") as fo: fo.write(txt)',
 					'def prepare_mp4_subtitles(selected_subs, vid_w, vid_h):',
 					'    out = []',
 					'    sub_h = max(80, int(round(vid_h * 0.15)))',
@@ -1545,6 +1550,7 @@ dv20-to-p5-generator-v3
 					'            base_cmd += ["-map", "0:s:0"]',
 					'        p = subprocess.run(base_cmd + ["-c:s", "srt", out_srt])',
 					'        if p.returncode == 0 and os.path.isfile(out_srt) and os.path.getsize(out_srt) > 0:',
+					'            clean_srt_for_mp4box(out_srt)',
 					'            out.append({"path": out_srt, "lang": it["lang"], "title": it["title"], "extra": ":hdlr=sbtl"})',
 					'            continue',
 					'        safe_rm(out_srt)',
@@ -1851,6 +1857,7 @@ dv20-to-p5-generator-v3
 					'                        srt_p = reg_tmp(f"temp_dv20_sub_{si}.srt")',
 					'                        p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", cli_safe_path(CFG["src"]), "-map", f"0:s:{s[\'s_idx\']}", "-c:s", "srt", srt_p])',
 					'                        if p.returncode == 0 and os.path.isfile(srt_p) and os.path.getsize(srt_p) > 0:',
+					'                            clean_srt_for_mp4box(srt_p)',
 					'                            mkv_cmd += ["--language", f\'0:{s["lang"]}\', "--track-name", f\'0:{s["title"]}\', "--default-track-flag", "0:no", "--forced-display-flag", "0:no", srt_p]',
 					'                            track_order.append(f"{in_idx}:0"); in_idx += 1',
 					'                    elif s.get("mkv_id") is not None:',
@@ -2057,4 +2064,4 @@ dv20-to-p5-generator-v3
 	</script>
 </body>
 </html>
-Converting multimedia chapters for specific specifications
+Analyzing subtitle code generation flaws
